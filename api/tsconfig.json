@@ -12,6 +12,6 @@
     "types": ["node"],
     "paths": { "zod": ["./node_modules/zod"] }
   },
-  "include": ["quote/**/*.ts", "../packages/shared/**/*.ts"],
-  "exclude": ["../packages/shared/**/*.test.ts", "quote/**/*.test.ts"]
+  "include": ["quote/**/*.ts", "pqrsf/**/*.ts", "../packages/shared/**/*.ts"],
+  "exclude": ["../packages/shared/**/*.test.ts", "quote/**/*.test.ts", "pqrsf/**/*.test.ts"]
 }

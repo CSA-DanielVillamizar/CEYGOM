@@ -23,5 +23,6 @@ Estados posibles: `Propuesta`, `Aceptada`, `Aceptada con revisión pendiente`, `
 | [0015](0015-acuse-de-recibo-al-cliente-por-correo.md) | Acuse de recibo por correo al cliente, enviado desde el receptor | Aceptada |
 | [0016](0016-anexo-tecnico-impreso-y-modo-sin-conexion.md) | Anexo técnico en la lista impresa y modo sin conexión | Aceptada |
 | [0017](0017-identidad-de-marca-ceygom-v1.md) | Identidad de marca CEYGOM v1 aplicada al sitio | Aceptada (a la espera del logo) |
+| [0018](0018-canal-pqrsf-reutiliza-el-receptor-del-cotizador.md) | Canal PQRSF que reutiliza el receptor del cotizador | Aceptada (puntos por validar) |
 
 Para proponer una decisión nueva, abre un issue con la plantilla "Propuesta de ADR" y luego un PR que añada el archivo.

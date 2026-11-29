@@ -7,3 +7,4 @@ api/local.settings.json
 .env.*
 !.env.example
 *.log
+api/pqrsf/preview-server.cjs
