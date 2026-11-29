@@ -21,7 +21,7 @@ export const PQRSF_COMPANY = {
   nit: "900.456.873-5",
   phoneLabel: "(604) 444 6733",
   phoneHref: "tel:+576044446733",
-  address: "Calle 28 # 57-13, Unidad Industrial de Belén, Medellín",
+  address: "Calle 28 nro 57-13, Unidad Industrial de Belén, Medellín", // same wording as the footer, /contacto/ and the e-mails
 };
 
 export interface TypeCard {
