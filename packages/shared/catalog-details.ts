@@ -1054,8 +1054,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
   "canaleta": {
     "ficha": {
       "path": "/fichas/canaletas/canaleta.pdf",
-      "code": "FT-MYV-11",
-      "sizeKb": 54
+      "code": null,
+      "sizeKb": 2012
     },
     "references": [
       {
@@ -1183,7 +1183,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       },
       {
         "code": "06",
-        "name": "Grafito"
+        "name": "Nopal"
       },
       {
         "code": "07",
@@ -1199,7 +1199,15 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       },
       {
         "code": "10",
-        "name": "Ral"
+        "name": "Ral 7032"
+      },
+      {
+        "code": "11",
+        "name": "Ladrillo"
+      },
+      {
+        "code": "12",
+        "name": "Gris Resplandor"
       }
     ],
     "specs": {
@@ -4365,125 +4373,72 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
   "gabinete-contadores": {
     "ficha": {
       "path": "/fichas/linea-electrica/gabinete-contadores.pdf",
-      "code": "FT-MYV-38",
-      "sizeKb": 131
+      "code": null,
+      "sizeKb": 436
     },
     "references": [
       {
-        "code": "TE0901",
+        "code": "TER01",
         "text": "Celda 1 medidor residencial"
       },
       {
-        "code": "TE1001",
+        "code": "TER02",
         "text": "Celda 2 medidores residenciales"
       },
       {
-        "code": "TE1101",
+        "code": "TER03",
         "text": "Celda 3 medidores residenciales"
       },
       {
-        "code": "TE1201",
+        "code": "TER04",
         "text": "Celda 4 medidores residenciales"
       },
       {
-        "code": "TE1301",
+        "code": "TER05",
         "text": "Celda 5 medidores residenciales"
       },
       {
-        "code": "TE1401",
+        "code": "TER06",
         "text": "Celda 6 medidores residenciales"
       },
       {
-        "code": "TE1501",
+        "code": "TER07",
         "text": "Celda 7 medidores residenciales"
       },
       {
-        "code": "TE1601",
-        "text": "Celda 8 medidores residenciales"
-      },
-      {
-        "code": "TE1701",
+        "code": "TEP01",
         "text": "Celda 1 medidor parrilla"
       },
       {
-        "code": "TE1801",
+        "code": "TEP02",
         "text": "Celda 2 medidores parrilla"
       },
       {
-        "code": "TE1901",
+        "code": "TEP03",
         "text": "Celda 3 medidores parrilla"
       },
       {
-        "code": "TE2001",
+        "code": "TEP04",
         "text": "Celda 4 medidores parrilla"
       },
       {
-        "code": "TE2101",
+        "code": "TEP05",
         "text": "Celda 5 medidores parrilla"
       },
       {
-        "code": "TE2201",
+        "code": "TEP06",
         "text": "Celda 6 medidores parrilla"
       },
       {
-        "code": "TE2301",
+        "code": "TEP07",
         "text": "Celda 7 medidores parrilla"
-      },
-      {
-        "code": "TE2401",
-        "text": "Celda 8 medidores parrilla"
-      },
-      {
-        "code": "TE2501",
-        "text": "Celdas especiales"
       }
     ],
     "material": "Acero frío (cold-rolled) calibre 18 (1.21mm)",
     "finishes": [
       "pintura-electrostatica"
     ],
-    "colors": [
-      {
-        "code": "01",
-        "name": "Blanco"
-      },
-      {
-        "code": "02",
-        "name": "Negro"
-      },
-      {
-        "code": "03",
-        "name": "Almendra"
-      },
-      {
-        "code": "04",
-        "name": "Gris"
-      },
-      {
-        "code": "05",
-        "name": "Aluminio"
-      },
-      {
-        "code": "06",
-        "name": "Grafito"
-      },
-      {
-        "code": "07",
-        "name": "Azul"
-      },
-      {
-        "code": "08",
-        "name": "Rojo"
-      },
-      {
-        "code": "09",
-        "name": "Amarillo"
-      },
-      {
-        "code": "10",
-        "name": "ral"
-      }
-    ],
+    "colors": [],
     "images": [
       {
         "file": "gabinete-8-medidores",
@@ -4505,142 +4460,48 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
   "ml-proteccion": {
     "ficha": {
       "path": "/fichas/linea-electrica/ml-proteccion.pdf",
-      "code": "FT-MYV-47",
-      "sizeKb": 273
+      "code": null,
+      "sizeKb": 596
     },
     "references": [
       {
-        "code": "TE0101",
+        "code": "TE01",
+        "text": "ML de 1 circuitos"
+      },
+      {
+        "code": "TE02",
         "text": "ML de 2 circuitos"
       },
       {
-        "code": "TE0201",
+        "code": "TE03",
+        "text": "ML de 3 circuitos"
+      },
+      {
+        "code": "TE04",
         "text": "ML de 4 circuitos"
       },
       {
-        "code": "TE0301",
+        "code": "TE05",
+        "text": "ML de 5 circuitos"
+      },
+      {
+        "code": "TE06",
         "text": "ML de 6 circuitos"
       },
       {
-        "code": "TE0401",
+        "code": "TE07",
+        "text": "ML de 7 circuitos"
+      },
+      {
+        "code": "TE08",
         "text": "ML de 8 circuitos"
-      },
-      {
-        "code": "TE0501",
-        "text": "ML de 10 circuitos"
-      },
-      {
-        "code": "TE0601",
-        "text": "ML de 12 circuitos"
-      },
-      {
-        "code": "TE0701",
-        "text": "ML de 14 circuitos"
-      },
-      {
-        "code": "TE0801",
-        "text": "ML de 16 circuitos"
-      },
-      {
-        "code": "TE2501",
-        "text": "Especiales Según las especificaciones del cliente."
       }
     ],
     "material": "Acero frío (cold-rolled) calibre 18 (1.21mm)",
     "finishes": [
       "pintura-electrostatica"
     ],
-    "colors": [
-      {
-        "code": "01",
-        "name": "Blanco"
-      },
-      {
-        "code": "02",
-        "name": "Negro"
-      },
-      {
-        "code": "03",
-        "name": "Almendra"
-      },
-      {
-        "code": "04",
-        "name": "Gris"
-      },
-      {
-        "code": "05",
-        "name": "Aluminio"
-      },
-      {
-        "code": "06",
-        "name": "Grafito"
-      },
-      {
-        "code": "07",
-        "name": "Azul"
-      },
-      {
-        "code": "08",
-        "name": "Rojo"
-      },
-      {
-        "code": "09",
-        "name": "Amarillo"
-      },
-      {
-        "code": "10",
-        "name": "Ral"
-      }
-    ],
-    "specs": {
-      "columns": [
-        "Alto (mm)",
-        "Ancho (mm)",
-        "Fondo (mm)"
-      ],
-      "rows": {
-        "TE0101": [
-          "500",
-          "700",
-          "250"
-        ],
-        "TE0201": [
-          "600",
-          "700",
-          "250"
-        ],
-        "TE0301": [
-          "700",
-          "700",
-          "250"
-        ],
-        "TE0401": [
-          "800",
-          "800",
-          "250"
-        ],
-        "TE0501": [
-          "900",
-          "800",
-          "250"
-        ],
-        "TE0601": [
-          "1000",
-          "800",
-          "250"
-        ],
-        "TE0701": [
-          "1100",
-          "800",
-          "250"
-        ],
-        "TE0801": [
-          "1200",
-          "800",
-          "250"
-        ]
-      }
-    },
+    "colors": [],
     "images": [
       {
         "file": "gabinete-equipos-medida",
@@ -4649,6 +4510,33 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       }
     ],
     "pending": [
+      "Medidas por referencia (consultar la ficha)",
+      "Foto real del producto (la actual es ilustrativa)",
+      "Descripción comercial y especificaciones aprobadas por la empresa"
+    ]
+  },
+  "encerramientos": {
+    "ficha": {
+      "path": "/fichas/linea-electrica/encerramientos.pdf",
+      "code": null,
+      "sizeKb": 551
+    },
+    "references": [],
+    "material": "Acero frío (cold-rolled) calibre 18 (1.21mm)",
+    "finishes": [
+      "pintura-electrostatica"
+    ],
+    "colors": [],
+    "images": [
+      {
+        "file": "gabinete-equipos-medida",
+        "illustrative": true,
+        "confirm": false
+      }
+    ],
+    "pending": [
+      "Medidas por referencia (consultar la ficha)",
+      "Tabla de referencias (la ficha no se puede leer como texto; consultar el PDF)",
       "Foto real del producto (la actual es ilustrativa)",
       "Descripción comercial y especificaciones aprobadas por la empresa"
     ]

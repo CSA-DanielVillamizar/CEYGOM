@@ -214,6 +214,11 @@ export const CATALOG_INDEX: readonly { slug: string; name: string; category: Cat
     "category": "linea-electrica"
   },
   {
+    "slug": "encerramientos",
+    "name": "Encerramientos metálicos",
+    "category": "linea-electrica"
+  },
+  {
     "slug": "gabinete-de-gas",
     "name": "Gabinete de gas",
     "category": "linea-electrica"
