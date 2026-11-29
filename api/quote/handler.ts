@@ -6,6 +6,7 @@ import {
   type QuoteErrorBody,
   type QuoteResponse,
 } from "../../packages/shared/quote.schema";
+import { isAllowedOrigin } from "../../packages/shared/origins";
 import { buildWhatsappMessage, buildWhatsappUrl } from "../../packages/shared/whatsapp";
 import { loadEnv } from "./env";
 import { newReference } from "./reference";
@@ -38,10 +39,10 @@ export async function handleQuote(
     return fail(500, { error: "SERVER_MISCONFIGURED" });
   }
 
-  // Browsers always send Origin on a POST. When ALLOWED_ORIGIN is set, a missing or different Origin is
-  // refused: it keeps casual scripts and other sites out (it is not a substitute for a CAPTCHA).
+  // Browsers always send Origin on a POST. When ALLOWED_ORIGIN is set, a missing Origin or one that is not in the
+  // list is refused: it keeps casual scripts and other sites out (it is not a substitute for a CAPTCHA).
   const origin = req.headers.get("origin");
-  if (env.value.ALLOWED_ORIGIN && origin !== env.value.ALLOWED_ORIGIN) {
+  if (env.value.ALLOWED_ORIGIN && !isAllowedOrigin(origin, env.value.ALLOWED_ORIGIN)) {
     return fail(403, { error: "FORBIDDEN_ORIGIN" });
   }
 

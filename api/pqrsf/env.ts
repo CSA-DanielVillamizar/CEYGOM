@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseOrigins } from "../../packages/shared/origins";
 
 // App settings arrive as strings; an empty value means "not set".
 const blankToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
@@ -8,7 +9,21 @@ const blankToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === 
 const EnvSchema = z.object({
   LEADS_WEBHOOK_URL: z.string().url(),
   LEADS_WEBHOOK_SECRET: z.preprocess(blankToUndefined, z.string().min(1).optional()),
-  ALLOWED_ORIGIN: z.preprocess(blankToUndefined, z.string().url().optional()),
+  // One origin or several separated by commas (Azure address and the domain, with and without www, during a domain change).
+  ALLOWED_ORIGIN: z.preprocess(
+    blankToUndefined,
+    z
+      .string()
+      .transform((v, ctx) => {
+        const list = parseOrigins(v);
+        if (!list) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: "ALLOWED_ORIGIN must be one or more origins (https://host) separated by commas" });
+          return z.NEVER;
+        }
+        return list;
+      })
+      .optional(),
+  ),
 });
 
 export type PqrsfEnv = z.infer<typeof EnvSchema>;

@@ -171,6 +171,28 @@ describe("POST /api/quote", () => {
     expect(res.status).toBe(403);
   });
 
+  it("during a domain change, ALLOWED_ORIGIN lists the Azure address and the new domain, with and without www", async () => {
+    const env = {
+      ...baseEnv,
+      ALLOWED_ORIGIN: "https://thankful-sky-016632b10.1.azurestaticapps.net, https://electrometalicasceygom.com ,https://www.electrometalicasceygom.com/",
+    };
+    for (const origin of [
+      "https://thankful-sky-016632b10.1.azurestaticapps.net",
+      "https://electrometalicasceygom.com",
+      "https://www.electrometalicasceygom.com",
+    ]) {
+      expect((await call(validBody, { env }, { origin })).status, origin).toBe(200);
+    }
+    expect((await call(validBody, { env }, { origin: "https://evil.example" })).status).toBe(403);
+    expect((await call(validBody, { env }, { origin: "https://electrometalicasceygom.com.evil.example" })).status).toBe(403);
+  });
+
+  it("500 when ALLOWED_ORIGIN is not a list of origins (a wrong setting fails loudly, not open)", async () => {
+    for (const bad of ["electrometalicasceygom.com", "https://electrometalicasceygom.com/cotizador/", "https://a.example,no-es-url"]) {
+      expect((await call(validBody, { env: { ...baseEnv, ALLOWED_ORIGIN: bad } }, { origin: "https://a.example" })).status, bad).toBe(500);
+    }
+  });
+
   it("still answers 200 when the webhook fails, flagging it", async () => {
     const res = await call(validBody, { postLead: vi.fn().mockRejectedValue(new Error("boom")) });
     expect(res.status).toBe(200);

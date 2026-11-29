@@ -105,6 +105,15 @@ describe("POST /api/pqrsf", () => {
     expect((await call(reclamo, { env }, { origin: "https://electrometalicasceygom.com" })).status).toBe(200);
   });
 
+  it("accepts every origin listed in ALLOWED_ORIGIN (Azure address, domain and www) and fails loudly on a bad setting", async () => {
+    const env = { ...baseEnv, ALLOWED_ORIGIN: "https://thankful-sky-016632b10.1.azurestaticapps.net,https://electrometalicasceygom.com,https://www.electrometalicasceygom.com" };
+    for (const origin of ["https://thankful-sky-016632b10.1.azurestaticapps.net", "https://electrometalicasceygom.com", "https://www.electrometalicasceygom.com"]) {
+      expect((await call(reclamo, { env }, { origin })).status, origin).toBe(200);
+    }
+    expect((await call(reclamo, { env }, { origin: "https://evil.example" })).status).toBe(403);
+    expect((await call(reclamo, { env: { ...baseEnv, ALLOWED_ORIGIN: "electrometalicasceygom.com" } }, { origin: "https://electrometalicasceygom.com" })).status).toBe(500);
+  });
+
   it("429 once the client passes 5 filings in an hour", async () => {
     const results: number[] = [];
     for (let i = 0; i < 6; i++) results.push((await call(reclamo, { allow: allowFiling }, { "x-forwarded-for": "203.0.113.9:5555" })).status);
