@@ -42,7 +42,13 @@ Hoy el dominio responde con el sitio anterior y este sitio vive en `thankful-sky
    https://thankful-sky-016632b10.1.azurestaticapps.net,https://electrometalicasceygom.com,https://www.electrometalicasceygom.com
    ```
 
-   Así el cotizador y PQRSF funcionan en la dirección de Azure, en el dominio raíz y en `www` **a la vez**, antes, durante y después del cambio. Si este valor se deja como está (solo la dirección de Azure), **todos los envíos del cotizador y de PQRSF fallan** en el dominio nuevo con "No pudimos radicar" o error de origen. Guardar y esperar a que se aplique.
+   Así el cotizador y PQRSF funcionan en la dirección de Azure, en el dominio raíz y en `www` **a la vez**, antes, durante y después del cambio. Si este valor se deja como está (solo la dirección de Azure), **todos los envíos del cotizador y de PQRSF fallan** en el dominio nuevo con "No pudimos radicar" o error de origen. Guardar y esperar a que se aplique. **Verificarlo sin crear solicitudes:**
+
+   ```powershell
+   node scripts/verify-origins.mjs https://thankful-sky-016632b10.1.azurestaticapps.net
+   ```
+
+   Debe dar 200 (respuesta señuelo, no se guarda nada) para los tres orígenes y 403 para los no permitidos, en el cotizador y en PQRSF. No se usa OPTIONS porque Static Web Apps responde 204 a cualquier origen sin pasar por la función.
 2. **Dominio raíz: registro `ALIAS` (o `ANAME` / `CNAME` aplanado).** En el DNS del registrador, cambiar el registro del dominio raíz por:
 
    | Tipo | Host | Valor |
