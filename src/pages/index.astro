@@ -4,17 +4,14 @@ import Layout from "../layouts/Layout.astro";
 import { CATEGORIES, PRODUCTS } from "@shared/catalog";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
 import { CATEGORY_IMAGES } from "../data/categoryImages";
-import { LEGAL } from "../data/legal";
 import { productImage } from "../lib/productImages";
 import { LOGO } from "../data/brand";
+import { CATALOG_TOTALS } from "../lib/catalogTotals";
+import { organizationJsonLd } from "../lib/organization";
 
-// Every figure shown on this page is computed from the catalog data, never typed by hand.
+// Every figure shown on this page is computed from the catalog data, never typed by hand. /empresa/ reads the same function.
 const withPage = PRODUCTS.filter((p) => PRODUCT_DETAILS[p.slug]);
-const totals = {
-  products: withPage.length,
-  references: withPage.reduce((n, p) => n + PRODUCT_DETAILS[p.slug]!.references.length, 0),
-  sheets: withPage.filter((p) => PRODUCT_DETAILS[p.slug]!.ficha).length,
-};
+const totals = CATALOG_TOTALS;
 const perCategory = Object.fromEntries(
   CATEGORIES.map((c) => {
     const items = withPage.filter((p) => p.category === c.id);
@@ -27,28 +24,8 @@ const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://electrometalicasceyg
 const description = "Fabricamos gabinetes eléctricos, racks de comunicaciones, bandejas portacables, canaletas y estructuras a medida. Solicite su cotización en línea.";
 const logoUrl = new URL(LOGO.pngPath, siteUrl).toString();
 
-// Local business data for search engines: only facts already published on the site.
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": new URL("/#empresa", siteUrl).toString(),
-  name: LEGAL.tradeName,
-  ...(LEGAL.legalName ? { legalName: LEGAL.legalName } : {}),
-  ...(LEGAL.nit ? { taxID: LEGAL.nit } : {}),
-  url: new URL("/", siteUrl).toString(),
-  description,
-  logo: logoUrl,
-  image: logoUrl,
-  telephone: "+57 604 444 6733",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Calle 28 nro 57-13, Unidad Industrial de Belén",
-    addressLocality: "Medellín",
-    addressRegion: "Antioquia",
-    addressCountry: "CO",
-  },
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Calle 28 #57-13, Unidad Industrial de Belén, Medellín")}`,
-};
+// Local business data for search engines: only facts already published on the site (same entity as /empresa/).
+const localBusiness = organizationJsonLd({ siteUrl, description, logoUrl });
 
 // Four photos of the same size on a flat grey stage (2x2).
 const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica2", "gabinete-de-gas"] as const;

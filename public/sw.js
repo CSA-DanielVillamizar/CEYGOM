@@ -11,7 +11,7 @@ const VERSION = "v2";
 const PAGES = `ceygom-pages-${VERSION}`;
 const ASSETS = `ceygom-assets-${VERSION}`;
 const OFFLINE_URL = "/sin-conexion/";
-const PRECACHE = [OFFLINE_URL, "/", "/productos/", "/cotizacion/"];
+const PRECACHE = [OFFLINE_URL, "/", "/productos/", "/empresa/", "/cotizacion/"];
 // Filled at build time by scripts/inject-sw-precache.mjs with the hashed fonts, styles and logos under /_astro/.
 const PRECACHE_ASSETS = [];
 const NETWORK_TIMEOUT_MS = 4000;

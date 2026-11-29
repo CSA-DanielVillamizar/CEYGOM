@@ -1,32 +1,247 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import RackCotas from "../components/RackCotas.astro";
+import { LEGAL, nitDisplay } from "../data/legal";
+import { LOGO } from "../data/brand";
+import { EMPRESA_PENDING, SECTOR_OPTIONS, visibleBlocks, yearsSince } from "../data/empresa";
+import { CATALOG_TOTALS } from "../lib/catalogTotals";
+import { organizationJsonLd } from "../lib/organization";
+import { buildWhatsappChatUrl } from "@shared/whatsapp";
 
-const objetivos = [
-  "Cumplir con las especificaciones técnicas del producto.",
-  "Satisfacer las necesidades de los clientes.",
-  "Destinar recursos que faciliten el incremento de la capacidad productiva.",
-  "Desarrollar las competencias del personal.",
-  "Incrementar la participación comercial en el mercado nacional.",
+// Figures come from the same function as the home page (src/lib/catalogTotals.ts): never typed by hand.
+const totals = CATALOG_TOTALS;
+// What the client has not delivered is hidden, not replaced by placeholder text (src/data/empresa.ts).
+const p = EMPRESA_PENDING;
+const show = visibleBlocks(p);
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://electrometalicasceygom.com";
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined;
+const description =
+  "Fabricamos en Medellín gabinetes, racks y estructuras metálicas estándar y a medida, con diseño 3D antes de producir. Conozca nuestra planta, proceso y datos de proveedor.";
+const jsonLd = [
+  organizationJsonLd({
+    siteUrl,
+    description,
+    logoUrl: new URL(LOGO.pngPath, siteUrl).toString(),
+    foundingYear: show.yearsFigure ? p.foundingYear : undefined,
+  }),
 ];
+
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Calle 28 #57-13, Unidad Industrial de Belén, Medellín");
+const fmt = (n: number) => n.toLocaleString("es-CO");
+
+const figures = [
+  { label: "Referencias", value: fmt(totals.references) },
+  { label: "Productos", value: fmt(totals.products) },
+  { label: "Fichas técnicas", value: fmt(totals.sheets) },
+  ...(show.yearsFigure ? [{ label: "Fabricando en Medellín", value: `${yearsSince(p.foundingYear!)} años` }] : []),
+];
+
+const steps = [
+  { n: "01", title: "Requerimiento", text: "Nos envía su plano, croquis o la referencia del catálogo, con medidas, cantidad y fecha." },
+  { n: "02", title: "Diseño 3D", text: "Ingeniería modela piezas, acabados y ensamble." },
+  { n: "03", title: "Aprobación", text: "Usted revisa el modelo y el plano acotado. Ajustamos lo necesario antes de producir." },
+  {
+    n: "04",
+    title: "Fabricación",
+    // The list of processes is shown only once the client confirms the real ones.
+    text: show.manufacturingProcesses ? p.manufacturingProcesses! : "Producimos en nuestra planta de la Unidad Industrial de Belén, en Medellín.",
+  },
+  { n: "05", title: "Entrega", text: "El producto sale identificado y listo para instalar." },
+];
+
+const certifications = [...(show.retie ? [p.retie!] : []), ...show.otherCertifications];
+const sectors = SECTOR_OPTIONS.filter((s) => p.confirmedSectors.includes(s));
+const label = "font-mono text-xs uppercase tracking-[0.18em]";
 ---
 
-<Layout
-  title="Empresa"
-  description="Misión, visión y objetivos de Electro Metálicas Ceygom, fabricante de elementos para cableado estructurado y tableros de subestaciones eléctricas."
->
-  <div class="mx-auto max-w-4xl px-4 py-10">
-    <h1 class="text-3xl font-bold">Quiénes somos</h1>
+<Layout title="Empresa · Fabricantes de gabinetes y racks en Medellín · Electro Metálicas Ceygom" description={description} jsonLd={jsonLd}>
+  <!-- 1. Hero: grafito, patrón perforado -->
+  <section class="perforado text-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class={`${label} text-brand-400`}>Empresa</p>
+        <h1 class="mt-3 text-3xl leading-tight sm:text-5xl">Fabricamos en Medellín, con ingeniería propia.</h1>
+        <p class="mt-4 max-w-xl text-lg text-white/80">
+          Somos Electro Metálicas Ceygom. Diseñamos y fabricamos gabinetes, racks y estructuras metálicas para redes eléctricas y de comunicaciones, en estándar o a la medida de cada proyecto.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/cotizador/" class="chaflan inline-flex h-[52px] items-center bg-brand-600 px-6 font-semibold hover:bg-brand-700">Solicitar cotización</a>
+          <a href="/productos/" class="inline-flex h-[52px] items-center rounded-sm border border-white/40 px-6 font-semibold hover:bg-white/10">Ver productos</a>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-md">
+        {show.heroPhoto ? (
+          <Image src={p.heroPhoto!.image} alt={p.heroPhoto!.alt} width={640} class="h-auto w-full rounded-sm object-cover" loading="eager" />
+        ) : (
+          <RackCotas class="h-auto w-full" />
+        )}
+      </div>
+    </div>
+  </section>
 
-    <h2 class="mt-8 text-xl font-bold">Misión</h2>
-    <p class="mt-2">Fabricar productos con altos estándares de calidad, cumpliendo con las reglamentaciones técnicas de fabricación requeridas en el mercado, buscando la permanencia y crecimiento de la organización para contribuir al desarrollo integral de sus empleados.</p>
+  <!-- 2. Cifras: del catálogo -->
+  <section class="border-b border-steel-200 bg-white" aria-label="Cifras del catálogo">
+    <dl class={`mx-auto grid max-w-6xl gap-4 px-4 py-6 text-center ${figures.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+      {figures.map((f) => (
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-steel-600 sm:text-xs">{f.label}</dt>
+          <dd class="font-display text-2xl text-brand-600 sm:text-4xl">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
-    <h2 class="mt-8 text-xl font-bold">Visión</h2>
-    <p class="mt-2">Ser reconocidos en el sector constructor nacional como la mejor alternativa para el desarrollo de elementos para cableado estructurado y tableros de subestaciones eléctricas, satisfaciendo las necesidades y requerimientos de nuestros clientes.</p>
+  <!-- 3. Quiénes somos -->
+  <section class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-2">
+    <h2 class="text-2xl sm:text-3xl">Una planta metalmecánica al servicio de la red</h2>
+    <div class="space-y-4 text-lg text-steel-800">
+      <p>
+        Desde nuestra planta en la Unidad Industrial de Belén, en Medellín, fabricamos los gabinetes, racks, bandejas portacables, canaletas y soportes que protegen y ordenan las redes eléctricas y de comunicaciones de constructoras, contratistas, integradores e industrias.
+      </p>
+      <p>
+        Trabajamos con producto estándar, con referencia y ficha técnica, y con desarrollos a medida: cuando lo que necesita no está en catálogo, nuestro equipo de ingeniería lo diseña.
+      </p>
+      {show.history && <p>{p.history}</p>}
+    </div>
+  </section>
 
-    <h2 class="mt-8 text-xl font-bold">Objetivos de calidad</h2>
-    <ul class="mt-2 list-disc space-y-1 pl-5">{objetivos.map((o) => <li>{o}</li>)}</ul>
+  <!-- 4. Cómo trabajamos: grafito -->
+  <section class="bg-steel-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-2xl sm:text-3xl">Lo ve en 3D antes de que lo fabriquemos</h2>
+      <p class="mt-2 text-lg text-white/80">Así evitamos reprocesos y adaptaciones en obra.</p>
+      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        {steps.map((s) => (
+          <li class="border-t border-white/20 pt-4">
+            <span class="font-mono text-sm text-brand-400">{s.n}</span>
+            <h3 class="mt-1 text-lg">{s.title}</h3>
+            <p class="mt-2 text-sm text-white/80">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/cotizador/?producto=fabricacion-a-medida" class="chaflan mt-8 inline-flex h-[52px] items-center bg-brand-600 px-6 font-semibold hover:bg-brand-700">Enviar mi plano</a>
+    </div>
+  </section>
 
-    {/* TODO(negocio): años de trayectoria, capacidad de planta, procesos, certificaciones (RETIE/NTC/ISO) y clientes autorizados. */}
-    <a href="/cotizador/" class="mt-10 inline-block chaflan bg-brand-600 px-6 py-3 font-semibold text-white hover:bg-brand-700">Solicitar cotización</a>
-  </div>
+  <!-- 5. Planta: solo con fotos reales -->
+  {show.plant && (
+    <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="planta">
+      <h2 id="planta" class="text-2xl sm:text-3xl">Nuestra planta</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {p.plantPhotos.map((photo) => (
+          <li>
+            <figure>
+              <Image src={photo.image} alt={photo.alt} width={560} class="aspect-[4/3] w-full rounded-sm object-cover" loading="lazy" />
+              <figcaption class={`${label} mt-2 text-steel-600`}>{photo.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {show.machinery && (
+        <dl class="mt-8 max-w-xl divide-y divide-steel-200 border-y border-steel-200 text-sm">
+          {p.machinery.map((m) => (
+            <div class="flex justify-between gap-4 py-2">
+              <dt>{m.equipment}</dt>
+              <dd class="font-mono text-steel-600">{m.capacity}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  )}
+
+  <!-- 6. Calidad y cumplimiento -->
+  <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="calidad">
+    <h2 id="calidad" class="text-2xl sm:text-3xl">Calidad que se puede verificar</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="chaflan-borde">
+        <div class="p-6">
+          <h3 class="text-lg">Fichas técnicas</h3>
+          <p class="mt-2 text-steel-800">
+            Fichas en PDF con las referencias, el material y el acabado de cada producto: {fmt(totals.sheets)} fichas para {fmt(totals.products)} productos.
+          </p>
+          <a href="/productos/" class="mt-4 inline-block font-semibold text-brand-700 underline">Ver productos y fichas</a>
+        </div>
+      </div>
+      {certifications.map((c) => (
+        <div class="chaflan-borde">
+          <div class="p-6">
+            <h3 class="text-lg">Certificación {c.name}{c.edition ? ` · ${c.edition}` : ""}</h3>
+            <p class="mt-2 text-steel-800">
+              Cert. N.º <span class="font-mono">{c.certificateNumber}</span> · Organismo {c.body} · Aplica a: {c.covers}
+            </p>
+            <a href={c.pdf} target="_blank" rel="noopener noreferrer" class="mt-4 inline-block font-semibold text-brand-700 underline">Ver certificado (PDF)</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. Datos de proveedor -->
+  <section class="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="proveedor">
+    <h2 id="proveedor" class="text-2xl sm:text-3xl">Datos para inscribirnos como proveedor</h2>
+    <div class="chaflan-borde mt-6 max-w-3xl">
+      <div class="p-6">
+        <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-[11rem_1fr]">
+          <dt class="text-steel-600">Razón social</dt>
+          <dd>{LEGAL.legalName}</dd>
+          <dt class="text-steel-600">NIT</dt>
+          <dd class="font-mono">{nitDisplay(LEGAL.nit!)}</dd>
+          <dt class="text-steel-600">Dirección</dt>
+          <dd>Calle 28 nro 57-13, Unidad Industrial de Belén, Medellín, Antioquia</dd>
+          <dt class="text-steel-600">Teléfono</dt>
+          <dd><a class="font-mono underline" href={LEGAL.phoneHref}>{LEGAL.phoneLabel}</a></dd>
+          {show.commercialEmail && (
+            <>
+              <dt class="text-steel-600">Correo comercial</dt>
+              <dd><a class="font-mono underline" href={`mailto:${p.commercialEmail}`}>{p.commercialEmail}</a></dd>
+            </>
+          )}
+          {show.schedule && (
+            <>
+              <dt class="text-steel-600">Horario</dt>
+              <dd>{p.schedule}</dd>
+            </>
+          )}
+        </dl>
+        {show.supplierDocs && (
+          <div class="mt-6 border-t border-steel-200 pt-5">
+            <h3 class="text-base">Documentos de proveedor</h3>
+            <ul class="mt-3 flex flex-wrap gap-3">
+              {p.supplierDocs.map((d) => (
+                <li><a href={d.href} target="_blank" rel="noopener noreferrer" class="chaflan inline-flex min-h-11 items-center bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700">Descargar {d.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-block font-semibold text-brand-700 underline">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Sectores: solo los confirmados -->
+  {sectors.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="sectores">
+      <h2 id="sectores" class="text-2xl sm:text-3xl">Para quienes construyen la red</h2>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {sectors.map((s) => <li class="rounded-sm border border-steel-200 bg-white px-4 py-2 text-sm">{s}</li>)}
+      </ul>
+    </section>
+  )}
+
+  <!-- 9. Cierre -->
+  <section class="perforado text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-2xl sm:text-3xl">¿Tiene un proyecto en curso?</h2>
+      <p class="mt-2 text-lg text-white/80">Cuéntenos qué necesita y le respondemos con una propuesta.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/cotizador/" class="chaflan inline-flex h-[52px] items-center bg-brand-600 px-6 font-semibold hover:bg-brand-700">Solicitar cotización</a>
+        {whatsappNumber && (
+          <a href={buildWhatsappChatUrl(whatsappNumber)} target="_blank" rel="noopener noreferrer" class="inline-flex h-[52px] items-center rounded-sm border border-white/40 px-6 font-semibold hover:bg-white/10">WhatsApp</a>
+        )}
+      </div>
+    </div>
+  </section>
 </Layout>
