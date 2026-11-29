@@ -9,6 +9,7 @@ import {
   type PqrsfResponse,
 } from "../../packages/shared/pqrsf.schema";
 import { addBusinessDays, colombiaDate } from "../../packages/shared/pqrsf-dates";
+import { isAllowedOrigin } from "../../packages/shared/origins";
 import { isSafeWebhookUrl } from "../quote/webhook";
 import { newReference } from "../quote/reference";
 import { loadPqrsfEnv } from "./env";
@@ -67,7 +68,7 @@ export async function handlePqrsf(req: HttpRequest, ctx: InvocationContext, deps
   }
 
   const origin = req.headers.get("origin");
-  if (env.value.ALLOWED_ORIGIN && origin !== env.value.ALLOWED_ORIGIN) return fail(403, { error: "FORBIDDEN_ORIGIN" });
+  if (env.value.ALLOWED_ORIGIN && !isAllowedOrigin(origin, env.value.ALLOWED_ORIGIN)) return fail(403, { error: "FORBIDDEN_ORIGIN" });
 
   const text = await req.text();
   if (text.length > MAX_BODY_CHARS) {

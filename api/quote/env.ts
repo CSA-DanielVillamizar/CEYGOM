@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseOrigins } from "../../packages/shared/origins";
 import { normalizeWhatsappNumber } from "../../packages/shared/whatsapp";
 
 // App settings arrive as strings; an empty value means "not set".
@@ -14,8 +15,21 @@ const EnvSchema = z.object({
   LEADS_WEBHOOK_URL: z.preprocess(blankToUndefined, z.string().url().optional()),
   /** Optional: HMAC key used to sign the webhook body. */
   LEADS_WEBHOOK_SECRET: z.preprocess(blankToUndefined, z.string().min(1).optional()),
-  /** Optional: when set, requests carrying a different Origin header are rejected. */
-  ALLOWED_ORIGIN: z.preprocess(blankToUndefined, z.string().url().optional()),
+  /** Optional: one origin or several separated by commas; requests carrying any other Origin header are rejected. */
+  ALLOWED_ORIGIN: z.preprocess(
+    blankToUndefined,
+    z
+      .string()
+      .transform((v, ctx) => {
+        const list = parseOrigins(v);
+        if (!list) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: "ALLOWED_ORIGIN must be one or more origins (https://host) separated by commas" });
+          return z.NEVER;
+        }
+        return list;
+      })
+      .optional(),
+  ),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

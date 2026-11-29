@@ -112,7 +112,7 @@ Se configuran en **Application settings** de la SWA (portal) y en `api/local.set
 | `LEADS_WEBHOOK_URL` | URL del destino que recibe el JSON del lead (Apps Script, Make, Zapier u otro) | Sí |
 | `LEADS_WEBHOOK_SECRET` | Secreto compartido enviado en el header `x-ceygom-signature` | Recomendada |
 | `SALES_EMAIL` | Correo de ventas (para fase de correo transaccional) | No (fase 2) |
-| `ALLOWED_ORIGIN` | Dominio de producción, para validar `Origin` | Sí |
+| `ALLOWED_ORIGIN` | Origen u orígenes permitidos (varios separados por coma), para validar `Origin` | Sí |
 
 ## 6. Datos de negocio pendientes (NO inventar)
 
