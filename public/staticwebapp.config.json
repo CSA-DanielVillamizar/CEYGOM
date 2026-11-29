@@ -7,12 +7,61 @@
     { "route": "/desarrollos.html", "redirect": "/productos/#a-medida", "statusCode": 301 },
     { "route": "/ubicacion.html", "redirect": "/contacto/", "statusCode": 301 },
     { "route": "/contacto.html", "redirect": "/contacto/", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA BANDEJAS PORTA CABLES.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-porta-cables.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA CRUZ.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-cruz.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA CURVA HORIZONTAL 45.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-curva-horizontal-45.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA CURVA HORIZONTAL 90.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-curva-horizontal-90.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA CURVA VERTCAL EXTERIOR.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-curva-vertical-exterior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA CURVA VERTCAL INTERIOR.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-curva-vertical-interior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA REDUCCION ASIMETRICA.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-reduccion-asimetrica.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA REDUCCION SIMETRICA.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-reduccion-simetrica.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/bandejas_portacables/FICHA TECNICA TE.pdf", "redirect": "/fichas/bandejas-portacables/bandeja-te.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CANALETAS.pdf", "redirect": "/fichas/canaletas/canaleta.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CHE CANALETAS.pdf", "redirect": "/fichas/canaletas/canaleta-curva-horizontal-exterior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CHI CANALETAS.pdf", "redirect": "/fichas/canaletas/canaleta-curva-horizontal-interior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CRUZ DUCTOS.pdf", "redirect": "/fichas/canaletas/canaleta-cruz-ductos.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CURVA VERTICAL CANALETAS.pdf", "redirect": "/fichas/canaletas/canaleta-curva-vertical.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CURVAS HORIZONTALES.pdf", "redirect": "/fichas/canaletas/canaleta-curva-horizontal.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CVE DUCTOS.pdf", "redirect": "/fichas/canaletas/canaleta-curva-vertical-exterior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA CVI DUCTOS.pdf", "redirect": "/fichas/canaletas/canaleta-curva-vertical-interior.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas dobles realzadas.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-dobles-realzadas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas dobles.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-dobles.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas sencillas realzadas.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-sencillas-realzadas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas sencillas.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-sencillas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas triples realzadas.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-triples-realzadas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA tapas triples.pdf", "redirect": "/fichas/canaletas/canaleta-tapas-triples.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA TE CANALETAS.pdf", "redirect": "/fichas/canaletas/canaleta-te.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/canaletas/FICHA TECNICA TE DUCTOS.pdf", "redirect": "/fichas/canaletas/canaleta-te-ductos.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA BANDEJAS.pdf", "redirect": "/fichas/racks-comunicaciones/bandeja-19-pulgadas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA MULTITOMAS.pdf", "redirect": "/fichas/racks-comunicaciones/multitoma-19-pulgadas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA ORG VARILLA.pdf", "redirect": "/fichas/racks-comunicaciones/organizador-tipo-varilla.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA RACK CERRADO ABATIBLE.pdf", "redirect": "/fichas/racks-comunicaciones/rack-cerrado-abatible.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA RACK CERRADO DE 1 CUERPO.pdf", "redirect": "/fichas/racks-comunicaciones/rack-cerrado-un-cuerpo.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHA TECNICA RACKS DE PISO.pdf", "redirect": "/fichas/racks-comunicaciones/rack-de-piso.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHATECNICAMULTITOMAS5SALIDASDOBLES.pdf", "redirect": "/fichas/racks-comunicaciones/multitoma-5-salidas-dobles.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHATECNICAMULTITOMAS5SALIDASDOBLESREGULADOS.pdf", "redirect": "/fichas/racks-comunicaciones/multitoma-5-salidas-dobles-reguladas.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHATECNICAPATCHPANELS.pdf", "redirect": "/fichas/racks-comunicaciones/patch-panel.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/comunicaciones/FICHATECNICARACKABIERTODEPARE 2.pdf", "redirect": "/productos/racks-comunicaciones/rack-abierto-de-pared/", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/electrica/fichatecnicaceldaparaseccionadores.pdf", "redirect": "/fichas/linea-electrica/celda-seccionador.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/electrica/fichatecnicaceldaparatransformador.pdf", "redirect": "/fichas/linea-electrica/celda-transformador.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/electrica/FICHATECNICAEQUIPODEMEDIDAYPROTECCION.pdf", "redirect": "/fichas/linea-electrica/equipo-medida-proteccion.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/electrica/FICHATECNICAGABINETESDECONTADORES.pdf", "redirect": "/fichas/linea-electrica/gabinete-contadores.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/electrica/FICHATECNICAMLDEPROTECCIONES.pdf", "redirect": "/fichas/linea-electrica/ml-proteccion.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/Soportes/FICHATECNICASOPORTEAEREO.pdf", "redirect": "/fichas/soportes/soporte-aereo.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/Soportes/FICHATECNICASOPORTEPELDANO.pdf", "redirect": "/fichas/soportes/soporte-peldano.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/Soportes/FICHATECNICASOPORTEPLANCHA.pdf", "redirect": "/fichas/soportes/soporte-plancha.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/Soportes/FICHATECNICASOPORTEREPISA.pdf", "redirect": "/fichas/soportes/soporte-repisa.pdf", "statusCode": 301 },
+    { "route": "/Fichas tecnicas/Soportes/FICHATECNICASOPORTEUNIVERSAL.pdf", "redirect": "/fichas/soportes/soporte-universal.pdf", "statusCode": 301 },
+    { "route": "/Fichas*", "redirect": "/productos/", "statusCode": 301 },
     { "route": "/sw.js", "headers": { "Cache-Control": "no-cache" } },
     { "route": "/_astro/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/fichas/*", "headers": { "Cache-Control": "public, max-age=86400" } }
   ],
   "responseOverrides": {
-    "404": { "rewrite": "/404.html", "statusCode": 404 }
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
@@ -25,4 +74,5 @@
   "platform": {
     "apiRuntime": "node:22"
   }
+
 }
