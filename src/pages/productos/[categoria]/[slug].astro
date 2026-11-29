@@ -25,7 +25,7 @@ const brand = "Electro Metálicas Ceygom";
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined;
 const refs = d.references;
 const hasRenders = refs.some((r) => referenceRender(r.code));
-const renderThumbs = await Promise.all(refs.map(async (r) => { const m = referenceRender(r.code); return m ? { thumb: await getImage({ src: m, width: 96, format: "webp" }), full: await getImage({ src: m, width: 1400, format: "webp" }) } : undefined; }));
+const renderThumbs = await Promise.all(refs.map(async (r) => { const m = referenceRender(r.code); return m ? { thumb: await getImage({ src: m, width: 288, format: "webp" }), full: await getImage({ src: m, width: 1400, format: "webp" }) } : undefined; }));
 const specs = d.specs;
 const hasFacts = Boolean(d.material) || d.finishes.length > 0 || d.colors.length > 0;
 const lead =
@@ -147,7 +147,7 @@ const illustrative = d.images.every((i) => i.illustrative);
           <table class={`w-full text-left text-sm ${specs ? "min-w-[44rem]" : "min-w-[34rem]"}`}>
             <caption class="sr-only">Referencias de {product.name} según su ficha técnica</caption>
             <thead class="bg-steel-50 text-steel-600">
-              <tr><th scope="col" class="sticky left-0 bg-steel-50 px-4 py-2 font-semibold">Código</th><th scope="col" class="px-4 py-2 font-semibold">Descripción</th>{hasRenders && <th scope="col" class="px-4 py-2 font-semibold">Render</th>}{specs?.columns.map((c) => <th scope="col" class="whitespace-nowrap px-4 py-2 text-right font-semibold">{c}</th>)}<th scope="col" class="px-4 py-2 font-semibold">Cotizar</th></tr>
+              <tr><th scope="col" class="sticky left-0 bg-steel-50 px-4 py-2 font-semibold">Código</th>{hasRenders && <th scope="col" class="px-4 py-2 font-semibold">Render</th>}<th scope="col" class="px-4 py-2 font-semibold">Descripción</th>{specs?.columns.map((c) => <th scope="col" class="whitespace-nowrap px-4 py-2 text-right font-semibold">{c}</th>)}<th scope="col" class="px-4 py-2 font-semibold">Cotizar</th></tr>
             </thead>
             <tbody>
               {refs.map((r, idx) => (
@@ -155,8 +155,8 @@ const illustrative = d.images.every((i) => i.illustrative);
                   <td class="sticky left-0 border-r border-steel-200 bg-white px-4 py-2 font-mono font-semibold tabular-nums">
                     <span class="flex items-center gap-2">{r.code}<button type="button" data-copy={r.code} class="rounded-sm border border-steel-200 px-2 py-1 font-sans text-xs font-normal text-steel-600 hover:border-brand-600" aria-label={`Copiar la referencia ${r.code}`}>Copiar</button></span>
                   </td>
+                  {hasRenders && <td class="px-4 py-2">{renderThumbs[idx] ? <a href={renderThumbs[idx]!.full.src} data-render-full target="_blank" rel="noopener noreferrer" aria-label={`Ver el render ilustrativo de ${r.code}`}><img src={renderThumbs[idx]!.thumb.src} width="144" height="129" alt={`Render ilustrativo de ${r.code}, ${r.text}`} loading="lazy" decoding="async" class="h-auto w-36 rounded-sm border border-steel-200 bg-steel-50" /></a> : "—"}</td>}
                   <td class="px-4 py-2">{r.text}</td>
-                  {hasRenders && <td class="px-4 py-2">{renderThumbs[idx] ? <a href={renderThumbs[idx]!.full.src} target="_blank" rel="noopener noreferrer" aria-label={`Ver el render ilustrativo de ${r.code}`}><img src={renderThumbs[idx]!.thumb.src} width="96" height="86" alt={`Render ilustrativo de ${r.code}, ${r.text}`} loading="lazy" decoding="async" class="h-auto w-24 rounded-sm border border-steel-200 bg-steel-50" /></a> : "—"}</td>}
                   {specs?.columns.map((_, i) => <td class="px-4 py-2 text-right font-mono tabular-nums">{specs.rows[r.code]?.[i] ?? "—"}</td>)}
                   <td class="px-4 py-2">
                     <span class="flex items-center gap-2">
@@ -184,4 +184,53 @@ const illustrative = d.images.every((i) => i.illustrative);
       </section>
     )}
   </div>
+  {hasRenders && (
+    <>
+      <img id="render-hover" alt="" width="1400" height="1260" class="pointer-events-none fixed z-50 hidden w-[28rem] max-w-[90vw] rounded-sm border border-steel-200 bg-white shadow-xl" />
+      <dialog id="render-dialog" class="m-auto w-[min(92vw,56rem)] rounded-sm border border-steel-200 bg-white p-3 backdrop:bg-black/60">
+        <form method="dialog" class="flex justify-end"><button class="rounded-sm border border-steel-200 px-3 py-1 text-sm font-semibold hover:border-brand-600" aria-label="Cerrar el render">Cerrar</button></form>
+        <img id="render-dialog-img" alt="" class="mx-auto mt-2 h-auto w-full" />
+      </dialog>
+    </>
+  )}
+  <script>
+    const hover = document.getElementById("render-hover") as HTMLImageElement | null;
+    const dlg = document.getElementById("render-dialog") as HTMLDialogElement | null;
+    const big = document.getElementById("render-dialog-img") as HTMLImageElement | null;
+    if (hover && dlg && big) {
+      const canHover = matchMedia("(hover: hover)").matches;
+      const place = (a: HTMLElement) => {
+        const r = a.getBoundingClientRect();
+        const w = Math.min(448, innerWidth * 0.9);
+        const h = w * 0.9;
+        const x = r.right + 12 + w <= innerWidth ? r.right + 12 : Math.max(8, r.left - 12 - w);
+        const y = Math.min(Math.max(8, r.top + r.height / 2 - h / 2), innerHeight - h - 8);
+        hover.style.left = `${x}px`;
+        hover.style.top = `${y}px`;
+      };
+      const show = (a: HTMLAnchorElement) => {
+        if (!canHover) return;
+        hover.src = a.href;
+        hover.alt = a.querySelector("img")?.alt ?? "";
+        place(a);
+        hover.classList.remove("hidden");
+      };
+      const hide = () => hover.classList.add("hidden");
+      document.querySelectorAll<HTMLAnchorElement>("a[data-render-full]").forEach((a) => {
+        a.addEventListener("mouseenter", () => show(a));
+        a.addEventListener("mouseleave", hide);
+        a.addEventListener("focus", () => show(a));
+        a.addEventListener("blur", hide);
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          hide();
+          big.src = a.href;
+          big.alt = a.querySelector("img")?.alt ?? "";
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      addEventListener("scroll", hide, { passive: true });
+    }
+  </script>
 </Layout>
