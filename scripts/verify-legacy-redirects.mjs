@@ -27,7 +27,7 @@ const sheets = legacySheetRedirects();
 
 const cases = [
   ...Object.entries(PAGES).map(([from, to]) => ({ from, to })),
-  ...hrefs.map((h) => ({ from: "/" + h.split(" ").join("%20"), to: sheets.get(h) })),
+  ...hrefs.map((h) => ({ from: "/" + h.split(" ").join("%20"), to: sheets.get(decodeURIComponent(h)) })),
 ];
 
 let bad = 0;

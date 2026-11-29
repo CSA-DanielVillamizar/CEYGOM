@@ -6,9 +6,10 @@
 //   node scripts/legacy-redirects.mjs           show what the config should contain and whether it does
 //   node scripts/legacy-redirects.mjs --write   update public/staticwebapp.config.json
 //
-// The old site served each sheet at /Fichas tecnicas/<Carpeta>/<Archivo>.pdf, with spaces. A route is written in both
-// spellings (space and %20) because browsers and crawlers send the encoded one and the router's matching of encoded
-// characters is the part most likely to differ between the emulator and Azure: tests/preview decide what stays.
+// The old site served each sheet at /Fichas tecnicas/<Carpeta>/<Archivo>.pdf, with spaces. Browsers ask for it with %20;
+// Azure Static Web Apps matches routes against the DECODED path, so the routes are written with plain spaces (checked
+// against a real Azure preview with scripts/verify-legacy-redirects.mjs: the %20 spelling is not needed and one old link
+// that carries a literal "%20" in its name only matched once written decoded).
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -23,7 +24,7 @@ export const MANUAL = {
   "Fichas tecnicas/electrica/FICHATECNICAGABINETESDECONTADORES.pdf": "/fichas/linea-electrica/gabinete-contadores.pdf",
   "Fichas tecnicas/electrica/FICHATECNICAMLDEPROTECCIONES.pdf": "/fichas/linea-electrica/ml-proteccion.pdf",
   // The old link already answered 404 (manifest: "fichaNote"); the product page is the closest useful destination.
-  "Fichas tecnicas/comunicaciones/FICHATECNICARACKABIERTODEPARE%202.pdf": "/productos/racks-comunicaciones/rack-abierto-de-pared/",
+  "Fichas tecnicas/comunicaciones/FICHATECNICARACKABIERTODEPARE 2.pdf": "/productos/racks-comunicaciones/rack-abierto-de-pared/",
 };
 
 /** Where an unmatched old sheet link goes: the catalogue, where every sheet is reachable. */
@@ -42,15 +43,12 @@ export function legacySheetRedirects(manifest = JSON.parse(fs.readFileSync(manif
   return map;
 }
 
-const enc = (s) => "/" + s.split(" ").join("%20");
-const raw = (s) => "/" + s;
 
 /** The route objects, in the order they belong in the config. */
 export function expectedRoutes(manifest) {
   const out = [];
   for (const [old, to] of [...legacySheetRedirects(manifest)].sort(([a], [b]) => a.localeCompare(b))) {
-    const spellings = new Set([raw(old), enc(old)]);
-    for (const route of spellings) out.push({ route, redirect: to, statusCode: 301 });
+    out.push({ route: "/" + old, redirect: to, statusCode: 301 });
   }
   out.push({ ...FALLBACK, statusCode: 301 });
   return out;

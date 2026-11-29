@@ -28,11 +28,11 @@ describe("redirects from the previous site", () => {
     }
   });
 
-  it("every one of the 45 old data-sheet links has a redirect, in its plain and %20 spellings", () => {
+  it("every one of the 45 old data-sheet links has a redirect (routes are written decoded, as Azure matches them)", () => {
     expect(oldHrefs).toHaveLength(45);
     const routes = new Set(redirects.map((r) => r.route));
     for (const href of oldHrefs) {
-      expect(routes.has(`/${href}`) || routes.has(`/${href.split(" ").join("%20")}`), href).toBe(true);
+      expect(routes.has(`/${decodeURIComponent(href)}`), href).toBe(true);
     }
   });
 
