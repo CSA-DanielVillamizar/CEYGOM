@@ -18,13 +18,20 @@ Hoy el dominio responde con el sitio anterior y este sitio vive en `thankful-sky
 
 1. **Bajar el TTL** de los registros actuales del dominio a 300 segundos, para poder volver atrás rápido. Los cambios del dominio raíz pueden tardar hasta 72 horas en propagarse.
 2. **Anotar los registros DNS actuales** (captura o exportación): son el plan de vuelta atrás.
-3. **Validar la propiedad del dominio con el registro TXT, sin mover el tráfico.** Es el camino de "migración sin tiempo de inactividad" de Microsoft: el TXT solo demuestra que el dominio es suyo y **no** cambia a dónde apunta el sitio. En el portal de Azure:
+3. **Validar la propiedad del dominio con el registro TXT, sin mover el tráfico.** Se usa la [migración sin tiempo de inactividad de Microsoft](https://learn.microsoft.com/azure/static-web-apps/custom-domain#zero-downtime-migration): el TXT solo demuestra que el dominio es suyo y **no** cambia a dónde apunta el sitio, así que el sitio anterior sigue sirviendo. En el portal de Azure:
    1. Static Web App `swa-ceygom-prd` > **Custom domains** > **+ Add**.
    2. En "Enter domain" escribir el dominio raíz, `electrometalicasceygom.com` (sin subdominio), y **Next**.
    3. En "Validate + Configure": "Domain name" igual al anterior y "Hostname record type" = **TXT**. Pulsar **Generate code**, esperar un minuto y **copiar el código**.
-   4. En el DNS del registrador crear un registro **TXT** con el código pegado. Para validar sin tocar el sitio anterior, Microsoft indica usar como host `_dnsauth.…` en lugar de `@` (en su guía de migración sin interrupción lista `_dnsauth.www.<DOMINIO>` para el dominio raíz y `_dnsauth.<SUBDOMINIO>.<DOMINIO>` para subdominios); **confirmar el host exacto que muestra el portal ese día**. Si no hay sitio anterior que proteger, el host es `@`.
-   5. Guardar y esperar la validación en el portal.
-   6. Repetir para `www.electrometalicasceygom.com` si se va a usar: ahí el tipo de registro es **CNAME** (paso 4) y no hace falta TXT.
+   4. En el DNS del registrador crear un registro **TXT** con el código pegado, pero **no con el host `@` que muestra el portal**: Microsoft indica, para esta migración, escribir el host así:
+
+      | Tipo | Host | Valor |
+      |---|---|---|
+      | `TXT` | `_dnsauth.www.electrometalicasceygom.com` | el código que generó el portal |
+
+      (Algunos registradores piden el host sin el dominio, es decir `_dnsauth.www`; se usa la forma que acepte el panel del registrador, siempre la misma ruta de nombre.)
+   5. Guardar y esperar la validación en el portal (puede tardar; el TXT se propaga como cualquier registro).
+   6. Después de validado, el dominio raíz **sigue** apuntando al sitio anterior hasta el paso 2 del día del cambio, en el que se cambia el registro `ALIAS`/`A`.
+   7. Para `www` no hace falta TXT: se valida con el `CNAME` del día del cambio (paso 3 de "El día").
 4. Confirmar que el sitio nuevo, en su dirección de Azure, tiene lo que el cliente aprobó, incluidas `/cotizador/` y `/pqrsf/`.
 
 ## El día, en este orden
