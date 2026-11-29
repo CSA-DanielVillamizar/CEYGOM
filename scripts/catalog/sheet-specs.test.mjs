@@ -53,4 +53,15 @@ Nota: las dimensiones son en milímetros`);
     expect(parseSheet("Referencia Descripción | 100 | 100 | 20\nCN0101 Cruz 100 100 20").specs).toBeUndefined();
     expect(parseSheet("")).toEqual({ finishes: [], colors: [] });
   });
+
+  it("reads two-digit references and a material title that shares a line with the sentence (Anexo 10 layouts)", () => {
+    const { material } = parseSheet(`Referencia                 Especificación
+    TER01   Celda 1 medidor residencial
+Material                                                 acero frio
+Nuestros producto está fabricado a partir de laminas de
+(cold-rolled) calibres 22 y 20
+`);
+    expect(material).toBe("Láminas de acero frío (cold-rolled) calibres 22 y 20");
+    expect(parseSheet("Material\nNuestro producto este fabricado en acero frio (cold-rolled) calibre 18 (1.21mm)").material).toBe("Acero frío (cold-rolled) calibre 18 (1.21mm)");
+  });
 });

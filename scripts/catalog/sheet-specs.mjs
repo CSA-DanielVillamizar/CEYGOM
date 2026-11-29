@@ -35,7 +35,7 @@ function section(text, title) {
 function cleanMaterial(raw) {
   if (!raw) return undefined;
   let s = raw
-    .replace(/^Nuestros? productos? (est[aá] )?fabricados? (a partir de|en) /i, "")
+    .replace(/^Nuestros? productos? (est[aáe] )?fabricados? (a partir de|en) /i, "")
     .replace(/\blaminas\b/i, "láminas")
     .replace(/\bfrio\b/i, "frío")
     .replace(/\s+o su equivalente\s+/i, " (equivale a ")
@@ -90,7 +90,7 @@ function parseSpecTable(text) {
   const rows = {};
   for (const line of lines.slice(headerAt + 1)) {
     if (/^\s*(Nota|C[oó]digo|CODIGOS)/i.test(line)) break;
-    const m = line.match(/^\s*([A-Z]{1,4}\d{3,6}[A-Z]?)\s+(.+?)\s*$/);
+    const m = line.match(/^\s*([A-Z]{1,4}\d{2,6}[A-Z]?)\s+(.+?)\s*$/);
     if (!m) continue;
     // Trailing pure-number tokens are the dimension columns; "5*5" or "120cm" in the description are not.
     const tokens = m[2].replace(/(\d)\s?[Kk]g\/m\b/g, "$1").split(/\s+/).filter((t) => !/^[Kk]g\/m$/.test(t));
@@ -102,8 +102,14 @@ function parseSpecTable(text) {
   return Object.keys(rows).length ? { columns, rows } : undefined;
 }
 
+/** Sheets whose "Material" title shares a line with the first words of the sentence ("Material   acero frio ... (cold-rolled) calibres 22 y 20"). */
+function splitLayoutMaterial(text) {
+  const m = text.match(/acero\s+fr[ií]o\s+[\s\S]{0,120}?\(cold-rolled\)\s*calibres?\s+(\d+(?:\s*y\s*\d+)?)/i);
+  return m ? `Láminas de acero frío (cold-rolled) calibres ${m[1].replace(/\s+/g, " ")}` : undefined;
+}
+
 export function parseSheet(text) {
-  const material = cleanMaterial(section(text, "Material"));
+  const material = cleanMaterial(section(text, "Material")) ?? splitLayoutMaterial(text);
   const finishes = parseFinishes(section(text, "Acabado"));
   const colors = parseColors(text);
   const specs = parseSpecTable(text);

@@ -20,7 +20,7 @@ Generado por `scripts/catalog/import-catalog.mjs`. Lista lo que falta o debe con
 
 | Producto | Referencias leídas | Ficha | Pendiente |
 |---|---|---|---|
-| Canaletas | 24 | FT-MYV-11 | Descripción comercial y especificaciones aprobadas por la empresa |
+| Canaletas | 24 | PDF | Descripción comercial y especificaciones aprobadas por la empresa |
 | Curva horizontal exterior | 14 | FT-MYV-12 | Medidas por referencia (la tabla de la ficha no se puede leer con certeza; consultar el PDF); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
 | Curva horizontal interior | 14 | FT-MYV-13 | Medidas por referencia (la tabla de la ficha no se puede leer con certeza; consultar el PDF); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
 | Cruz ductos | 0 | FT-MYV-14 | Medidas por referencia (consultar la ficha); Tabla de referencias (la ficha no se puede leer como texto; consultar el PDF); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
@@ -61,8 +61,9 @@ Generado por `scripts/catalog/import-catalog.mjs`. Lista lo que falta o debe con
 | Celdas para seccionador | 1 | FT-MYV-47 | Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
 | Celdas para transformadores | 1 | FT-MYV-48 | Medidas por referencia (consultar la ficha); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
 | Equipo de medida y protección | 1 | FT-MYV-39 | Medidas por referencia (consultar la ficha); Descripción comercial y especificaciones aprobadas por la empresa |
-| Gabinetes de contadores | 17 | FT-MYV-38 | Medidas por referencia (consultar la ficha); Confirmar que la foto corresponde al producto; Descripción comercial y especificaciones aprobadas por la empresa |
-| ML de protección | 9 | FT-MYV-47 | Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
+| Gabinetes de contadores | 14 | PDF | Medidas por referencia (consultar la ficha); Confirmar que la foto corresponde al producto; Descripción comercial y especificaciones aprobadas por la empresa |
+| ML de protección | 8 | PDF | Medidas por referencia (consultar la ficha); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
+| Encerramientos metálicos | 0 | PDF | Medidas por referencia (consultar la ficha); Tabla de referencias (la ficha no se puede leer como texto; consultar el PDF); Foto real del producto (la actual es ilustrativa); Descripción comercial y especificaciones aprobadas por la empresa |
 | Gabinete de gas | 0 | falta | Ficha técnica; Descripción comercial y especificaciones aprobadas por la empresa |
 | Gabinete de incendio | 0 | falta | Ficha técnica; Descripción comercial y especificaciones aprobadas por la empresa |
 

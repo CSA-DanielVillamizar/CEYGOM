@@ -69,7 +69,7 @@ describe("product details", () => {
       expect(new Set(codes).size, slug).toBe(codes.length);
       for (const r of d.references) {
         total++;
-        expect(r.code, slug).toMatch(/^[A-Z]{1,4}\d{3,6}[A-Z]?$/);
+        expect(r.code, slug).toMatch(/^[A-Z]{1,4}\d{2,6}[A-Z]?$/);
         expect(r.text.trim().length, `${slug} ${r.code}`).toBeGreaterThan(2);
         expect(r.text, `${slug} ${r.code}`).not.toContain("�");
       }

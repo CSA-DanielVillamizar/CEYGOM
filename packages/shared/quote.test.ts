@@ -79,7 +79,7 @@ describe("QuoteRequestSchema", () => {
     expect(ok.success && ok.data.items[0]!.reference).toBe("BP0101");
     expect(withRef("").success && withRef("").data!.items[0]!.reference).toBeUndefined();
     expect(withRef(undefined).success).toBe(true);
-    for (const bad of ["BP", "0101", "bandeja 1", "BP0101; DROP", "ABCDE0101", "BP01"]) expect(withRef(bad).success, bad).toBe(false);
+    for (const bad of ["BP", "0101", "bandeja 1", "BP0101; DROP", "ABCDE0101", "BP1"]) expect(withRef(bad).success, bad).toBe(false);
   });
 
   it("requires at least one item and a quantity >= 1", () => {

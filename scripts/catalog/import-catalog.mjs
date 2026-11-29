@@ -46,7 +46,7 @@ function parseReferences(text) {
   const seen = new Set();
   const refs = [];
   for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z]{1,4}\d{3,6}[A-Z]?)\s+(.+?)\s*$/);
+    const m = line.match(/^\s*([A-Z]{1,4}\d{2,6}[A-Z]?)\s+(.+?)\s*$/);
     if (!m || seen.has(m[1])) continue;
     seen.add(m[1]);
     refs.push({ code: m[1], text: describe(m[2]) });
@@ -89,6 +89,8 @@ for (const p of manifest.products) {
     const text = execFileSync("pdftotext", ["-layout", "-enc", "UTF-8", src, "-"], { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
     references = parseReferences(text);
     facts = parseSheet(text);
+    // Some sheets print the color names and codes on separate lines that pdftotext cannot pair; the manifest then carries them (checked against the PDF).
+    if (facts.colors.length === 0 && p.colors) facts.colors = p.colors;
     // Dimensions are published only when the table lines up for (almost) every reference; otherwise the PDF is the source.
     if (facts.specs) {
       const covered = references.filter((r) => facts.specs.rows[r.code]).length;
