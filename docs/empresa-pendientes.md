@@ -14,7 +14,7 @@ Especificación del equipo de marca (v1, 29/11/2026). Todo lo marcado `[VALIDAR]
 | Otras certificaciones | Igual que RETIE | `otherCertifications` | No se muestran |
 | Correo comercial | Correo | `commercialEmail` | Fila oculta |
 | Horario | Horario | `schedule` | Fila oculta |
-| Documentos de proveedor | RUT, cámara de comercio, certificación bancaria vigentes (PDF) | `supplierDocs` | No hay botón ni frase sustituta |
+| Documentos de proveedor | RUT, cámara de comercio, certificación bancaria vigentes (PDF) | `supplierDocs` | "Solicite los documentos de proveedor al (604) 444 6733"; con correo comercial, "…a correo" |
 | Sectores | Los que el cliente confirme de la lista propuesta | `confirmedSectors` | Se oculta la sección |
 
 Los PDF (certificados y documentos de proveedor) se publican en `public/` y se enlazan con su ruta. **No se publica ninguna certificación sin su número, organismo y productos cubiertos.**

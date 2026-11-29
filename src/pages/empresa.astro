@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import RackCotas from "../components/RackCotas.astro";
 import { LEGAL, nitDisplay } from "../data/legal";
 import { LOGO } from "../data/brand";
-import { EMPRESA_PENDING, SECTOR_OPTIONS, visibleBlocks, yearsSince } from "../data/empresa";
+import { EMPRESA_PENDING, SECTOR_OPTIONS, supplierDocsAccess, visibleBlocks, yearsSince } from "../data/empresa";
 import { CATALOG_TOTALS } from "../lib/catalogTotals";
 import { organizationJsonLd } from "../lib/organization";
 import { buildWhatsappChatUrl } from "@shared/whatsapp";
@@ -14,6 +14,7 @@ const totals = CATALOG_TOTALS;
 // What the client has not delivered is hidden, not replaced by placeholder text (src/data/empresa.ts).
 const p = EMPRESA_PENDING;
 const show = visibleBlocks(p);
+const docsAccess = supplierDocsAccess(p);
 
 const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://electrometalicasceygom.com";
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined;
@@ -160,7 +161,7 @@ const label = "font-mono text-xs uppercase tracking-[0.18em]";
         <div class="p-6">
           <h3 class="text-lg">Fichas técnicas</h3>
           <p class="mt-2 text-steel-800">
-            Fichas en PDF con las referencias, el material y el acabado de cada producto: {fmt(totals.sheets)} fichas para {fmt(totals.products)} productos.
+            Fichas en PDF con las referencias, el material y el acabado de cada producto: {fmt(totals.sheets)} fichas.
           </p>
           <a href="/productos/" class="mt-4 inline-block font-semibold text-brand-700 underline">Ver productos y fichas</a>
         </div>
@@ -206,7 +207,7 @@ const label = "font-mono text-xs uppercase tracking-[0.18em]";
             </>
           )}
         </dl>
-        {show.supplierDocs && (
+        {docsAccess === "download" ? (
           <div class="mt-6 border-t border-steel-200 pt-5">
             <h3 class="text-base">Documentos de proveedor</h3>
             <ul class="mt-3 flex flex-wrap gap-3">
@@ -215,6 +216,14 @@ const label = "font-mono text-xs uppercase tracking-[0.18em]";
               ))}
             </ul>
           </div>
+        ) : (
+          <p class="mt-6 border-t border-steel-200 pt-5">
+            Solicite los documentos de proveedor {docsAccess === "email" ? (
+              <>a <a class="font-mono underline" href={`mailto:${p.commercialEmail}`}>{p.commercialEmail}</a></>
+            ) : (
+              <>al <a class="font-mono underline" href={LEGAL.phoneHref}>{LEGAL.phoneLabel}</a></>
+            )}.
+          </p>
         )}
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-block font-semibold text-brand-700 underline">Cómo llegar</a>
       </div>
