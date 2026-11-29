@@ -8,7 +8,7 @@ const apiDir = fileURLToPath(new URL(".", import.meta.url));
 rmSync(new URL("./dist", import.meta.url), { recursive: true, force: true });
 
 await build({
-  entryPoints: { "quote/index": "quote/index.ts" },
+  entryPoints: { "quote/index": "quote/index.ts", "pqrsf/index": "pqrsf/index.ts" },
   outdir: "dist",
   bundle: true,
   platform: "node",

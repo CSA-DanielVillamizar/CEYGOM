@@ -2,6 +2,7 @@
  * Receptor de leads del cotizador para Google Sheets y Google Drive (Google Apps Script).
  *
  * Guía de instalación: docs/integraciones/google-apps-script.md
+ * Las PQRSF (página /pqrsf) usan este mismo receptor: ver apps-script-pqrsf.gs y docs/integraciones/pqrsf.md
  *
  * Propiedades del script (Configuración del proyecto > Propiedades del script):
  *   WEBHOOK_TOKEN   Valor secreto; debe coincidir con el parámetro ?token= de LEADS_WEBHOOK_URL.
@@ -58,6 +59,8 @@ function doPost(e) {
     } catch (err) {
       return json_({ ok: false, error: 'invalid_json' });
     }
+    // Las PQRSF llegan por el mismo webhook y se procesan en apps-script-pqrsf.gs (mismo proyecto de Apps Script).
+    if (lead && lead.kind === 'pqrsf') return handlePqrsf_(lead);
     if (!lead || !/^COT-\d{4}-[A-Z0-9]{6}$/.test(lead.reference || '') || !lead.request || !lead.request.contact) {
       return json_({ ok: false, error: 'invalid_payload' });
     }
@@ -223,6 +226,8 @@ function acknowledge_(lead, rutSaved) {
     var intro = 'Recibimos su solicitud de cotización. Su referencia es ' + lead.reference + ': guárdela para cualquier consulta.';
     var closing = 'Un asesor revisará su solicitud y le responderá con una cotización formal. Este mensaje solo confirma la recepción: no es una cotización ni un compromiso de precio.';
     var contact = 'Si necesita algo, responda este correo o llámenos al ' + COMPANY_PHONE + '. ' + COMPANY_ADDRESS + '.';
+    var pqrsfUrl = site ? site + '/pqrsf/' : '';
+    var pqrsfLine = pqrsfUrl ? 'Si necesita radicar una petición, queja, reclamo o sugerencia, hágalo aquí: ' + pqrsfUrl : '';
     var privacy = 'Usamos sus datos únicamente para atender su solicitud, según nuestra política de tratamiento de datos personales';
     var legal = COMPANY_LEGAL_NAME + ' - NIT ' + COMPANY_NIT;
 
@@ -240,6 +245,7 @@ function acknowledge_(lead, rutSaved) {
       contact,
       '',
       privacy + (policyUrl ? ': ' + policyUrl : '.'),
+      pqrsfLine ? '\n' + pqrsfLine : '',
       '',
       legal
     ].join('\n');
@@ -257,6 +263,7 @@ function acknowledge_(lead, rutSaved) {
       (rutNote ? '<p>' + esc_(rutNote) + '</p>' : '') +
       '<p>' + esc_(closing) + '</p>' +
       '<p>' + esc_(contact) + '</p>' +
+      (pqrsfUrl ? '<p style="font-size:13px;color:#5B636D">Si necesita radicar una petición, queja, reclamo o sugerencia, <a href="' + esc_(pqrsfUrl) + '" style="color:#C8202A">hágalo aquí</a>.</p>' : '') +
       '<p style="font-size:13px;color:#5B636D">' + esc_(privacy) + (policyUrl ? ': <a href="' + esc_(policyUrl) + '" style="color:#C8202A">' + esc_(policyUrl) + '</a>' : '.') + '</p>' +
       '<div style="border-top:2px solid #C8202A;margin:14px 0 8px"></div>' +
       '<p style="font-size:12px;color:#5B636D;margin:0">' + esc_(legal) + '</p>' +
