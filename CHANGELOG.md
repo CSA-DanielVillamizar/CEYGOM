@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Auditoría del sitio (30/11/2026), puntos de esfuerzo bajo: en celular la tabla de referencias de cada producto pasa a tarjetas (código con «Copiar», descripción, medidas, cantidad, «Agregar» y WhatsApp a la vista, sin desplazamiento horizontal); el botón de WhatsApp usa el verde `#25D366` con texto Grafito (8,9:1) en el botón flotante, la barra inferior, Contacto y el cotizador; el botón flotante va en `<aside>` y la barra inferior en `<nav>`; la lista de especificaciones deja el título fuera del `<dl>`; los títulos que reciben el foco por programa ya no dibujan recuadro; «consúltala» pasa a «consúltela» y una prueba (`src/data/tono.test.ts`) falla si reaparece cualquier tuteo; el pie tiene cuatro columnas (marca, Productos, Empresa, Contacto con WhatsApp y «Cómo llegar»); las miniaturas de los renders declaran su proporción real. axe: 0 violaciones en 116 vistas (58 páginas en escritorio y celular); Lighthouse accesibilidad 100.
+
 ### Añadido
 
 - Generador de fichas técnicas con la nueva marca (`scripts/fichas/`, `npm run fichas:borradores`): una plantilla para los 50 productos, hecha desde los datos del catálogo, con marca de agua «BORRADOR · PARA REVISIÓN», y el paquete de revisión para el cliente (PDF unido y hoja de cálculo con «Dato actual», «Corrección» y «OK»). Es el primer entregable: **ninguna ficha nueva se publica ni se enlaza desde la web** hasta que el cliente la apruebe (`scripts/fichas/estado.json`, `docs/fichas.md`).
