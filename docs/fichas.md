@@ -33,6 +33,10 @@ Necesita Chrome o Edge (o `CHROME_PATH`) y `pip install pypdf openpyxl`. Tarda u
 - **Referencias**: una fila por referencia (365): descripción y medidas actuales, «Corrección» y «OK».
 - **Productos**: una fila por producto: línea, número de referencias, tipo de imagen, si tenía ficha anterior, «Ficha aprobada», iniciales, fecha y comentarios.
 
+## Renders mientras no hay fotos
+
+Donde el producto solo tiene una imagen ilustrativa (foto de otro producto) y las medidas salen de la ficha, la ficha muestra un **render 3D** con la leyenda «Render ilustrativo, medidas según ficha» (`scripts/fichas/renders/`, mapa `index.json`). Nunca reemplaza una foto real. Hoy: la bandeja porta cables (modelo del dibujo de la ficha 2011: rieles con pestañas de 16, 12 y 15 mm y travesaños de 30 × 11 mm; la separación de travesaños, el espesor y que «ancho» sea el ancho total son supuestos, indicados en la leyenda de los renders por referencia). Faltan los accesorios (cruz, te, curvas, reducciones) y las canaletas con accesorios, que no tienen modelo.
+
 ## Qué falta para el siguiente paso
 
 1. El cliente revisa y corrige en la hoja; se cargan las correcciones en los datos, se marca cada ficha como `aprobada` con fecha e iniciales y se genera la versión final (`/fichas/<producto>.pdf`, con la revisión dentro del documento).

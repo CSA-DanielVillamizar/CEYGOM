@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { allSlugs, fichaModel, FIELD_DEFS, loadCatalog, loadEstado, printable, ROOT } from "./model.mjs";
+import { allSlugs, fichaModel, FIELD_DEFS, loadCatalog, loadEstado, loadRenders, printable, ROOT } from "./model.mjs";
 import { fichaHtml, logoFiles } from "./template.mjs";
 
 let catalog;
@@ -105,5 +105,18 @@ describe("the sheet template", () => {
     expect(html).toContain("Imagen ilustrativa");
     const real = await fichaHtml(fichaModel("canaleta", catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
     expect(real).not.toContain("Imagen ilustrativa");
+  });
+
+  it("a 3D render takes the place of an illustrative picture only, is labelled as a render, and its file exists", async () => {
+    for (const [slug, r] of Object.entries(loadRenders())) {
+      expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.file)), `${slug}: ${r.file}`).toBe(true);
+      const first = catalog.PRODUCT_DETAILS[slug].images[0];
+      expect(!first || first.illustrative, `${slug} already has a real photo: a render must not replace it`).toBe(true);
+      const model = fichaModel(slug, catalog);
+      expect(model.photo.kind).toBe("render");
+      const html = await fichaHtml(model, { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
+      expect(html).toContain("Render ilustrativo, medidas según ficha");
+      expect(html).not.toContain("Imagen ilustrativa");
+    }
   });
 });

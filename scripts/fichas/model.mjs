@@ -62,6 +62,15 @@ export const FIELD_DEFS = [
 const FINISH_LABELS = { galvanizado: "Galvanizado", "pintura-electrostatica": "Pintura electrostática" };
 const SOURCE_OLD = "ficha 2009–2011";
 
+/**
+ * 3D renders that stand in for a photo while the client has none (scripts/fichas/renders/index.json: slug -> file).
+ * A render only goes in where its measures come from the data sheet; it is always labelled as a render, never as a photo.
+ */
+export function loadRenders() {
+  const file = path.join(ROOT, "scripts/fichas/renders/index.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+}
+
 /** Review state of a sheet. Starts unapproved: a sheet is approved only when the client says so (scripts/fichas/estado.json). */
 export function loadEstado() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/fichas/estado.json"), "utf8"));
@@ -100,6 +109,9 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
   const refs = details.references;
   const columns = details.specs?.columns ?? [];
   const image = details.images[0] ?? null;
+  const render = loadRenders()[slug] ?? null;
+  // A real photo is never replaced; a render only takes the place of an illustrative picture (or of none).
+  const useRender = Boolean(render) && (!image || image.illustrative);
   const state = estado[slug] ?? { revision: "01", fechaRevision: null, revisadoPor: null, aprobada: false };
   return {
     slug,
@@ -110,7 +122,11 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
     fields,
     columns,
     references: refs.map((r) => ({ code: r.code, text: r.text, values: details.specs?.rows[r.code] ?? [] })),
-    photo: image ? { file: image.file, illustrative: image.illustrative, confirm: image.confirm } : null,
+    photo: useRender
+      ? { kind: "render", file: render.file, illustrative: false, confirm: false, note: render.note ?? null }
+      : image
+        ? { kind: image.illustrative ? "ilustrativa" : "foto", file: image.file, illustrative: image.illustrative, confirm: image.confirm }
+        : null,
     hasLegacySheet: Boolean(details.ficha),
     pagePath: `/productos/${product.category}/${slug}/`,
     estado: state,
