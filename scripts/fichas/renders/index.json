@@ -42,5 +42,20 @@
     "file": "bandeja-reduccion-asimetrica.jpg",
     "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
     "extra": "Longitud de la transición aproximada."
+  },
+  "canaleta-te": {
+    "file": "canaleta-te.jpg",
+    "note": "Modelo 3D propio con ancho y alto de la ficha; forma según el dibujo; sin tapa ni división; brazos aproximados",
+    "extra": "Longitud de los brazos aproximada; se muestra sin tapa."
+  },
+  "canaleta-cruz-ductos": {
+    "file": "canaleta-cruz-ductos.jpg",
+    "note": "Modelo 3D propio con ancho y alto de la ficha; forma según el dibujo; sin tapa ni división; brazos aproximados",
+    "extra": "Longitud de los brazos aproximada; se muestra sin tapa."
+  },
+  "canaleta-curva-horizontal": {
+    "file": "canaleta-curva-horizontal.jpg",
+    "note": "Modelo 3D propio con ancho y alto de la ficha; forma según el dibujo; sin tapa ni división; brazos aproximados",
+    "extra": "Longitud de los brazos aproximada; se muestra sin tapa."
   }
 }
