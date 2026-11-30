@@ -25,4 +25,4 @@ Referencias, productos y fichas técnicas salen de `src/lib/catalogTotals.ts`, l
 
 ## Datos de la empresa
 
-Razón social, NIT y teléfono salen de `src/data/legal.ts` (la misma fuente del pie de página). La dirección se escribe como en el pie ("Calle 28 nro 57-13"), y los datos estructurados `LocalBusiness` + `Organization` se arman con `src/lib/organization.ts`, compartido con el inicio para que ambas páginas describan la misma entidad (`@id` común).
+Razón social, NIT y teléfono salen de `src/data/legal.ts` (la misma fuente del pie de página). La dirección se escribe como en el pie ("Calle 28 # 57-13", la forma habitual en Colombia y la del equipo de marca), y los datos estructurados `LocalBusiness` + `Organization` se arman con `src/lib/organization.ts`, compartido con el inicio para que ambas páginas describan la misma entidad (`@id` común).

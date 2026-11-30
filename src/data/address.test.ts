@@ -18,14 +18,14 @@ const FILES = [
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 
 describe("company address", () => {
-  it('is always "Calle 28 nro 57-13, Unidad Industrial de Belén" in the text people read', () => {
+  it('is always "Calle 28 # 57-13, Unidad Industrial de Belén" in the text people read', () => {
     let found = 0;
     for (const file of FILES) {
       for (const line of read(file).split(/\r?\n/)) {
         if (/encodeURIComponent|maps\/search/.test(line)) continue; // map search queries
         for (const m of line.matchAll(/Calle 28[^,"'<>]*57-13(?:, [^"'<>]*)?/g)) {
           found++;
-          expect(m[0], `${file}: ${line.trim()}`).toMatch(/^Calle 28 nro 57-13, Unidad Industrial de Belén/);
+          expect(m[0], `${file}: ${line.trim()}`).toMatch(/^Calle 28 # 57-13, Unidad Industrial de Belén/);
         }
       }
     }
