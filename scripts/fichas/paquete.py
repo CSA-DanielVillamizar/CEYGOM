@@ -126,7 +126,7 @@ prods = wb.create_sheet("Productos")
 rows = []
 for m in models:
     photo = m["photo"]
-    img = "Sin imagen" if not photo else ("Render ilustrativo (medidas según ficha)" if photo.get("kind") == "render" else "Ilustrativa" if photo["illustrative"] else ("Foto real, por confirmar" if photo["confirm"] else "Foto real"))
+    img = "Sin imagen" if not photo else ("Render ilustrativo (medidas según ficha)" if photo.get("kind") == "render" else "Foto de la ficha anterior, por confirmar" if photo.get("kind") == "foto-ficha-anterior" else "Ilustrativa" if photo["illustrative"] else ("Foto real, por confirmar" if photo["confirm"] else "Foto real"))
     rows.append([m["slug"], m["name"], m["categoryLabel"], len(m["references"]), img, "Sí" if m["hasLegacySheet"] else "No", f"borradores/{m['slug']}.pdf", "", "", "", ""])
 sheet(prods, ["Producto", "Nombre", "Línea", "N.º referencias", "Imagen actual", "Tiene ficha anterior", "Borrador", "Ficha aprobada", "Revisó (iniciales)", "Fecha", "Comentarios"], [26, 32, 22, 12, 24, 14, 38, 12, 14, 12, 50], rows, edit_cols=(8, 9, 10, 11))
 yes_no3 = DataValidation(type="list", formula1='"Sí,No"', allow_blank=True)

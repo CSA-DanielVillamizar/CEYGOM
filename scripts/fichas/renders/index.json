@@ -57,5 +57,35 @@
     "file": "canaleta-curva-horizontal.jpg",
     "note": "Modelo 3D propio con ancho y alto de la ficha; forma según el dibujo; sin tapa ni división; brazos aproximados",
     "extra": "Longitud de los brazos aproximada; se muestra sin tapa."
+  },
+  "canaleta-tapas-sencillas": {
+    "file": "canaleta-tapas-sencillas.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
+  },
+  "canaleta-tapas-sencillas-realzadas": {
+    "file": "canaleta-tapas-sencillas-realzadas.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
+  },
+  "canaleta-tapas-dobles": {
+    "file": "canaleta-tapas-dobles.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
+  },
+  "canaleta-tapas-dobles-realzadas": {
+    "file": "canaleta-tapas-dobles-realzadas.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
+  },
+  "canaleta-tapas-triples": {
+    "file": "canaleta-tapas-triples.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
+  },
+  "canaleta-tapas-triples-realzadas": {
+    "file": "canaleta-tapas-triples-realzadas.png",
+    "kind": "foto-ficha-anterior",
+    "note": "Foto real contenida en la ficha de 2011 del producto"
   }
 }

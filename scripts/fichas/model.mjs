@@ -123,7 +123,7 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
     columns,
     references: refs.map((r) => ({ code: r.code, text: r.text, values: details.specs?.rows[r.code] ?? [] })),
     photo: useRender
-      ? { kind: "render", file: render.file, illustrative: false, confirm: false, note: render.note ?? null, extra: render.extra ?? null }
+      ? { kind: render.kind ?? "render", file: render.file, illustrative: false, confirm: false, note: render.note ?? null, extra: render.extra ?? null }
       : image
         ? { kind: image.illustrative ? "ilustrativa" : "foto", file: image.file, illustrative: image.illustrative, confirm: image.confirm }
         : null,
