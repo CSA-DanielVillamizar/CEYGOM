@@ -1,0 +1,46 @@
+{
+  "bandeja-porta-cables": {
+    "file": "bandeja-porta-cables.jpg",
+    "note": "BP0701, tramo de 600 mm; separación de travesaños y espesor aproximados"
+  },
+  "bandeja-cruz": {
+    "file": "bandeja-cruz.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Longitud de los brazos aproximada."
+  },
+  "bandeja-te": {
+    "file": "bandeja-te.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Longitud de los brazos aproximada."
+  },
+  "bandeja-curva-horizontal-45": {
+    "file": "bandeja-curva-horizontal-45.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Radio de curvatura aproximado."
+  },
+  "bandeja-curva-horizontal-90": {
+    "file": "bandeja-curva-horizontal-90.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Radio de curvatura aproximado."
+  },
+  "bandeja-curva-vertical-exterior": {
+    "file": "bandeja-curva-vertical-exterior.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Radio de curvatura aproximado."
+  },
+  "bandeja-curva-vertical-interior": {
+    "file": "bandeja-curva-vertical-interior.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Radio de curvatura aproximado."
+  },
+  "bandeja-reduccion-simetrica": {
+    "file": "bandeja-reduccion-simetrica.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Longitud de la transición aproximada."
+  },
+  "bandeja-reduccion-asimetrica": {
+    "file": "bandeja-reduccion-asimetrica.jpg",
+    "note": "Modelo 3D propio con alto y ancho de la ficha; forma según el dibujo; travesaños y espesor aproximados",
+    "extra": "Longitud de la transición aproximada."
+  }
+}

@@ -8,3 +8,4 @@ api/local.settings.json
 !.env.example
 *.log
 api/pqrsf/preview-server.cjs
+build/
