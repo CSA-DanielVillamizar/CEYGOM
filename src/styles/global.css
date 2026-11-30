@@ -55,6 +55,9 @@
   --color-steel-600: #5b636d;
   --color-steel-800: #2b3138;
   --color-steel-900: #16191d;
+  /* WhatsApp green with Grafito text: 8.9:1 (white on the usual dark green is only 3.2:1). */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-700: #1ebe5a;
   /* Ámbar: ONLY for safety warnings, never decorative. */
   --color-amber-safety: #f2a900;
 
@@ -94,6 +97,12 @@ h1,
 :focus-visible {
   outline: 3px solid var(--color-brand-600);
   outline-offset: 2px;
+}
+
+/* Headings that receive focus from the code (step changes, form results) are not controls: no ring around them. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 /* Signature shape: the top-right corner cut at 45 degrees (primary buttons and line cards). clip-path also clips

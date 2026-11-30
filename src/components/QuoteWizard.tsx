@@ -401,7 +401,7 @@ export default function QuoteWizard() {
         {!submit.result.webhookDelivered && state.rutFile && (
           <p className="mt-2 text-steel-600">No pudimos guardar el RUT que adjuntó. Envíelo por WhatsApp junto con su referencia para completar la facturación.</p>
         )}
-        <a href={submit.result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-sm bg-green-600 px-5 py-3 font-bold text-white hover:bg-green-700">
+        <a href={submit.result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-sm bg-whatsapp px-5 py-3 font-bold text-steel-900 hover:bg-whatsapp-700">
           Enviar resumen por WhatsApp
         </a>
       </div>
