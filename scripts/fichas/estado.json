@@ -1,0 +1,302 @@
+{
+  "bandeja-porta-cables": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-cruz": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-curva-horizontal-45": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-curva-horizontal-90": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-curva-vertical-exterior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-curva-vertical-interior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-reduccion-asimetrica": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-reduccion-simetrica": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-te": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-horizontal-exterior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-horizontal-interior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-cruz-ductos": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-vertical": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-horizontal": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-vertical-exterior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-curva-vertical-interior": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-dobles-realzadas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-dobles": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-sencillas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-sencillas-realzadas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-triples-realzadas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-tapas-triples": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-te": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "canaleta-te-ductos": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-19-pulgadas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "multitoma-19-pulgadas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "multitoma-5-salidas-dobles": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "multitoma-5-salidas-dobles-reguladas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "multitoma-grado-hospitalario": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "organizador-tipo-varilla": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "rack-cerrado-abatible": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "rack-cerrado-un-cuerpo": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "rack-de-piso": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "rack-abierto-de-pared": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "patch-panel": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "bandeja-fibra-optica": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "celda-seccionador": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "celda-transformador": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "equipo-medida-proteccion": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "gabinete-contadores": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "ml-proteccion": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "encerramientos": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "gabinete-de-gas": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "gabinete-de-incendio": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "soporte-aereo": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "soporte-peldano": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "soporte-plancha": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "soporte-repisa": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  },
+  "soporte-universal": {
+    "revision": "01",
+    "fechaRevision": null,
+    "revisadoPor": null,
+    "aprobada": false
+  }
+}
