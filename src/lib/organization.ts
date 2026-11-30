@@ -26,7 +26,7 @@ export function organizationJsonLd({ siteUrl, description, logoUrl, foundingYear
     ...(foundingYear ? { foundingDate: String(foundingYear) } : {}),
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Calle 28 nro 57-13, Unidad Industrial de Belén",
+      streetAddress: "Calle 28 # 57-13, Unidad Industrial de Belén",
       addressLocality: "Medellín",
       addressRegion: "Antioquia",
       addressCountry: "CO",

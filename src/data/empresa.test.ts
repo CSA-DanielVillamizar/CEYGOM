@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPRESA_PENDING, visibleBlocks, yearsSince, type Certification, type EmpresaPending } from "./empresa";
+import { EMPRESA_PENDING, supplierDocsAccess, visibleBlocks, yearsSince, type Certification, type EmpresaPending } from "./empresa";
 
 const img = { src: "/x.webp", width: 10, height: 10, format: "webp" } as never;
 const cert: Certification = { name: "RETIE", edition: "2024", certificateNumber: "N-1", body: "Organismo", covers: "Gabinetes", pdf: "/documentos/retie.pdf" };
@@ -64,5 +64,12 @@ describe("visibleBlocks", () => {
   it("documents, sectors and the hero photo appear only when delivered", () => {
     const v = visibleBlocks({ ...EMPRESA_PENDING, supplierDocs: [{ label: "RUT", href: "/documentos/rut.pdf" }], confirmedSectors: ["Industria"], heroPhoto: { image: img, alt: "Planta" } });
     expect(v.supplierDocs && v.sectors && v.heroPhoto).toBe(true);
+  });
+
+  it("supplier documents: download when delivered, otherwise ask by e-mail if there is one, and by phone until then", () => {
+    expect(supplierDocsAccess(EMPRESA_PENDING)).toBe("phone");
+    expect(supplierDocsAccess({ ...EMPRESA_PENDING, commercialEmail: "compras@ejemplo.test" })).toBe("email");
+    expect(supplierDocsAccess({ ...EMPRESA_PENDING, commercialEmail: " " })).toBe("phone");
+    expect(supplierDocsAccess({ ...EMPRESA_PENDING, supplierDocs: [{ label: "RUT", href: "/rut.pdf" }] })).toBe("download");
   });
 });

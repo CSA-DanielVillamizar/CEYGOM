@@ -115,5 +115,14 @@ export function visibleBlocks(p: EmpresaPending = EMPRESA_PENDING): VisibleBlock
   };
 }
 
+/**
+ * How a buyer gets the supplier documents: download them when the client delivers the PDFs; otherwise ask for them at the
+ * commercial e-mail once it exists, and by phone until then (the phone is already public data).
+ */
+export function supplierDocsAccess(p: EmpresaPending = EMPRESA_PENDING): "download" | "email" | "phone" {
+  if (p.supplierDocs.length > 0) return "download";
+  return p.commercialEmail?.trim() ? "email" : "phone";
+}
+
 /** Years of activity for the figure, computed from the founding year (never typed by hand). */
 export const yearsSince = (year: number, now: Date = new Date()): number => Math.max(0, now.getFullYear() - year);

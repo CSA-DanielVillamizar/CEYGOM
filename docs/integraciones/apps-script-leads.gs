@@ -33,7 +33,7 @@ var MAX_ACK_PER_ADDRESS_PER_DAY = 3;
 var COMPANY_LEGAL_NAME = 'Electro Metálicas Ceygom S.A.S.';
 var COMPANY_NIT = '900.456.873-5';
 var COMPANY_PHONE = '(604) 444 6733';
-var COMPANY_ADDRESS = 'Calle 28 nro 57-13, Unidad Industrial de Belén, Medellín';
+var COMPANY_ADDRESS = 'Calle 28 # 57-13, Unidad Industrial de Belén, Medellín';
 var HEADERS = [
   'Referencia', 'Fecha (UTC)', 'Productos', 'Ciudad', 'Fecha requerida', 'Entorno',
   'Notas del proyecto', 'Tipo de persona', 'Razón social', 'Nombre', 'NIT / cédula', 'DV',

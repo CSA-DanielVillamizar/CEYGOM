@@ -5,7 +5,7 @@ export const LEGAL = {
   // Provided by the company (octubre de 2026). The NIT's verification digit is checked by legal.test.ts.
   legalName: "Electro Metálicas Ceygom S.A.S." as string | undefined,
   nit: "900456873-5" as string | undefined,
-  address: "Calle 28 nro 57-13, Unidad Industrial de Belén, Medellín, Colombia",
+  address: "Calle 28 # 57-13, Unidad Industrial de Belén, Medellín, Colombia",
   phoneLabel: "(604) 444 6733",
   phoneHref: "tel:+576044446733",
   // TODO(negocio): correo designado para consultas y reclamos de datos personales.

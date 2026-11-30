@@ -14,7 +14,7 @@ Especificación del equipo de marca (v1, 29/11/2026). Todo lo marcado `[VALIDAR]
 | Otras certificaciones | Igual que RETIE | `otherCertifications` | No se muestran |
 | Correo comercial | Correo | `commercialEmail` | Fila oculta |
 | Horario | Horario | `schedule` | Fila oculta |
-| Documentos de proveedor | RUT, cámara de comercio, certificación bancaria vigentes (PDF) | `supplierDocs` | No hay botón ni frase sustituta |
+| Documentos de proveedor | RUT, cámara de comercio, certificación bancaria vigentes (PDF) | `supplierDocs` | "Solicite los documentos de proveedor al (604) 444 6733"; con correo comercial, "…a correo" |
 | Sectores | Los que el cliente confirme de la lista propuesta | `confirmedSectors` | Se oculta la sección |
 
 Los PDF (certificados y documentos de proveedor) se publican en `public/` y se enlazan con su ruta. **No se publica ninguna certificación sin su número, organismo y productos cubiertos.**
@@ -25,4 +25,4 @@ Referencias, productos y fichas técnicas salen de `src/lib/catalogTotals.ts`, l
 
 ## Datos de la empresa
 
-Razón social, NIT y teléfono salen de `src/data/legal.ts` (la misma fuente del pie de página). La dirección se escribe como en el pie ("Calle 28 nro 57-13"), y los datos estructurados `LocalBusiness` + `Organization` se arman con `src/lib/organization.ts`, compartido con el inicio para que ambas páginas describan la misma entidad (`@id` común).
+Razón social, NIT y teléfono salen de `src/data/legal.ts` (la misma fuente del pie de página). La dirección se escribe como en el pie ("Calle 28 # 57-13", la forma habitual en Colombia y la del equipo de marca), y los datos estructurados `LocalBusiness` + `Organization` se arman con `src/lib/organization.ts`, compartido con el inicio para que ambas páginas describan la misma entidad (`@id` común).
