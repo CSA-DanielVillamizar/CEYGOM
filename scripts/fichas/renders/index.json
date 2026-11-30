@@ -61,31 +61,55 @@
   "canaleta-tapas-sencillas": {
     "file": "canaleta-tapas-sencillas.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-sencillas-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   },
   "canaleta-tapas-sencillas-realzadas": {
     "file": "canaleta-tapas-sencillas-realzadas.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-sencillas-realzadas-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   },
   "canaleta-tapas-dobles": {
     "file": "canaleta-tapas-dobles.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-dobles-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   },
   "canaleta-tapas-dobles-realzadas": {
     "file": "canaleta-tapas-dobles-realzadas.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-dobles-realzadas-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   },
   "canaleta-tapas-triples": {
     "file": "canaleta-tapas-triples.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-triples-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   },
   "canaleta-tapas-triples-realzadas": {
     "file": "canaleta-tapas-triples-realzadas.png",
     "kind": "foto-ficha-anterior",
-    "note": "Foto real contenida en la ficha de 2011 del producto"
+    "note": "Foto real contenida en la ficha de 2011 del producto",
+    "second": {
+      "file": "canaleta-tapas-triples-realzadas-render.jpg",
+      "extra": "Tamaño y posición de los troqueles aproximados."
+    }
   }
 }
