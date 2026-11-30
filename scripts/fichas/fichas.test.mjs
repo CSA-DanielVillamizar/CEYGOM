@@ -108,7 +108,7 @@ describe("the sheet template", () => {
   });
 
   it("a 3D render takes the place of an illustrative picture only, is labelled as a render, and its file exists", async () => {
-    for (const [slug, r] of Object.entries(loadRenders())) {
+    for (const [slug, r] of Object.entries(loadRenders()).filter(([, e]) => !e.kind)) {
       expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.file)), `${slug}: ${r.file}`).toBe(true);
       const first = catalog.PRODUCT_DETAILS[slug].images[0];
       expect(!first || first.illustrative, `${slug} already has a real photo: a render must not replace it`).toBe(true);
@@ -117,6 +117,17 @@ describe("the sheet template", () => {
       const html = await fichaHtml(model, { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
       expect(html).toContain("Render ilustrativo, medidas según ficha");
       if (r.extra) expect(html).toContain(r.extra);
+      expect(html).not.toContain("Imagen ilustrativa");
+    }
+  });
+
+  it("a photo taken from the previous sheet stands in for an illustrative picture and is labelled as such", async () => {
+    for (const [slug, r] of Object.entries(loadRenders()).filter(([, e]) => e.kind === "foto-ficha-anterior")) {
+      expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.file)), `${slug}: ${r.file}`).toBe(true);
+      const first = catalog.PRODUCT_DETAILS[slug].images[0];
+      expect(!first || first.illustrative, `${slug} already has a real photo`).toBe(true);
+      const html = await fichaHtml(fichaModel(slug, catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
+      expect(html).toContain("Foto de la ficha anterior, por confirmar");
       expect(html).not.toContain("Imagen ilustrativa");
     }
   });
