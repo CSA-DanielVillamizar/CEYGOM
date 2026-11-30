@@ -116,6 +116,7 @@ describe("the sheet template", () => {
       expect(model.photo.kind).toBe("render");
       const html = await fichaHtml(model, { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
       expect(html).toContain("Render ilustrativo, medidas según ficha");
+      if (r.extra) expect(html).toContain(r.extra);
       expect(html).not.toContain("Imagen ilustrativa");
     }
   });

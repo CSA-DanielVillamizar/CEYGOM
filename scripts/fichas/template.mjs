@@ -118,7 +118,7 @@ ${mode === "borrador" ? '<div class="mark">BORRADOR · PARA REVISIÓN</div>' : "
 <header class="band"><img src="${logo}" alt="CEYGOM Electro Metálicas"><div class="tag">Ficha técnica<b>${esc(model.categoryLabel)}</b></div></header>
 <p class="code">${esc(model.codeLine)}</p>
 <h1>${esc(model.name)}</h1>
-${photo ? `<div class="media">${model.photo.kind === "render" ? '<span class="cap">Render ilustrativo, medidas según ficha</span>' : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}"></div>` : ""}
+${photo ? `<div class="media">${model.photo.kind === "render" ? `<span class="cap">Render ilustrativo, medidas según ficha${model.photo.extra ? `. ${esc(model.photo.extra)}` : ""}</span>` : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}"></div>` : ""}
 ${rows.length ? `<h2>Especificaciones</h2><table class="spec">${rows.map((f) => `<tr><td>${esc(f.label)}</td><td>${esc(f.value)}</td></tr>`).join("")}</table>` : ""}
 ${model.references.length ? `<h2>Referencias${hasSpecs ? " y medidas" : ""}</h2><table class="refs"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>` : ""}
 ${hasSpecs ? '<p class="notes">Medidas en milímetros.</p>' : ""}
