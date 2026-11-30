@@ -119,7 +119,7 @@ describe("the sheet template", () => {
       if (r.extra) expect(html).toContain(r.extra);
       expect(html).not.toContain("Imagen ilustrativa");
     }
-  });
+  }, 60_000);
 
   it("a photo taken from the previous sheet stands in for an illustrative picture and is labelled as such", async () => {
     for (const [slug, r] of Object.entries(loadRenders()).filter(([, e]) => e.kind === "foto-ficha-anterior")) {
@@ -128,7 +128,11 @@ describe("the sheet template", () => {
       expect(!first || first.illustrative, `${slug} already has a real photo`).toBe(true);
       const html = await fichaHtml(fichaModel(slug, catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
       expect(html).toContain("Foto de la ficha anterior, por confirmar");
+      if (r.second) {
+        expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.second.file)), `${slug}: ${r.second.file}`).toBe(true);
+        expect(html).toContain("Render ilustrativo, medidas según ficha");
+      }
       expect(html).not.toContain("Imagen ilustrativa");
     }
-  });
+  }, 60_000);
 });

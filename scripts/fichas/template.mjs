@@ -53,6 +53,11 @@ body{font:400 9pt/1.35 "IBM Plex Sans",sans-serif;color:var(--grafito)}
 h1{font:800 18pt/1.15 "Archivo",sans-serif;margin:1mm 0 1.5mm}
 .media{margin:5mm 0 4mm;border:1px solid var(--ral);background:#fff;text-align:center;padding:3mm;position:relative}
 .media img{max-width:100%;max-height:var(--img-h,60mm);object-fit:contain}
+.media:has(.cap2){padding-top:9mm}
+.media:has(.cap2) img{width:49%;max-width:49%}
+.media:has(.cap2) .cap{max-width:46%}
+.media .cap2{max-width:46%;text-align:right}
+.media .cap2{position:absolute;right:3mm;top:2mm;font:400 7pt "IBM Plex Mono",monospace;color:var(--lamina)}
 .media .cap{position:absolute;left:3mm;top:2mm;font:400 7pt "IBM Plex Mono",monospace;color:var(--lamina)}
 h2{font:700 8.5pt "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:4mm 0 1.5mm}
 table{width:100%;border-collapse:collapse}
@@ -92,6 +97,7 @@ export async function fichaHtml(model, { catalog, mode, siteUrl }) {
   const { LEGAL, nitDisplay } = catalog;
   const logo = pathToFileURL(logoFiles().negativo).href;
   const photo = model.photo ? await photoDataUri(model.photo.file, model.photo.kind) : null;
+  const second = model.photo?.second ? await photoDataUri(model.photo.second.file, "render") : null;
   const pageUrl = new URL(model.pagePath, siteUrl).toString();
   const qr = await qrDataUri(pageUrl);
   const rows = model.fields.filter((f) => printable(f, mode));
@@ -118,7 +124,7 @@ ${mode === "borrador" ? '<div class="mark">BORRADOR · PARA REVISIÓN</div>' : "
 <header class="band"><img src="${logo}" alt="CEYGOM Electro Metálicas"><div class="tag">Ficha técnica<b>${esc(model.categoryLabel)}</b></div></header>
 <p class="code">${esc(model.codeLine)}</p>
 <h1>${esc(model.name)}</h1>
-${photo ? `<div class="media">${model.photo.kind === "foto-ficha-anterior" ? '<span class="cap">Foto de la ficha anterior, por confirmar</span>' : model.photo.kind === "render" ? `<span class="cap">Render ilustrativo, medidas según ficha${model.photo.extra ? `. ${esc(model.photo.extra)}` : ""}</span>` : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}"></div>` : ""}
+${photo ? `<div class="media">${model.photo.kind === "foto-ficha-anterior" ? '<span class="cap">Foto de la ficha anterior, por confirmar</span>' : model.photo.kind === "render" ? `<span class="cap">Render ilustrativo, medidas según ficha${model.photo.extra ? `. ${esc(model.photo.extra)}` : ""}</span>` : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}">${second ? `<img src="${second}" alt="Render de ${esc(model.name)}"><span class="cap2">Render ilustrativo, medidas según ficha${model.photo.second.extra ? `. ${esc(model.photo.second.extra)}` : ""}</span>` : ""}</div>` : ""}
 ${rows.length ? `<h2>Especificaciones</h2><table class="spec">${rows.map((f) => `<tr><td>${esc(f.label)}</td><td>${esc(f.value)}</td></tr>`).join("")}</table>` : ""}
 ${model.references.length ? `<h2>Referencias${hasSpecs ? " y medidas" : ""}</h2><table class="refs"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>` : ""}
 ${hasSpecs ? '<p class="notes">Medidas en milímetros.</p>' : ""}
