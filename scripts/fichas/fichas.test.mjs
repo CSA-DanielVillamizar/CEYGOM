@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { allSlugs, fichaModel, FIELD_DEFS, loadCatalog, loadEstado, loadRenders, printable, ROOT } from "./model.mjs";
+import { allSlugs, fichaModel, FIELD_DEFS, loadCatalog, loadEstado, loadMedidas, printable, ROOT } from "./model.mjs";
 import { fichaHtml, logoFiles } from "./template.mjs";
 
 let catalog;
@@ -17,9 +17,16 @@ describe("technical sheets come from the catalog data", () => {
       const model = fichaModel(slug, catalog);
       const d = catalog.PRODUCT_DETAILS[slug];
       expect(model.name, slug).toBe(catalog.PRODUCTS.find((p) => p.slug === slug).name);
-      expect(model.references.map((r) => [r.code, r.text]), slug).toEqual(d.references.map((r) => [r.code, r.text]));
-      expect(model.columns, slug).toEqual(d.specs?.columns ?? []);
-      for (const r of model.references) expect(r.values, `${slug} ${r.code}`).toEqual(d.specs?.rows[r.code] ?? []);
+      const medidas = d.specs ? null : loadMedidas()[slug];
+      // measures read from the 2009-2011 sheet only where the catalog has none; the catalog's own table wins
+      if (!medidas) {
+        expect(model.references.map((r) => [r.code, r.text]), slug).toEqual(d.references.map((r) => [r.code, r.text]));
+        expect(model.columns, slug).toEqual(d.specs?.columns ?? []);
+        for (const r of model.references) expect(r.values, `${slug} ${r.code}`).toEqual(d.specs?.rows[r.code] ?? []);
+      } else {
+        expect(model.columns, slug).toEqual(medidas.columns);
+        for (const ref of d.references) expect(model.references.some((r) => r.code === ref.code && r.text === ref.text), `${slug} ${ref.code}`).toBe(true);
+      }
       expect(model.fields.find((f) => f.key === "material").value, slug).toBe(d.material?.trim() || null);
       expect(model.fields.map((f) => f.key), slug).toEqual(FIELD_DEFS.map((f) => f.key));
     }
@@ -106,33 +113,78 @@ describe("the sheet template", () => {
     const real = await fichaHtml(fichaModel("canaleta", catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
     expect(real).not.toContain("Imagen ilustrativa");
   });
+});
 
-  it("a 3D render takes the place of an illustrative picture only, is labelled as a render, and its file exists", async () => {
-    for (const [slug, r] of Object.entries(loadRenders()).filter(([, e]) => !e.kind)) {
-      expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.file)), `${slug}: ${r.file}`).toBe(true);
-      const first = catalog.PRODUCT_DETAILS[slug].images[0];
-      expect(!first || first.illustrative, `${slug} already has a real photo: a render must not replace it`).toBe(true);
+describe("the picture of each sheet is the product's own", () => {
+  const withPhoto = () => allSlugs(catalog).map((slug) => fichaModel(slug, catalog));
+
+  it("goes real photo, then the image of its own sheet, then the line drawing of its family", () => {
+    expect(fichaModel("rack-de-piso", catalog).photo.kind).toBe("foto");
+    expect(fichaModel("bandeja-cruz", catalog).photo.kind).toBe("ficha");
+    expect(fichaModel("canaleta-tapas-triples", catalog).photo.kind).toBe("ficha");
+    // no sheet image and no photo: only these two
+    const drawings = withPhoto().filter((m) => m.photo.kind === "dibujo").map((m) => m.slug).sort();
+    expect(drawings).toEqual(["bandeja-curva-horizontal-90", "rack-abierto-de-pared"]);
+  });
+
+  it("only a line drawing is marked as illustrative, and every picture file exists", () => {
+    for (const m of withPhoto()) {
+      expect(m.photo.illustrative, m.slug).toBe(m.photo.kind === "dibujo");
+      expect(fs.existsSync(path.join(ROOT, m.photo.file)), `${m.slug}: ${m.photo.file}`).toBe(true);
+    }
+  });
+
+  it("each cut-out photo is used by one product only", () => {
+    const seen = new Map();
+    for (const m of withPhoto().filter((x) => x.photo.kind === "foto")) {
+      expect(seen.get(m.photo.file), `${m.slug} repeats the photo of ${seen.get(m.photo.file)}`).toBeUndefined();
+      seen.set(m.photo.file, m.slug);
+    }
+  });
+
+  it("labels a drawing as illustrative and nothing else", async () => {
+    const ctx = { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" };
+    expect(await fichaHtml(fichaModel("rack-abierto-de-pared", catalog), ctx)).toContain("Imagen ilustrativa");
+    for (const slug of ["bandeja-cruz", "rack-de-piso"]) expect(await fichaHtml(fichaModel(slug, catalog), ctx)).not.toContain("Imagen ilustrativa");
+  }, 60_000);
+});
+
+describe("measures read from the 2009-2011 sheets", () => {
+  const crudo = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/fichas/medidas/crudo.json"), "utf8"));
+
+  it("are marked as coming from the old sheet and not verified", () => {
+    for (const [slug, m] of Object.entries(loadMedidas())) {
+      expect(m.source, slug).toBe("ficha 2009–2011");
+      expect(m.verified, slug).toBe(false);
       const model = fichaModel(slug, catalog);
-      expect(model.photo.kind).toBe("render");
-      const html = await fichaHtml(model, { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
-      expect(html).toContain("Render ilustrativo, medidas según ficha");
-      if (r.extra) expect(html).toContain(r.extra);
-      expect(html).not.toContain("Imagen ilustrativa");
+      expect(model.measures === null || (model.measures.source === "ficha 2009–2011" && model.measures.verified === false), slug).toBe(true);
     }
-  }, 60_000);
+  });
 
-  it("a photo taken from the previous sheet stands in for an illustrative picture and is labelled as such", async () => {
-    for (const [slug, r] of Object.entries(loadRenders()).filter(([, e]) => e.kind === "foto-ficha-anterior")) {
-      expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.file)), `${slug}: ${r.file}`).toBe(true);
-      const first = catalog.PRODUCT_DETAILS[slug].images[0];
-      expect(!first || first.illustrative, `${slug} already has a real photo`).toBe(true);
-      const html = await fichaHtml(fichaModel(slug, catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
-      expect(html).toContain("Foto de la ficha anterior, por confirmar");
-      if (r.second) {
-        expect(fs.existsSync(path.join(ROOT, "scripts/fichas/renders", r.second.file)), `${slug}: ${r.second.file}`).toBe(true);
-        expect(html).toContain("Render ilustrativo, medidas según ficha");
+  it("nothing is invented: every value is one printed in the sheet, and a missing one stays empty", () => {
+    for (const [slug, m] of Object.entries(loadMedidas())) {
+      const printed = crudo[slug].rows;
+      expect(m.columns, slug).toEqual(crudo[slug].columns);
+      for (const r of m.references) {
+        if (r.values.every((v) => v === null)) continue;
+        expect(printed.some((p) => JSON.stringify(p.valores) === JSON.stringify(r.values)), `${slug} ${r.code}: ${JSON.stringify(r.values)}`).toBe(true);
       }
-      expect(html).not.toContain("Imagen ilustrativa");
     }
-  }, 60_000);
+  });
+
+  it("an empty cell is listed for the client to confirm", () => {
+    const m = loadMedidas()["patch-panel"];
+    expect(m.empty.length).toBe(m.references.length); // "Ancho total" is blank in the sheet, for every row
+    expect(m.empty.every((e) => e.column.startsWith("Ancho total"))).toBe(true);
+    const model = fichaModel("patch-panel", catalog);
+    expect(model.references[0].values[0]).toBe("");
+    expect(model.measures.empty.length).toBe(m.empty.length);
+  });
+
+  it("give the products whose old sheet has a measure table their columns", () => {
+    for (const slug of ["bandeja-cruz", "soporte-aereo", "rack-de-piso", "canaleta-tapas-triples", "bandeja-reduccion-simetrica"]) {
+      expect(fichaModel(slug, catalog).columns.length, slug).toBeGreaterThan(0);
+    }
+    expect(fichaModel("bandeja-reduccion-simetrica", catalog).columns).toEqual(["Altura total (H) (mm)", "Ancho (A1) (mm)", "Ancho (A2) (mm)", "Altura útil (mm)"]);
+  });
 });

@@ -89,7 +89,8 @@ for line in [
     "3. Si el dato es correcto, escriba «Sí» en la columna OK. Si no, escriba el valor correcto en «Corrección» y «No» en OK.",
     "4. Si «Dato actual» está vacío es porque no tenemos ese dato: escríbalo en «Corrección» (o déjelo vacío si no aplica).",
     "5. Pestaña «Referencias»: lo mismo para cada referencia (descripción y medidas).",
-    "6. Pestaña «Productos»: una fila por producto. Al terminar, escriba sus iniciales y la fecha, y marque «Sí» en «Ficha aprobada».",
+    "6. Pestaña «Medidas por confirmar»: medidas que la ficha de 2009–2011 no trae. Escriba el valor correcto en «Valor correcto» o deje la celda vacía si no aplica.",
+    "7. Pestaña «Productos»: una fila por producto. Al terminar, escriba sus iniciales y la fecha, y marque «Sí» en «Ficha aprobada».",
     "",
     "Las celdas amarillas son las que usted completa. Una ficha solo se publica cuando está aprobada; mientras tanto la web sigue usando la ficha anterior.",
     "Las medidas van en milímetros. No se imprime ningún dato que usted no haya revisado.",
@@ -107,6 +108,9 @@ rows = []
 for m in models:
     for f in m["fields"]:
         rows.append([m["slug"], m["name"], m["categoryLabel"], f["label"], f["value"] or "", f["source"] or "", "", ""])
+    ms = m.get("measures")
+    if ms:
+        rows.append([m["slug"], m["name"], m["categoryLabel"], "Medidas por referencia (columnas)", ", ".join(m["columns"]), ms["source"], "", ""])
 sheet(campos, ["Producto", "Nombre", "Línea", "Campo", "Dato actual", "Fuente", "Corrección", "OK"], [26, 30, 22, 34, 48, 18, 40, 8], rows, edit_cols=(7, 8))
 campos.add_data_validation(yes_no)
 yes_no.add(f"H2:H{campos.max_row}")
@@ -115,18 +119,37 @@ refs = wb.create_sheet("Referencias")
 rows = []
 for m in models:
     for r in m["references"]:
-        dims = "; ".join(f"{c}: {v}" for c, v in zip(m["columns"], r["values"]))
+        dims = "; ".join(f"{c}: {v if v != '' else '(la ficha no lo trae)'}" for c, v in zip(m["columns"], r["values"]))
         rows.append([m["slug"], r["code"], r["text"], dims, "", ""])
 sheet(refs, ["Producto", "Referencia", "Descripción actual", "Medidas actuales (mm)", "Corrección", "OK"], [26, 14, 44, 52, 40, 8], rows, edit_cols=(5, 6))
 yes_no2 = DataValidation(type="list", formula1='"Sí,No"', allow_blank=True)
 refs.add_data_validation(yes_no2)
 yes_no2.add(f"F2:F{refs.max_row}")
 
+vacias = wb.create_sheet("Medidas por confirmar")
+rows = []
+for m in models:
+    ms = m.get("measures")
+    if not ms:
+        continue
+    for e in ms.get("empty", []):
+        rows.append([m["slug"], m["name"], e["code"], e["column"], "La ficha de 2009–2011 no trae este valor.", "", ""])
+sheet(vacias, ["Producto", "Nombre", "Referencia", "Medida", "Qué pasa", "Valor correcto", "OK"], [26, 30, 16, 26, 44, 20, 8], rows, edit_cols=(6, 7))
+yes_no4 = DataValidation(type="list", formula1='"Sí,No"', allow_blank=True)
+vacias.add_data_validation(yes_no4)
+yes_no4.add(f"G2:G{max(vacias.max_row, 2)}")
+
 prods = wb.create_sheet("Productos")
 rows = []
 for m in models:
     photo = m["photo"]
-    img = "Sin imagen" if not photo else ("Render ilustrativo (medidas según ficha)" if photo.get("kind") == "render" else "Foto de la ficha anterior, por confirmar" if photo.get("kind") == "foto-ficha-anterior" else "Ilustrativa" if photo["illustrative"] else ("Foto real, por confirmar" if photo["confirm"] else "Foto real"))
+    kind = photo.get("kind")
+    img = {
+        "foto": "Foto real",
+        "ficha": "Imagen de la ficha anterior",
+        "render": "Render ilustrativo (medidas según ficha)",
+        "dibujo": "Dibujo de la familia (imagen ilustrativa)",
+    }.get(kind, "Sin imagen")
     rows.append([m["slug"], m["name"], m["categoryLabel"], len(m["references"]), img, "Sí" if m["hasLegacySheet"] else "No", f"borradores/{m['slug']}.pdf", "", "", "", ""])
 sheet(prods, ["Producto", "Nombre", "Línea", "N.º referencias", "Imagen actual", "Tiene ficha anterior", "Borrador", "Ficha aprobada", "Revisó (iniciales)", "Fecha", "Comentarios"], [26, 32, 22, 12, 24, 14, 38, 12, 14, 12, 50], rows, edit_cols=(8, 9, 10, 11))
 yes_no3 = DataValidation(type="list", formula1='"Sí,No"', allow_blank=True)
@@ -138,4 +161,4 @@ wb.properties.creator = AUTHOR
 wb.save(out / "Hoja-revision-fichas.xlsx")
 
 sizes = [(p.stat().st_size // 1024, p.name) for p in (out / "borradores").glob("*.pdf")]
-print(f"borradores: {len(sizes)}, mayor {max(sizes)[0]} KB ({max(sizes)[1]}); paquete {(out / 'Paquete-revision-fichas.pdf').stat().st_size // 1024} KB; filas de revisión: {campos.max_row - 1} campos, {refs.max_row - 1} referencias")
+print(f"borradores: {len(sizes)}, mayor {max(sizes)[0]} KB ({max(sizes)[1]}); paquete {(out / 'Paquete-revision-fichas.pdf').stat().st_size // 1024} KB; filas de revisión: {campos.max_row - 1} campos, {refs.max_row - 1} referencias, {vacias.max_row - 1} medidas por confirmar")

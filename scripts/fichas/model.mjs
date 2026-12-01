@@ -63,11 +63,50 @@ const FINISH_LABELS = { galvanizado: "Galvanizado", "pintura-electrostatica": "P
 const SOURCE_OLD = "ficha 2009–2011";
 
 /**
- * 3D renders that stand in for a photo while the client has none (scripts/fichas/renders/index.json: slug -> file).
- * A render only goes in where its measures come from the data sheet; it is always labelled as a render, never as a photo.
+ * Explicit 3D renders (scripts/fichas/renders/index.json: slug -> { file, extra }). Empty by default: a render is used only when
+ * an entry says so, and it is always labelled as a render, never as a photo.
  */
 export function loadRenders() {
   const file = path.join(ROOT, "scripts/fichas/renders/index.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+}
+
+const exists = (p) => fs.existsSync(path.join(ROOT, p));
+
+/** Which line drawing stands in for a product that has neither a photo nor an image in its own sheet (same rule as the web: src/data/ilustraciones.ts). */
+export function familyOf(product) {
+  if (product.slug.startsWith("multitoma")) return "multitoma";
+  return { "bandejas-portacables": "bandeja", canaletas: "canaleta", soportes: "soporte", "racks-comunicaciones": "rack" }[product.category] ?? "gabinete";
+}
+
+/**
+ * The picture of a sheet, in the same order as the web (src/lib/productImages.ts, visualFor):
+ *  a) the real photo, cut out (src/assets/recortes, from the brand team's delivery entrega/fotos);
+ *  b) the image taken from the product's own 2009-2011 sheet (scripts/fichas/imagenes-fichas/<slug>.png);
+ *  c) the line drawing of its family, labelled "Imagen ilustrativa" (only where there is nothing else).
+ * A sheet never shows another product's picture.
+ */
+export function pickPhoto(product, details) {
+  const first = details.images[0];
+  if (first && !first.illustrative && exists(`src/assets/recortes/${first.file}.png`)) {
+    return { kind: "foto", file: `src/assets/recortes/${first.file}.png`, illustrative: false };
+  }
+  if (exists(`scripts/fichas/imagenes-fichas/${product.slug}.png`)) {
+    return { kind: "ficha", file: `scripts/fichas/imagenes-fichas/${product.slug}.png`, illustrative: false };
+  }
+  const render = loadRenders()[product.slug];
+  if (render) return { kind: "render", file: `scripts/fichas/renders/${render.file}`, illustrative: false, extra: render.extra ?? null };
+  const family = familyOf(product);
+  if (!exists(`scripts/fichas/familias/${family}.svg`)) throw new Error(`No line drawing for the family "${family}" (${product.slug})`);
+  return { kind: "dibujo", file: `scripts/fichas/familias/${family}.svg`, illustrative: true };
+}
+
+/**
+ * Measures of the products whose catalog entry has no measure columns, read from the 2009-2011 sheets
+ * (scripts/fichas/medidas/medidas.json, made by extraer-medidas.py and unir-medidas.mjs).
+ */
+export function loadMedidas() {
+  const file = path.join(ROOT, "scripts/fichas/medidas/medidas.json");
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
 }
 
@@ -106,27 +145,23 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
     const value = values[d.key] ?? null;
     return { ...d, value, source: value === null ? null : SOURCE_OLD, verified: false };
   });
-  const refs = details.references;
-  const columns = details.specs?.columns ?? [];
-  const image = details.images[0] ?? null;
-  const render = loadRenders()[slug] ?? null;
-  // A real photo is never replaced; a render only takes the place of an illustrative picture (or of none).
-  const useRender = Boolean(render) && (!image || image.illustrative);
+  const medidas = details.specs ? null : (loadMedidas()[slug] ?? null);
+  const refs = medidas ? medidas.references.map((r) => ({ code: r.code, text: r.text })) : details.references;
+  const columns = medidas ? medidas.columns : (details.specs?.columns ?? []);
+  const rowValues = (r, i) => (medidas ? medidas.references[i].values.map((v) => v ?? "") : (details.specs?.rows[r.code] ?? []));
   const state = estado[slug] ?? { revision: "01", fechaRevision: null, revisadoPor: null, aprobada: false };
   return {
     slug,
     name: product.name,
     category: product.category,
     categoryLabel: CATEGORIES.find((c) => c.id === product.category)?.label ?? product.category,
-    codeLine: refs.length === 0 ? "" : refs.length === 1 ? `REF ${refs[0].code}` : `REF ${refs[0].code} a ${refs.at(-1).code} · ${refs.length} referencias`,
+    codeLine: refs.length === 0 ? "" : !refs[0].code ? `${refs.length} referencias` : refs.length === 1 ? `REF ${refs[0].code}` : `REF ${refs[0].code} a ${refs.at(-1).code} · ${refs.length} referencias`,
     fields,
     columns,
-    references: refs.map((r) => ({ code: r.code, text: r.text, values: details.specs?.rows[r.code] ?? [] })),
-    photo: useRender
-      ? { kind: render.kind ?? "render", file: render.file, illustrative: false, confirm: false, note: render.note ?? null, extra: render.extra ?? null, second: render.second ?? null }
-      : image
-        ? { kind: image.illustrative ? "ilustrativa" : "foto", file: image.file, illustrative: image.illustrative, confirm: image.confirm }
-        : null,
+    // Where the measures come from: the catalog's own table, or the 2009-2011 sheet (never verified until the client says so).
+    measures: columns.length ? { source: medidas ? medidas.source : SOURCE_OLD, verified: false, fromSheet: Boolean(medidas), empty: medidas?.empty ?? [] } : null,
+    references: refs.map((r, i) => ({ code: r.code, text: r.text, values: rowValues(r, i) })),
+    photo: pickPhoto(product, details),
     hasLegacySheet: Boolean(details.ficha),
     pagePath: `/productos/${product.category}/${slug}/`,
     estado: state,

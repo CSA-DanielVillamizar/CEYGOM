@@ -1,0 +1,3577 @@
+{
+ "bandeja-cruz": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AB5301",
+    "text": "Cruz 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5401",
+    "text": "Cruz 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5501",
+    "text": "Cruz 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5601",
+    "text": "Cruz 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5701",
+    "text": "Cruz 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5801",
+    "text": "Cruz 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5901",
+    "text": "Cruz 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6001",
+    "text": "Cruz 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6101",
+    "text": "Cruz 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6201",
+    "text": "Cruz 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6301",
+    "text": "Cruz 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6401",
+    "text": "Cruz 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6501",
+    "text": "Cruz 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "bandeja-curva-horizontal-45": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Curva horizontal 45º 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": [],
+  "fromSheet": true
+ },
+ "bandeja-curva-horizontal-90": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AB2701",
+    "text": "Curva horizontal 90º 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "AB2801",
+    "text": "Curva horizontal 90º 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "AB2901",
+    "text": "Curva horizontal 90º 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "AB3001",
+    "text": "Curva horizontal 90º 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "AB3101",
+    "text": "Curva horizontal 90º 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "AB3201",
+    "text": "Curva horizontal 90º 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3301",
+    "text": "Curva horizontal 90º 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3401",
+    "text": "Curva horizontal 90º 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3501",
+    "text": "Curva horizontal 90º 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3601",
+    "text": "Curva horizontal 90º 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3701",
+    "text": "Curva horizontal 90º 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3801",
+    "text": "Curva horizontal 90º 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB3901",
+    "text": "Curva horizontal 90º 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "bandeja-curva-vertical-exterior": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AB5301",
+    "text": "Curva vertical exterior 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5401",
+    "text": "Curva vertical exterior 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5501",
+    "text": "Curva vertical exterior 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5601",
+    "text": "Curva vertical exterior 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5701",
+    "text": "Curva vertical exterior 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5801",
+    "text": "Curva vertical exterior 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5901",
+    "text": "Curva vertical exterior 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6001",
+    "text": "Curva vertical exterior 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6101",
+    "text": "Curva vertical exterior 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6201",
+    "text": "Curva vertical exterior 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6301",
+    "text": "Curva vertical exterior 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6401",
+    "text": "Curva vertical exterior 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6501",
+    "text": "Curva vertical exterior 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "bandeja-curva-vertical-interior": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AB5301",
+    "text": "Curva vertical interior 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5401",
+    "text": "Curva vertical interior 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5501",
+    "text": "Curva vertical interior 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5601",
+    "text": "Curva vertical interior 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5701",
+    "text": "Curva vertical interior 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "AB5801",
+    "text": "Curva vertical interior 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5901",
+    "text": "Curva vertical interior 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6001",
+    "text": "Curva vertical interior 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6101",
+    "text": "Curva vertical interior 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6201",
+    "text": "Curva vertical interior 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6301",
+    "text": "Curva vertical interior 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6401",
+    "text": "Curva vertical interior 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB6501",
+    "text": "Curva vertical interior 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "bandeja-reduccion-asimetrica": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A1) (mm)",
+   "Ancho (A2) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*15-5*10",
+    "values": [
+     "55",
+     "150",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*20-5*10",
+    "values": [
+     "55",
+     "200",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*20-5*15",
+    "values": [
+     "55",
+     "200",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*30-5*20",
+    "values": [
+     "55",
+     "300",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*30-5*10",
+    "values": [
+     "55",
+     "300",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 5*30-5*15",
+    "values": [
+     "55",
+     "300",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*20-8*10",
+    "values": [
+     "85",
+     "200",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*30-8*20",
+    "values": [
+     "85",
+     "300",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*40-8*30",
+    "values": [
+     "85",
+     "400",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*40-8*20",
+    "values": [
+     "85",
+     "400",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*30-8*10",
+    "values": [
+     "85",
+     "300",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción asimétrica 8*40-8*10",
+    "values": [
+     "85",
+     "400",
+     "100",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": [],
+  "fromSheet": true
+ },
+ "bandeja-reduccion-simetrica": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A1) (mm)",
+   "Ancho (A2) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*15-5*10",
+    "values": [
+     "55",
+     "150",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*20-5*10",
+    "values": [
+     "55",
+     "200",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*20-5*15",
+    "values": [
+     "55",
+     "200",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*30-5*20",
+    "values": [
+     "55",
+     "300",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*30-5*10",
+    "values": [
+     "55",
+     "300",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 5*30-5*15",
+    "values": [
+     "55",
+     "300",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*20-8*10",
+    "values": [
+     "85",
+     "200",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*30-8*20",
+    "values": [
+     "85",
+     "300",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*40-8*30",
+    "values": [
+     "85",
+     "400",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*40-8*20",
+    "values": [
+     "85",
+     "400",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*30-8*10",
+    "values": [
+     "85",
+     "300",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Reducción simétrica 8*40-8*10",
+    "values": [
+     "85",
+     "400",
+     "100",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": [],
+  "fromSheet": true
+ },
+ "bandeja-te": {
+  "columns": [
+   "Altura total (H) (mm)",
+   "Ancho (A) (mm)",
+   "Altura útil (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AB4001",
+    "text": "Te 5*5",
+    "values": [
+     "55",
+     "50",
+     "42"
+    ]
+   },
+   {
+    "code": "AB4101",
+    "text": "Te 10*5",
+    "values": [
+     "55",
+     "100",
+     "42"
+    ]
+   },
+   {
+    "code": "AB4201",
+    "text": "Te 15*5",
+    "values": [
+     "55",
+     "150",
+     "42"
+    ]
+   },
+   {
+    "code": "AB4301",
+    "text": "Te 20*5",
+    "values": [
+     "55",
+     "200",
+     "42"
+    ]
+   },
+   {
+    "code": "AB4401",
+    "text": "Te 30*5",
+    "values": [
+     "55",
+     "300",
+     "42"
+    ]
+   },
+   {
+    "code": "AB4501",
+    "text": "Te 10*8",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB4601",
+    "text": "Te 20*8",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB4701",
+    "text": "Te 30*8",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB4801",
+    "text": "Te 40*8",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   },
+   {
+    "code": "AB4901",
+    "text": "Te 10*8 reforzada",
+    "values": [
+     "85",
+     "100",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5001",
+    "text": "Te 20*8 reforzada",
+    "values": [
+     "85",
+     "200",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5101",
+    "text": "Te 30*8 reforzada",
+    "values": [
+     "85",
+     "300",
+     "72"
+    ]
+   },
+   {
+    "code": "AB5201",
+    "text": "Te 40*8 reforzada",
+    "values": [
+     "85",
+     "400",
+     "72"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-cruz-ductos": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "",
+    "text": "Cruz 10*8",
+    "values": [
+     "100",
+     "80",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 10*10",
+    "values": [
+     "100",
+     "100",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 20*8",
+    "values": [
+     "200",
+     "80",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 20*10",
+    "values": [
+     "200",
+     "100",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 30*8",
+    "values": [
+     "300",
+     "80",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 30*10",
+    "values": [
+     "300",
+     "100",
+     "20"
+    ]
+   },
+   {
+    "code": "",
+    "text": "Cruz 24*8 tipo bic",
+    "values": [
+     "240",
+     "80",
+     "20"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": [],
+  "fromSheet": true
+ },
+ "canaleta-curva-horizontal-exterior": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AN4301",
+    "text": "Curva horizontal exterior 8*4",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4401",
+    "text": "Curva horizontal exterior 8*4 presión",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4501",
+    "text": "Curva horizontal exterior 10*4",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4601",
+    "text": "Curva horizontal exterior 10*4 presión",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4701",
+    "text": "Curva horizontal exterior 10*5",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4801",
+    "text": "Curva horizontal exterior 10*5 presión",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN4901",
+    "text": "Curva horizontal exterior 11*4",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5001",
+    "text": "Curva horizontal exterior 11*4 presión",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5101",
+    "text": "Curva horizontal exterior 11*5",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5201",
+    "text": "Curva horizontal exterior 11*5 presión",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5301",
+    "text": "Curva horizontal exterior 12*4",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5401",
+    "text": "Curva horizontal exterior 12*4 presión",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5501",
+    "text": "Curva horizontal exterior 12*5",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN5601",
+    "text": "Curva horizontal exterior 12*5 presión",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-curva-horizontal-interior": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AN2201",
+    "text": "Curva horizontal interior 8*4",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2301",
+    "text": "Curva horizontal interior 8*4 presión",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2401",
+    "text": "Curva horizontal interior 10*4",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2501",
+    "text": "Curva horizontal interior 10*4 presión",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2601",
+    "text": "Curva horizontal interior 10*5",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2701",
+    "text": "Curva horizontal interior 10*5 presión",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2801",
+    "text": "Curva horizontal interior 11*4",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN2901",
+    "text": "Curva horizontal interior 11*4 presión",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3001",
+    "text": "Curva horizontal interior 11*5",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3101",
+    "text": "Curva horizontal interior 11*5 presión",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3201",
+    "text": "Curva horizontal interior 12*4",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3301",
+    "text": "Curva horizontal interior 12*4 presión",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3401",
+    "text": "Curva horizontal interior 12*5",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN3501",
+    "text": "Curva horizontal interior 12*5 presión",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-dobles-realzadas": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS3301",
+    "text": "Troquel realzado doble levitón y datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3401",
+    "text": "Troquel realzado doble levitón y datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3501",
+    "text": "Troquel realzado doble levitón y datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3601",
+    "text": "Troquel realzado doble levitón y datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3701",
+    "text": "Troquel realzado doble levitón 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3801",
+    "text": "Troquel realzado doble levitón 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3901",
+    "text": "Troquel realzado doble levitón 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4001",
+    "text": "Troquel realzado doble levitón 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4101",
+    "text": "Troquel realzado doble datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4201",
+    "text": "Troquel realzado doble datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4301",
+    "text": "Troquel realzado doble datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4401",
+    "text": "Troquel realzado doble datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8101",
+    "text": "Troquel realzado doble levitón y datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8201",
+    "text": "Troquel realzado doble levitón y datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8301",
+    "text": "Troquel realzado doble levitón y datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8401",
+    "text": "Troquel realzado doble levitón y datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8501",
+    "text": "Troquel realzado doble levitón 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8601",
+    "text": "Troquel realzado doble levitón 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8701",
+    "text": "Troquel realzado doble levitón 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8801",
+    "text": "Troquel realzado doble levitón 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8901",
+    "text": "Troquel realzado doble datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9001",
+    "text": "Troquel realzado doble datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9101",
+    "text": "Troquel realzado doble datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9201",
+    "text": "Troquel realzado doble datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-dobles": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS0901",
+    "text": "Troquel doble levitón y datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1001",
+    "text": "Troquel doble levitón y datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1101",
+    "text": "Troquel doble levitón y datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1201",
+    "text": "Troquel doble levitón y datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1301",
+    "text": "Troquel doble levitón 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1401",
+    "text": "Troquel doble levitón 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1501",
+    "text": "Troquel doble levitón 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1601",
+    "text": "Troquel doble levitón 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1701",
+    "text": "Troquel doble datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1801",
+    "text": "Troquel doble datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS1901",
+    "text": "Troquel doble datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2001",
+    "text": "Troquel doble datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5701",
+    "text": "Troquel doble levitón y datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5801",
+    "text": "Troquel doble levitón y datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5901",
+    "text": "Troquel doble levitón y datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6001",
+    "text": "Troquel doble levitón y datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6101",
+    "text": "Troquel doble levitón 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6201",
+    "text": "Troquel doble levitón 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6301",
+    "text": "Troquel doble levitón 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6401",
+    "text": "Troquel doble levitón 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6501",
+    "text": "Troquel doble datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6601",
+    "text": "Troquel doble datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6701",
+    "text": "Troquel doble datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "240",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6801",
+    "text": "Troquel doble datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "240",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-sencillas-realzadas": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS2501",
+    "text": "Troquel realzado sencillo levitón 8 cm",
+    "values": [
+     "80",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2601",
+    "text": "Troquel realzado sencillo levitón 10 cm",
+    "values": [
+     "100",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2701",
+    "text": "Troquel realzado sencillo levitón 11 cm",
+    "values": [
+     "110",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2801",
+    "text": "Troquel realzado sencillo levitón 12 cm",
+    "values": [
+     "120",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2901",
+    "text": "Troquel realzado sencillo datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3001",
+    "text": "Troquel realzado sencillo datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3101",
+    "text": "Troquel realzado sencillo datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS3201",
+    "text": "Troquel realzado sencillo datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7301",
+    "text": "Troquel realzado sencillo levitón 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7401",
+    "text": "Troquel realzado sencillo levitón 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7501",
+    "text": "Troquel realzado sencillo levitón 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7601",
+    "text": "Troquel realzado sencillo levitón 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7701",
+    "text": "Troquel realzado sencillo datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7801",
+    "text": "Troquel realzado sencillo datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7901",
+    "text": "Troquel realzado sencillo datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS8001",
+    "text": "Troquel realzado sencillo datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "150",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-sencillas": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS0101",
+    "text": "Troquel sencillo levitón 8 cm",
+    "values": [
+     "80",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0201",
+    "text": "Troquel sencillo levitón 10 cm",
+    "values": [
+     "100",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0301",
+    "text": "Troquel sencillo levitón 11 cm",
+    "values": [
+     "110",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0401",
+    "text": "Troquel sencillo levitón 12 cm",
+    "values": [
+     "120",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0501",
+    "text": "Troquel sencillo datos 8 cm",
+    "values": [
+     "80",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0601",
+    "text": "Troquel sencillo datos 10 cm",
+    "values": [
+     "100",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0701",
+    "text": "Troquel sencillo datos 11 cm",
+    "values": [
+     "110",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS0801",
+    "text": "Troquel sencillo datos 12 cm",
+    "values": [
+     "120",
+     "10",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4901",
+    "text": "Troquel sencillo levitón 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5001",
+    "text": "Troquel sencillo levitón 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5101",
+    "text": "Troquel sencillo levitón 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5201",
+    "text": "Troquel sencillo levitón 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5301",
+    "text": "Troquel sencillo datos 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5401",
+    "text": "Troquel sencillo datos 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5501",
+    "text": "Troquel sencillo datos 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "150",
+     "22"
+    ]
+   },
+   {
+    "code": "TS5601",
+    "text": "Troquel sencillo datos 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "150",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-triples-realzadas": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS4501",
+    "text": "Troquel realzadas triple 8 cm",
+    "values": [
+     "80",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4601",
+    "text": "Troquel realzadas triple 10 cm",
+    "values": [
+     "100",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4701",
+    "text": "Troquel realzadas triple 11 cm",
+    "values": [
+     "110",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS4801",
+    "text": "Troquel realzadas triple 12 cm",
+    "values": [
+     "120",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9301",
+    "text": "Troquel realzadas triple 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9401",
+    "text": "Troquel realzadas triple 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9501",
+    "text": "Troquel realzadas triple 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS9601",
+    "text": "Troquel realzadas triple 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "340",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-tapas-triples": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Longitud (L) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TS2101",
+    "text": "Troquel triple 8 cm",
+    "values": [
+     "80",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2201",
+    "text": "Troquel triple 10 cm",
+    "values": [
+     "100",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2301",
+    "text": "Troquel triple 11 cm",
+    "values": [
+     "110",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS2401",
+    "text": "Troquel triple 12 cm",
+    "values": [
+     "120",
+     "10",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS6901",
+    "text": "Troquel triple 8 cm presión",
+    "values": [
+     "90",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7001",
+    "text": "Troquel triple 10 cm presión",
+    "values": [
+     "110",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7101",
+    "text": "Troquel triple 11 cm presión",
+    "values": [
+     "120",
+     "20",
+     "340",
+     "22"
+    ]
+   },
+   {
+    "code": "TS7201",
+    "text": "Troquel triple 12 cm presión",
+    "values": [
+     "130",
+     "20",
+     "340",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "canaleta-te": {
+  "columns": [
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Calibre"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AN6301",
+    "text": "TE 8*4",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6401",
+    "text": "TE 8*4 presión",
+    "values": [
+     "80",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6501",
+    "text": "TE 10*4",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6601",
+    "text": "TE 10*4 presión",
+    "values": [
+     "100",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6701",
+    "text": "TE 10*5",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6801",
+    "text": "TE 10*5 presión",
+    "values": [
+     "100",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN6901",
+    "text": "TE 11*4",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7001",
+    "text": "TE 11*4 presión",
+    "values": [
+     "110",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7101",
+    "text": "TE 11*5",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7201",
+    "text": "TE 11*5 presión",
+    "values": [
+     "110",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7301",
+    "text": "TE 12*4",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7401",
+    "text": "TE 12*4 presión",
+    "values": [
+     "120",
+     "40",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7501",
+    "text": "TE 12*5",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   },
+   {
+    "code": "AN7601",
+    "text": "TE 12*5 presión",
+    "values": [
+     "120",
+     "50",
+     "22"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "celda-transformador": {
+  "columns": [
+   "Dimensiones"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TE2501",
+    "text": "Celda para transformadores Según especificaciones del transformador",
+    "values": [
+     "especificaciones del transformador"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "encerramientos": {
+  "columns": [
+   "Alto (mm)",
+   "Ancho (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "EM",
+    "text": "ENCERRAMIENTO METALICO",
+    "values": [
+     "Hasta 2200",
+     "Hasta 1200",
+     "Hasta 600"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": [],
+  "fromSheet": true
+ },
+ "equipo-medida-proteccion": {
+  "columns": [],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TE2501",
+    "text": "Equipo de medida protección, las dimensiones son establecidas",
+    "values": []
+   }
+  ],
+  "empty": [],
+  "missing": [
+   "TE2501"
+  ]
+ },
+ "gabinete-contadores": {
+  "columns": [],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TER01",
+    "text": "Celda 1 medidor residencial",
+    "values": []
+   },
+   {
+    "code": "TER02",
+    "text": "Celda 2 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TER03",
+    "text": "Celda 3 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TER04",
+    "text": "Celda 4 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TER05",
+    "text": "Celda 5 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TER06",
+    "text": "Celda 6 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TER07",
+    "text": "Celda 7 medidores residenciales",
+    "values": []
+   },
+   {
+    "code": "TEP01",
+    "text": "Celda 1 medidor parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP02",
+    "text": "Celda 2 medidores parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP03",
+    "text": "Celda 3 medidores parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP04",
+    "text": "Celda 4 medidores parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP05",
+    "text": "Celda 5 medidores parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP06",
+    "text": "Celda 6 medidores parrilla",
+    "values": []
+   },
+   {
+    "code": "TEP07",
+    "text": "Celda 7 medidores parrilla",
+    "values": []
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "ml-proteccion": {
+  "columns": [],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "TE01",
+    "text": "ML de 1 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE02",
+    "text": "ML de 2 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE03",
+    "text": "ML de 3 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE04",
+    "text": "ML de 4 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE05",
+    "text": "ML de 5 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE06",
+    "text": "ML de 6 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE07",
+    "text": "ML de 7 circuitos",
+    "values": []
+   },
+   {
+    "code": "TE08",
+    "text": "ML de 8 circuitos",
+    "values": []
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "bandeja-19-pulgadas": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC0901",
+    "text": "Bandeja de 25 cm 2 parales 19”",
+    "values": [
+     null,
+     "450",
+     "65",
+     "250"
+    ]
+   },
+   {
+    "code": "AC1001",
+    "text": "Bandeja de 30 cm 2 parales 19”",
+    "values": [
+     null,
+     "450",
+     "65",
+     "300"
+    ]
+   },
+   {
+    "code": "AC1101",
+    "text": "Bandeja de 40 cm 2 parales 19”",
+    "values": [
+     null,
+     "450",
+     "105",
+     "400"
+    ]
+   },
+   {
+    "code": "AC1201",
+    "text": "Bandeja de 25 cm 4 parales 19”",
+    "values": [
+     null,
+     "500",
+     "25",
+     "250"
+    ]
+   },
+   {
+    "code": "AC1301",
+    "text": "Bandeja de 30 cm 4 parales 19”",
+    "values": [
+     null,
+     "500",
+     "25",
+     "300"
+    ]
+   },
+   {
+    "code": "AC1401",
+    "text": "Bandeja de 40 cm 4 parales 19”",
+    "values": [
+     null,
+     "500",
+     "25",
+     "400"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC0901",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC1001",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC1101",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC1201",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC1301",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC1401",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "multitoma-19-pulgadas": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC0601",
+    "text": "Multitoma 3 salidas dobles 19”",
+    "values": [
+     null,
+     "440",
+     "53",
+     "35"
+    ]
+   },
+   {
+    "code": "AC0701",
+    "text": "Multitoma 4 salidas dobles 19”",
+    "values": [
+     null,
+     "440",
+     "53",
+     "35"
+    ]
+   },
+   {
+    "code": "AC0801",
+    "text": "Multitoma 5 salidas dobles 19”",
+    "values": [
+     null,
+     "440",
+     "53",
+     "35"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC0601",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC0701",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC0801",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "multitoma-5-salidas-dobles-reguladas": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC0801A",
+    "text": "Multitoma 5 salidas dobles 19”",
+    "values": [
+     null,
+     "440",
+     "53",
+     "35"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC0801A",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "multitoma-5-salidas-dobles": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC0801",
+    "text": "Multitoma 5 salidas dobles 19”",
+    "values": [
+     null,
+     "440",
+     "53",
+     "35"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC0801",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "organizador-tipo-varilla": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC0201",
+    "text": "Organizador trasero tipo varilla 19”",
+    "values": [
+     null,
+     "450",
+     "9",
+     "98"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC0201",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "patch-panel": {
+  "columns": [
+   "Ancho total (mm)",
+   "Ancho (A) (mm)",
+   "Alto (H) (mm)",
+   "Fondo (F) (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC5002",
+    "text": "Patch Panels 12 pts 19”",
+    "values": [
+     null,
+     "490",
+     "45",
+     "10"
+    ]
+   },
+   {
+    "code": "AC5102",
+    "text": "Patch Panels 16 pts 19”",
+    "values": [
+     null,
+     "490",
+     "45",
+     "10"
+    ]
+   },
+   {
+    "code": "AC5202",
+    "text": "Patch Panels 24 pts 19”",
+    "values": [
+     null,
+     "490",
+     "90",
+     "10"
+    ]
+   },
+   {
+    "code": "AC5302",
+    "text": "Patch Panels 32pts 19”",
+    "values": [
+     null,
+     "490",
+     "90",
+     "10"
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "code": "AC5002",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC5102",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC5202",
+    "column": "Ancho total (mm)"
+   },
+   {
+    "code": "AC5302",
+    "column": "Ancho total (mm)"
+   }
+  ],
+  "missing": []
+ },
+ "rack-cerrado-abatible": {
+  "columns": [
+   "Altura (mm)",
+   "Ancho (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "RA0101",
+    "text": "Rack cerrado abatible 25 cm",
+    "values": [
+     "250",
+     "555",
+     "450"
+    ]
+   },
+   {
+    "code": "RA0301",
+    "text": "Rack cerrado abatible 30 cm",
+    "values": [
+     "300",
+     "555",
+     "450"
+    ]
+   },
+   {
+    "code": "RA0501",
+    "text": "Rack cerrado abatible 40 cm",
+    "values": [
+     "400",
+     "555",
+     "450"
+    ]
+   },
+   {
+    "code": "RA0701",
+    "text": "Rack cerrado abatible 50 cm",
+    "values": [
+     "500",
+     "555",
+     "450"
+    ]
+   },
+   {
+    "code": "RA0901",
+    "text": "Rack cerrado abatible 60 cm",
+    "values": [
+     "600",
+     "555",
+     "450"
+    ]
+   },
+   {
+    "code": "RA1101",
+    "text": "Rack cerrado abatible 70 cm",
+    "values": [
+     "700",
+     "555",
+     "450"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "rack-cerrado-un-cuerpo": {
+  "columns": [
+   "Altura (mm)",
+   "Ancho (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "RA0201",
+    "text": "Rack cerrado de 1 cuerpo 25 cm",
+    "values": [
+     "250",
+     "555",
+     "400"
+    ]
+   },
+   {
+    "code": "RA0401",
+    "text": "Rack cerrado de 1 cuerpo 30 cm",
+    "values": [
+     "300",
+     "555",
+     "400"
+    ]
+   },
+   {
+    "code": "RA0601",
+    "text": "Rack cerrado de 1 cuerpo 40 cm",
+    "values": [
+     "400",
+     "555",
+     "400"
+    ]
+   },
+   {
+    "code": "RA0801",
+    "text": "Rack cerrado de 1 cuerpo 50 cm",
+    "values": [
+     "500",
+     "555",
+     "400"
+    ]
+   },
+   {
+    "code": "RA1001",
+    "text": "Rack cerrado de 1 cuerpo 60 cm",
+    "values": [
+     "600",
+     "555",
+     "400"
+    ]
+   },
+   {
+    "code": "RA1201",
+    "text": "Rack cerrado de 1 cuerpo 70 cm",
+    "values": [
+     "700",
+     "555",
+     "400"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "rack-de-piso": {
+  "columns": [
+   "Altura (mm)",
+   "Ancho (mm)",
+   "Fondo (mm)",
+   "Altura total (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "RA1301",
+    "text": "Rack de piso 120cm",
+    "values": [
+     "1200",
+     "610",
+     "610",
+     "1300"
+    ]
+   },
+   {
+    "code": "RA1401",
+    "text": "Rack de piso 150cm",
+    "values": [
+     "1500",
+     "610",
+     "610",
+     "1600"
+    ]
+   },
+   {
+    "code": "RA1501",
+    "text": "Rack de piso 180cm",
+    "values": [
+     "1800",
+     "610",
+     "610",
+     "1900"
+    ]
+   },
+   {
+    "code": "RA1601",
+    "text": "Rack de piso 210cm",
+    "values": [
+     "2100",
+     "610",
+     "700",
+     "2200"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "soporte-aereo": {
+  "columns": [
+   "Ancho (mm)",
+   "Alto (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC1501",
+    "text": "Soporte aéreo 10*5",
+    "values": [
+     "110",
+     "150",
+     "50"
+    ]
+   },
+   {
+    "code": "AC1601",
+    "text": "Soporte aéreo 15*5",
+    "values": [
+     "160",
+     "150",
+     "50"
+    ]
+   },
+   {
+    "code": "AC1701",
+    "text": "Soporte aéreo 20*5",
+    "values": [
+     "210",
+     "240",
+     "50"
+    ]
+   },
+   {
+    "code": "AC1801",
+    "text": "Soporte aéreo 30*5",
+    "values": [
+     "310",
+     "240",
+     "50"
+    ]
+   },
+   {
+    "code": "AC1901",
+    "text": "Soporte aéreo 10*8",
+    "values": [
+     "110",
+     "150",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2001",
+    "text": "Soporte aéreo 20*8",
+    "values": [
+     "210",
+     "240",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2101",
+    "text": "Soporte aéreo 30*8",
+    "values": [
+     "310",
+     "240",
+     "50"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "soporte-peldano": {
+  "columns": [
+   "Ancho (mm)",
+   "Alto (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC4001",
+    "text": "Soporte peldaño 10 cm",
+    "values": [
+     "50",
+     "200",
+     "15"
+    ]
+   },
+   {
+    "code": "AC4101",
+    "text": "Soporte peldaño 20 cm",
+    "values": [
+     "50",
+     "300",
+     "15"
+    ]
+   },
+   {
+    "code": "AC4201",
+    "text": "Soporte peldaño 30 cm",
+    "values": [
+     "50",
+     "400",
+     "15"
+    ]
+   },
+   {
+    "code": "AC4301",
+    "text": "Soporte peldaño 40 cm",
+    "values": [
+     "50",
+     "500",
+     "15"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "soporte-plancha": {
+  "columns": [
+   "Ancho (mm)",
+   "Alto (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC2201",
+    "text": "Soporte plancha de 10*5",
+    "values": [
+     "130",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2301",
+    "text": "Soporte plancha de 15*5",
+    "values": [
+     "180",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2401",
+    "text": "Soporte plancha de 20*5",
+    "values": [
+     "230",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2501",
+    "text": "Soporte plancha de 30*5",
+    "values": [
+     "330",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2601",
+    "text": "Soporte plancha de 10*8",
+    "values": [
+     "130",
+     "280",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2701",
+    "text": "Soporte plancha de 20*8",
+    "values": [
+     "230",
+     "280",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2801",
+    "text": "Soporte plancha de 30*8",
+    "values": [
+     "330",
+     "280",
+     "50"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "soporte-repisa": {
+  "columns": [
+   "Ancho (mm)",
+   "Alto (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC4001",
+    "text": "Soporte repisa 10 cm",
+    "values": [
+     "110",
+     "100",
+     "50"
+    ]
+   },
+   {
+    "code": "AC4101",
+    "text": "Soporte repisa 20 cm",
+    "values": [
+     "210",
+     "200",
+     "50"
+    ]
+   },
+   {
+    "code": "AC4201",
+    "text": "Soporte repisa 30 cm",
+    "values": [
+     "310",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC4301",
+    "text": "Soporte repisa 40 cm",
+    "values": [
+     "410",
+     "350",
+     "50"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ },
+ "soporte-universal": {
+  "columns": [
+   "Ancho (mm)",
+   "Alto (mm)",
+   "Fondo (mm)"
+  ],
+  "source": "ficha 2009–2011",
+  "verified": false,
+  "references": [
+   {
+    "code": "AC2201",
+    "text": "Soporte universal de 10 cm",
+    "values": [
+     "130",
+     "275",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2301",
+    "text": "Soporte universal de 20 cm",
+    "values": [
+     "230",
+     "250",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2401",
+    "text": "Soporte universal de 30 cm",
+    "values": [
+     "330",
+     "220",
+     "50"
+    ]
+   },
+   {
+    "code": "AC2501",
+    "text": "Soporte universal de 40 cm",
+    "values": [
+     "430",
+     "160",
+     "50"
+    ]
+   }
+  ],
+  "empty": [],
+  "missing": []
+ }
+}
