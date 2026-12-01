@@ -60,7 +60,7 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
               const image = d?.images[0];
               return (
                 <li class="flex flex-col overflow-hidden rounded-sm border border-steel-200 bg-white">
-                  <a href={`/productos/${p.category}/${p.slug}/`} class="foto-tarjeta relative block">
+                  <a href={`/productos/${p.category}/${p.slug}/`} aria-label={p.name} class="foto-tarjeta relative block">
                     {image && !image.illustrative && (
                       <Image src={productImage(image.file)} alt={p.name} width={320} widths={[160, 320, 480]} sizes="(min-width: 1152px) 268px, (min-width: 1024px) calc((100vw - 80px) / 4), (min-width: 640px) calc((100vw - 48px) / 2), calc((100vw - 44px) / 2)" class="mx-auto h-32 w-full object-contain sm:h-44" loading="lazy" />
                     )}
