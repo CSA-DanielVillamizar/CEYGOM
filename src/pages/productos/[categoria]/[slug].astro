@@ -8,7 +8,7 @@ import Layout from "../../../layouts/Layout.astro";
 import { PRODUCTS, categoryLabel, type Product } from "@shared/catalog";
 import { productTitle } from "../../../lib/seo";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
-import { productImage, visualFor } from "../../../lib/productImages";
+import { productImage, sheetImage, visualFor } from "../../../lib/productImages";
 import { referenceRender } from "../../../lib/referenceRenders";
 import { buildWhatsappProductUrl } from "@shared/whatsapp";
 import { FINISH_LABELS } from "@shared/search";
@@ -45,9 +45,15 @@ const shortDescription = `${product.name} (${category}) de ${brand}: ${lead}`;
 const description =
   fullDescription.length <= 160 ? fullDescription : shortDescription.length <= 160 ? shortDescription : `${shortDescription.slice(0, 157).trimEnd()}...`;
 
-// The photo is only offered for sharing and structured data when it really shows this product.
-const real = d.images.find((i) => !i.illustrative);
-const shareImage = real ? new URL((await getImage({ src: productImage(real.file), width: 1200, format: "jpg", quality: 85 })).src, siteUrl).toString() : undefined;
+
+const visual = visualFor(product.slug, d.images);
+const illustrative = visual.kind === "dibujo";
+
+// The picture offered for sharing (WhatsApp, LinkedIn, Google) and for structured data is the one the page shows, in the same
+// order as visualFor: the real photo, then the image of the product's own sheet. A family drawing is not this product's
+// picture, so the brand image is used instead (the Layout default).
+const shareSource = visual.kind === "foto" ? productImage(visual.file) : visual.kind === "ficha" ? sheetImage(visual.slug) : undefined;
+const shareImage = shareSource ? new URL((await getImage({ src: shareSource, width: 1200, format: "jpg", quality: 85 })).src, siteUrl).toString() : undefined;
 
 const related = PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug && PRODUCT_DETAILS[p.slug]).slice(0, 4);
 
@@ -73,8 +79,6 @@ const jsonLd = [
     ],
   },
 ];
-const visual = visualFor(product.slug, d.images);
-const illustrative = visual.kind === "dibujo";
 ---
 
 <Layout title={productTitle(product.name, category)} description={description} image={shareImage} jsonLd={jsonLd}>
