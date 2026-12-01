@@ -1,12 +1,13 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { getImage } from "astro:assets";
+import ProductPhoto from "../../../components/ProductPhoto.astro";
 import FamilyIllustration from "../../../components/FamilyIllustration.astro";
 import { familyOf } from "../../../data/ilustraciones";
 import Layout from "../../../layouts/Layout.astro";
 import { PRODUCTS, categoryLabel, type Product } from "@shared/catalog";
 import { productTitle } from "../../../lib/seo";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
-import { productImage } from "../../../lib/productImages";
+import { productImage, visualFor } from "../../../lib/productImages";
 import { referenceRender } from "../../../lib/referenceRenders";
 import { buildWhatsappProductUrl } from "@shared/whatsapp";
 import { FINISH_LABELS } from "@shared/search";
@@ -71,9 +72,8 @@ const jsonLd = [
     ],
   },
 ];
-const illustrative = d.images.every((i) => i.illustrative);
-// Only real photos are shown; a line drawing stands in when there is none.
-const shown = d.images.filter((i) => !i.illustrative);
+const visual = visualFor(d.images);
+const illustrative = visual.kind === "dibujo";
 ---
 
 <Layout title={productTitle(product.name, category)} description={description} image={shareImage} jsonLd={jsonLd}>
@@ -92,18 +92,12 @@ const shown = d.images.filter((i) => !i.illustrative);
 
     <div class="mt-8 grid gap-8 md:grid-cols-2">
       <div>
-        {illustrative ? (
+        {visual.kind === "foto" ? (
+          <ProductPhoto file={visual.file} alt={product.name} loading="eager" class="rounded-sm border border-steel-200" sizes="(min-width: 1152px) 544px, (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)" />
+        ) : (
           <div class="foto-tarjeta overflow-hidden rounded-sm border border-steel-200">
             <FamilyIllustration family={familyOf(product)} class="block h-auto w-full" />
           </div>
-        ) : (
-          <ul class={`grid gap-3 ${shown.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-            {shown.map((image) => (
-              <li class="foto-tarjeta relative overflow-hidden rounded-sm border border-steel-200">
-              <Image src={productImage(image.file)} alt={product.name} width={shown.length > 1 ? 360 : 520} widths={shown.length > 1 ? [180, 360, 540] : [260, 520, 780]} sizes={shown.length > 1 ? "(min-width: 1152px) 266px, (min-width: 768px) calc(((100vw - 64px) / 2 - 12px) / 2), calc((100vw - 44px) / 2)" : "(min-width: 1152px) 544px, (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"} class="mx-auto h-auto w-full object-contain" loading="eager" />
-              </li>
-            ))}
-          </ul>
         )}
         {illustrative && <p class="mt-2 text-xs text-steel-600">Imagen ilustrativa. La foto de este producto está en preparación.</p>}
       </div>

@@ -146,3 +146,36 @@ h1,
   background-color: var(--color-steel-900);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4' y='4' width='4' height='4' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");
 }
+
+/* Cut-out product photo on the RAL 7035 grey of the line drawings (4:3). The product is centred, at most 80 % tall and
+   70 % wide, resting on the 91 % line, with a soft ellipse shadow under it. */
+.foto-recorte {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #d7d9d6;
+}
+.foto-recorte::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  width: 60%;
+  bottom: 6.5%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.24), rgb(0 0 0 / 0));
+}
+.foto-recorte picture {
+  position: absolute;
+  left: 15%;
+  bottom: 9%;
+  width: 70%;
+  height: 80%;
+}
+.foto-recorte-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}

@@ -5,7 +5,11 @@ import { CATEGORIES, PRODUCTS } from "@shared/catalog";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
 import { CATEGORY_IMAGES } from "../data/categoryImages";
 import FamilyIllustration from "../components/FamilyIllustration.astro";
-import { productImage } from "../lib/productImages";
+import ProductPhoto from "../components/ProductPhoto.astro";
+import ProcesoPasos from "../components/ProcesoPasos.astro";
+import { CASOS, MIN_CASES } from "../data/casos";
+import { processSteps, WHY_CEYGOM } from "../data/proceso";
+import { cutout } from "../lib/productImages";
 import { LOGO } from "../data/brand";
 import { CATALOG_TOTALS } from "../lib/catalogTotals";
 import { organizationJsonLd } from "../lib/organization";
@@ -29,8 +33,6 @@ const logoUrl = new URL(LOGO.pngPath, siteUrl).toString();
 // Local business data for search engines: only facts already published on the site (same entity as /empresa/).
 const localBusiness = organizationJsonLd({ siteUrl, description, logoUrl });
 
-// Four photos of the same size on a flat grey stage (2x2).
-const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica2", "gabinete-de-gas"] as const;
 ---
 
 <Layout title="Gabinetes, racks y bandejas portacables en Medellín | Ceygom" description={description} jsonLd={[localBusiness]}>
@@ -55,12 +57,8 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3" aria-hidden="true">
-        {hero.map((file) => (
-          <div class="foto-tarjeta aspect-square overflow-hidden rounded-sm">
-            <Image src={productImage(file)} alt="" width={360} widths={[180, 360, 540]} sizes="(min-width: 1024px) 280px, calc((100vw - 44px) / 2)" class="h-full w-full object-contain" loading="eager" />
-          </div>
-        ))}
+      <div class="mx-auto w-full max-w-md">
+        <ProductPhoto file="rack-piso-cerrado" alt="Rack de piso cerrado con puerta de vidrio" loading="eager" class="rounded-sm" sizes="(min-width: 1024px) 448px, calc(100vw - 32px)" />
       </div>
     </div>
   </section>
@@ -94,10 +92,10 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
             <span class="flex h-full flex-col overflow-hidden">
               {image && (
                 <span class="foto-tarjeta relative block">
-                {image.illustrative ? <FamilyIllustration family={CATEGORY_FAMILY[c.id] ?? "gabinete"} class="block h-auto w-full" /> : (
-<Image src={productImage(image.file)} alt="" width={420} widths={[240, 420, 640]} sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" class="h-40 w-full object-contain" loading="lazy" />
+                {image.illustrative || !cutout(image.file) ? <FamilyIllustration family={CATEGORY_FAMILY[c.id] ?? "gabinete"} class="block h-auto w-full" /> : (
+                  <ProductPhoto file={image.file} alt="" sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" />
                 )}
-                {image.illustrative && <span class="mx-3 mb-1 mt-2 inline-block rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
+                {(image.illustrative || !cutout(image.file)) && <span class="mx-3 mb-1 mt-2 inline-block rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                 </span>
               )}
               <span class="p-5">
@@ -114,32 +112,38 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
     </ul>
   </section>
 
-  <section class="perforado text-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-6 px-4 py-12 md:grid-cols-[1fr_auto]">
-      <div>
-        <h2 class="text-2xl sm:text-3xl">Fabricación a medida</h2>
-        <p class="mt-3 max-w-2xl text-white/80">
-          Cajas, gabinetes y estructuras según sus planos o necesidades. Envíenos su plano: nuestro equipo de ingeniería lo modela en 3D, usted lo aprueba y recién entonces fabricamos.
-        </p>
-      </div>
-      <a href="/cotizador/?producto=fabricacion-a-medida" class="chaflan inline-flex h-[52px] items-center justify-self-start bg-brand-600 px-6 font-semibold hover:bg-brand-700 md:justify-self-end">Enviar mi plano</a>
+  <ProcesoPasos steps={processSteps()} />
+
+  <section class="bg-white" aria-labelledby="por-que">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 id="por-que" class="text-2xl sm:text-3xl">Por qué Ceygom</h2>
+      <ul class="mt-8 grid gap-8 md:grid-cols-3">
+        {WHY_CEYGOM.map((w) => (
+          <li class="border-t-2 border-brand-600 pt-4">
+            <h3 class="text-lg">{w.title}</h3>
+            <p class="mt-2 text-steel-600">{w.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="bg-white">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
-      <div>
-        <h2 class="text-base">Ingeniería y modelado 3D</h2>
-        <p class="mt-2 text-sm text-steel-600">Visualizamos cada pieza, terminado y ensamblaje antes de producir, para reducir costos y tiempos.</p>
+  {CASOS.length >= MIN_CASES && (
+    <section class="border-t border-steel-200 bg-steel-50" aria-labelledby="casos">
+      <div class="mx-auto max-w-6xl px-4 py-14">
+        <h2 id="casos" class="text-2xl sm:text-3xl">Desarrollos y obras</h2>
+        <ul class="mt-8 grid gap-6 md:grid-cols-3">
+          {CASOS.map((c) => (
+            <li class="overflow-hidden rounded-sm border border-steel-200 bg-white">
+              <Image src={c.image} alt={c.alt} width={560} widths={[280, 560, 840]} sizes="(min-width: 1152px) 363px, (min-width: 768px) calc((100vw - 96px) / 3), calc(100vw - 32px)" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <div class="p-4">
+                <h3 class="text-lg">{c.title}</h3>
+                <p class="mt-1 text-sm text-steel-600">{c.context}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div>
-        <h2 class="text-base">Fabricación estándar y a medida</h2>
-        <p class="mt-2 text-sm text-steel-600">Cajas y gabinetes modificables según las necesidades específicas de cada cliente.</p>
-      </div>
-      <div>
-        <h2 class="text-base">Fichas técnicas</h2>
-        <p class="mt-2 text-sm text-steel-600">Documentación técnica de bandejas, canaletas, racks, celdas y soportes.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Layout>

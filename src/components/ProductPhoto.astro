@@ -1,0 +1,21 @@
+---
+import { Picture } from "astro:assets";
+import { cutout } from "../lib/productImages";
+
+// A cut-out product photo on the grey RAL 7035 of the line drawings: 4:3 frame, product centred (at most 80 % tall and
+// 70 % wide) and resting on the 91 % line, with a soft ellipse shadow. AVIF and WebP are generated from the PNG at build time.
+interface Props {
+  file: string;
+  alt: string;
+  sizes: string;
+  loading?: "eager" | "lazy";
+  class?: string;
+}
+const { file, alt, sizes, loading = "lazy", class: className = "" } = Astro.props;
+const src = cutout(file);
+if (!src) throw new Error(`Missing cut-out photo: ${file}`);
+---
+
+<div class:list={["foto-recorte", className]}>
+  <Picture src={src} alt={alt} widths={[320, 640, 960]} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="png" loading={loading} decoding="async" class="foto-recorte-img" />
+</div>
