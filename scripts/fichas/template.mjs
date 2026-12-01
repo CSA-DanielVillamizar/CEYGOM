@@ -53,11 +53,6 @@ body{font:400 9pt/1.35 "IBM Plex Sans",sans-serif;color:var(--grafito)}
 h1{font:800 18pt/1.15 "Archivo",sans-serif;margin:1mm 0 1.5mm}
 .media{margin:5mm 0 4mm;border:1px solid var(--ral);background:#fff;text-align:center;padding:3mm;position:relative}
 .media img{max-width:100%;max-height:var(--img-h,60mm);object-fit:contain}
-.media:has(.cap2){padding-top:9mm}
-.media:has(.cap2) img{width:49%;max-width:49%}
-.media:has(.cap2) .cap{max-width:46%}
-.media .cap2{max-width:46%;text-align:right}
-.media .cap2{position:absolute;right:3mm;top:2mm;font:400 7pt "IBM Plex Mono",monospace;color:var(--lamina)}
 .media .cap{position:absolute;left:3mm;top:2mm;font:400 7pt "IBM Plex Mono",monospace;color:var(--lamina)}
 h2{font:700 8.5pt "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:4mm 0 1.5mm}
 table{width:100%;border-collapse:collapse}
@@ -76,12 +71,25 @@ thead{display:table-header-group}
 .custom img{width:22mm;height:22mm}
 `;
 
-export async function photoDataUri(file, kind = "foto") {
-  const src = kind === "render" || kind === "foto-ficha-anterior" ? path.join(ROOT, "scripts/fichas/renders", file) : path.join(ROOT, "src/assets/productos", `${file}.webp`);
+/**
+ * The picture of a sheet as a data URI. Photos and sheet drawings are transparent PNG files: they are trimmed to the product and put
+ * on the white of the page (a photo as JPEG, a line drawing as PNG so its lines stay sharp); a family drawing is an SVG.
+ */
+export async function photoDataUri(photo) {
+  const src = path.join(ROOT, photo.file);
   if (!fs.existsSync(src)) return null;
-  // Renders come with a wide white stage: trim it so the product, not the margin, fills the box.
-  const base = kind === "render" ? sharp(src).trim({ threshold: 30 }).extend({ top: 10, bottom: 10, left: 14, right: 14, background: "#ffffff" }) : sharp(src);
-  const buf = await base.resize({ width: 900, withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  if (photo.kind === "dibujo") return `data:image/svg+xml;base64,${fs.readFileSync(src).toString("base64")}`;
+  // Cut-out photos come on a wide transparent canvas: trim it so the product, not the margin, fills the box. Flatten on white first
+  // and add the margin afterwards (a transparent margin would come out black).
+  const white = { r: 255, g: 255, b: 255, alpha: 1 };
+  const flat = await (photo.kind === "render" ? sharp(src).trim({ threshold: 30 }) : sharp(src).trim({ threshold: 2 })).flatten({ background: "#ffffff" }).toBuffer();
+  const margin = photo.kind === "render" ? { top: 10, bottom: 10, left: 14, right: 14 } : photo.kind === "ficha" ? { top: 6, bottom: 6, left: 8, right: 8 } : { top: 8, bottom: 8, left: 10, right: 10 };
+  const base = sharp(flat).extend({ ...margin, background: white });
+  if (photo.kind === "ficha") {
+    const buf = await base.resize({ width: 1600, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true, quality: 92 }).toBuffer();
+    return `data:image/png;base64,${buf.toString("base64")}`;
+  }
+  const buf = await base.resize({ width: 1400, withoutEnlargement: true }).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString("base64")}`;
 }
 
@@ -96,8 +104,7 @@ export async function qrDataUri(text) {
 export async function fichaHtml(model, { catalog, mode, siteUrl }) {
   const { LEGAL, nitDisplay } = catalog;
   const logo = pathToFileURL(logoFiles().negativo).href;
-  const photo = model.photo ? await photoDataUri(model.photo.file, model.photo.kind) : null;
-  const second = model.photo?.second ? await photoDataUri(model.photo.second.file, "render") : null;
+  const photo = await photoDataUri(model.photo);
   const pageUrl = new URL(model.pagePath, siteUrl).toString();
   const qr = await qrDataUri(pageUrl);
   const rows = model.fields.filter((f) => printable(f, mode));
@@ -109,7 +116,10 @@ export async function fichaHtml(model, { catalog, mode, siteUrl }) {
   const host = new URL(siteUrl).host;
   // The photo shrinks as the table grows, so a sheet takes one page whenever it can.
   const n = model.references.length;
-  const imgHeight = n <= 6 ? 70 : n <= 10 ? 52 : n <= 14 ? 40 : 34;
+  // Page budget in mm (letter, margins and footer already taken out): what is not the picture takes this much, and the picture
+  // gets the rest, between 36 and 105 mm. Tables that are too long for one page simply continue on a second one.
+  const used = 29 + 15 + (rows.length ? 10 + rows.length * 7.2 : 0) + (n ? 16 + n * 5.4 + (hasSpecs ? 6 : 0) : 0) + 38 + 15;
+  const imgHeight = Math.max(36, Math.min(105, Math.floor(273 - used)));
   const pie1 = `${LEGAL.legalName} · NIT ${nitDisplay(LEGAL.nit)}`;
   const pie2 = `${address} · ${LEGAL.phoneLabel} · ${host}`;
 
@@ -124,7 +134,7 @@ ${mode === "borrador" ? '<div class="mark">BORRADOR · PARA REVISIÓN</div>' : "
 <header class="band"><img src="${logo}" alt="CEYGOM Electro Metálicas"><div class="tag">Ficha técnica<b>${esc(model.categoryLabel)}</b></div></header>
 <p class="code">${esc(model.codeLine)}</p>
 <h1>${esc(model.name)}</h1>
-${photo ? `<div class="media">${model.photo.kind === "foto-ficha-anterior" ? '<span class="cap">Foto de la ficha anterior, por confirmar</span>' : model.photo.kind === "render" ? `<span class="cap">Render ilustrativo, medidas según ficha${model.photo.extra ? `. ${esc(model.photo.extra)}` : ""}</span>` : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}">${second ? `<img src="${second}" alt="Render de ${esc(model.name)}"><span class="cap2">Render ilustrativo, medidas según ficha${model.photo.second.extra ? `. ${esc(model.photo.second.extra)}` : ""}</span>` : ""}</div>` : ""}
+${photo ? `<div class="media">${model.photo.kind === "render" ? `<span class="cap">Render ilustrativo, medidas según ficha${model.photo.extra ? `. ${esc(model.photo.extra)}` : ""}</span>` : model.photo.illustrative ? '<span class="cap">Imagen ilustrativa</span>' : ""}<img src="${photo}" alt="${esc(model.name)}"></div>` : ""}
 ${rows.length ? `<h2>Especificaciones</h2><table class="spec">${rows.map((f) => `<tr><td>${esc(f.label)}</td><td>${esc(f.value)}</td></tr>`).join("")}</table>` : ""}
 ${model.references.length ? `<h2>Referencias${hasSpecs ? " y medidas" : ""}</h2><table class="refs"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>` : ""}
 ${hasSpecs ? '<p class="notes">Medidas en milímetros.</p>' : ""}

@@ -33,15 +33,31 @@ Necesita Chrome o Edge (o `CHROME_PATH`) y `pip install pypdf openpyxl`. Tarda u
 - **Referencias**: una fila por referencia (365): descripción y medidas actuales, «Corrección» y «OK».
 - **Productos**: una fila por producto: línea, número de referencias, tipo de imagen, si tenía ficha anterior, «Ficha aprobada», iniciales, fecha y comentarios.
 
-## Renders mientras no hay fotos
+## La imagen de cada ficha
 
-Donde el producto solo tiene una imagen ilustrativa (foto de otro producto) y las medidas salen de la ficha, la ficha muestra un **render 3D** con la leyenda «Render ilustrativo, medidas según ficha» (`scripts/fichas/renders/`, mapa `index.json`). Nunca reemplaza una foto real. Hoy: la bandeja porta cables (modelo del dibujo de la ficha 2011: rieles con pestañas de 16, 12 y 15 mm y travesaños de 30 × 11 mm; la separación de travesaños, el espesor y que «ancho» sea el ancho total son supuestos, indicados en la leyenda de los renders por referencia). Faltan los accesorios (cruz, te, curvas, reducciones) y las canaletas con accesorios, que no tienen modelo.
+Una ficha nunca muestra la imagen de otro producto. Va en el mismo orden que la web (`pickPhoto` en `model.mjs`, igual a `visualFor` de `src/lib/productImages.ts`):
+
+1. **Foto real recortada**, si existe (`src/assets/recortes/<foto>.png`, entrega de fotos de marca).
+2. **Imagen de su propia ficha de 2009–2011** (`scripts/fichas/imagenes-fichas/<slug>.png`, entrega `imagenes-fichas`; se prepara con `node scripts/fichas/imagenes-fichas/preparar.mjs <carpeta>`: PNG transparente recortado al producto).
+3. **Dibujo de su familia** (`scripts/fichas/familias/<familia>.svg`) con la etiqueta «Imagen ilustrativa». Solo aplica a curva horizontal 90° (bandeja) y rack abierto de pared.
+
+Se usan los PNG transparentes sobre el blanco de la hoja (no los JPG con fondo gris RAL) y la imagen ocupa más alto cuanto menos filas tiene la tabla (entre 36 y 105 mm). `scripts/fichas/renders/index.json` queda vacío: un render 3D solo entra si una entrada lo pide, con la leyenda «Render ilustrativo, medidas según ficha». En `modelos.json`, `photo` trae `kind` (`foto`, `ficha`, `render`, `dibujo`), `file` e `illustrative` (solo `true` en `dibujo`).
+
+## Medidas de las referencias
+
+Los dibujos de las fichas llevan cotas (A, H, L), así que la tabla trae esos valores. Donde el catálogo no tiene columnas de medida, se leen de la ficha de 2009–2011 (`public/fichas/…`):
+
+1. `python scripts/fichas/medidas/extraer-medidas.py` lee la tabla de cada PDF y pone cada valor en la columna bajo la que está impreso (`crudo.json`). Una celda en blanco queda vacía; no se rellena.
+2. `node scripts/fichas/medidas/unir-medidas.mjs` cruza esas filas con las referencias del catálogo y escribe `medidas.json` (fuente «ficha 2009–2011», `verified: false`). Donde el catálogo no tiene referencias, se usan las filas de la ficha.
+3. Las celdas que la ficha no trae salen como «—» en el PDF y se listan en la pestaña «Medidas por confirmar» de la hoja de revisión.
+
+Las 8 fichas cuyo catálogo ya tenía columnas de medida conservan las del catálogo. Las fichas de Equipo de medida y protección, Gabinetes de contadores y ML de protección no traen medidas (dependen del cliente y de los circuitos).
 
 ## Qué falta para el siguiente paso
 
 1. El cliente revisa y corrige en la hoja; se cargan las correcciones en los datos, se marca cada ficha como `aprobada` con fecha e iniciales y se genera la versión final (`/fichas/<producto>.pdf`, con la revisión dentro del documento).
 2. Enlazar las aprobadas desde la página de producto (botón «Ficha técnica (PDF)»), con la regla "aprobada → nueva; si no → vieja". **No está hecho a propósito.**
-3. **Planos acotados:** pendientes. La plantilla no dibuja cotas sin medidas verificadas; la columna del plano llegará con los planos del cliente o con el recorte de la ficha anterior.
+3. **Planos acotados:** las imágenes de las fichas viejas ya traen las cotas (A, H, L); los planos nuevos del cliente, cuando existan, las reemplazan.
 4. Notas que esperan validación y no se imprimen: tolerancias, "imágenes de referencia" (abogado), certificación RETIE (número, organismo y productos cubiertos), carga máxima, advertencias de seguridad. Antes de cambiar el formato de las fichas de productos certificados, confirmar con el cliente si el organismo certificador lo permite.
 5. Anexo técnico de «Mi cotización» con los mismos componentes; impresión en blanco y negro en papel.
 
