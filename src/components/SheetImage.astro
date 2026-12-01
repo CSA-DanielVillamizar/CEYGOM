@@ -1,0 +1,19 @@
+---
+import { Picture } from "astro:assets";
+import { sheetImage } from "../lib/productImages";
+
+// The image of a product taken from its own technical sheet: already 4:3 on the grey RAL 7035 of the grid, so it is
+// shown as it comes (the background and the scale are not changed). AVIF and WebP are generated from the JPG at build time.
+interface Props {
+  slug: string;
+  alt: string;
+  sizes: string;
+  loading?: "eager" | "lazy";
+  class?: string;
+}
+const { slug, alt, sizes, loading = "lazy", class: className = "" } = Astro.props;
+const src = sheetImage(slug);
+if (!src) throw new Error(`Missing sheet image: ${slug}`);
+---
+
+<Picture src={src} alt={alt} widths={[320, 640, 960, 1280]} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="jpg" loading={loading} decoding="async" class:list={["block h-auto w-full", className]} />

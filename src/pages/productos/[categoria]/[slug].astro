@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import ProductPhoto from "../../../components/ProductPhoto.astro";
+import SheetImage from "../../../components/SheetImage.astro";
 import FamilyIllustration from "../../../components/FamilyIllustration.astro";
 import { familyOf } from "../../../data/ilustraciones";
 import Layout from "../../../layouts/Layout.astro";
@@ -72,7 +73,7 @@ const jsonLd = [
     ],
   },
 ];
-const visual = visualFor(d.images);
+const visual = visualFor(product.slug, d.images);
 const illustrative = visual.kind === "dibujo";
 ---
 
@@ -94,6 +95,8 @@ const illustrative = visual.kind === "dibujo";
       <div>
         {visual.kind === "foto" ? (
           <ProductPhoto file={visual.file} alt={product.name} loading="eager" class="rounded-sm border border-steel-200" sizes="(min-width: 1152px) 544px, (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)" />
+        ) : visual.kind === "ficha" ? (
+          <SheetImage slug={visual.slug} alt={product.name} loading="eager" class="rounded-sm border border-steel-200" sizes="(min-width: 1152px) 544px, (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)" />
         ) : (
           <div class="foto-tarjeta overflow-hidden rounded-sm border border-steel-200">
             <FamilyIllustration family={familyOf(product)} class="block h-auto w-full" />

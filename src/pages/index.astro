@@ -6,6 +6,7 @@ import { PRODUCT_DETAILS } from "@shared/catalog-details";
 import { CATEGORY_IMAGES } from "../data/categoryImages";
 import FamilyIllustration from "../components/FamilyIllustration.astro";
 import ProductPhoto from "../components/ProductPhoto.astro";
+import SheetImage from "../components/SheetImage.astro";
 import ProcesoPasos from "../components/ProcesoPasos.astro";
 import { CASOS, MIN_CASES } from "../data/casos";
 import { processSteps, WHY_CEYGOM } from "../data/proceso";
@@ -17,6 +18,8 @@ import { organizationJsonLd } from "../lib/organization";
 // Every figure shown on this page is computed from the catalog data, never typed by hand. /empresa/ reads the same function.
 const withPage = PRODUCTS.filter((p) => PRODUCT_DETAILS[p.slug]);
 const totals = CATALOG_TOTALS;
+// Lines whose picture is the image of the sheet of their main product (the straight tray) when there is no photo.
+const CATEGORY_SHEET: Record<string, string> = { "bandejas-portacables": "bandeja-porta-cables" };
 const CATEGORY_FAMILY: Record<string, "bandeja" | "canaleta" | "soporte" | "gabinete" | "multitoma" | "rack"> = { "bandejas-portacables": "bandeja", canaletas: "canaleta", soportes: "soporte", "racks-comunicaciones": "rack", "linea-electrica": "gabinete", "a-medida": "gabinete" };
 const perCategory = Object.fromEntries(
   CATEGORIES.map((c) => {
@@ -92,10 +95,14 @@ const localBusiness = organizationJsonLd({ siteUrl, description, logoUrl });
             <span class="flex h-full flex-col overflow-hidden">
               {image && (
                 <span class="foto-tarjeta relative block">
-                {image.illustrative || !cutout(image.file) ? <FamilyIllustration family={CATEGORY_FAMILY[c.id] ?? "gabinete"} class="block h-auto w-full" /> : (
+                {!image.illustrative && cutout(image.file) ? (
                   <ProductPhoto file={image.file} alt="" sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" />
+                ) : CATEGORY_SHEET[c.id] ? (
+                  <SheetImage slug={CATEGORY_SHEET[c.id]!} alt="" sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" />
+                ) : (
+                  <FamilyIllustration family={CATEGORY_FAMILY[c.id] ?? "gabinete"} class="block h-auto w-full" />
                 )}
-                {(image.illustrative || !cutout(image.file)) && <span class="mx-3 mb-1 mt-2 inline-block rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
+                {(image.illustrative || !cutout(image.file)) && !CATEGORY_SHEET[c.id] && <span class="mx-3 mb-1 mt-2 inline-block rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                 </span>
               )}
               <span class="p-5">
