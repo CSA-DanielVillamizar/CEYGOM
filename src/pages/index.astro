@@ -56,7 +56,7 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
       <div class="grid grid-cols-2 gap-3" aria-hidden="true">
         {hero.map((file) => (
           <div class="foto-tarjeta aspect-square overflow-hidden rounded-sm">
-            <Image src={productImage(file)} alt="" width={360} widths={[180, 360, 540]} sizes="(min-width: 1024px) 280px, 45vw" class="h-full w-full object-contain" loading="eager" />
+            <Image src={productImage(file)} alt="" width={360} widths={[180, 360, 540]} sizes="(min-width: 1024px) 280px, calc((100vw - 44px) / 2)" class="h-full w-full object-contain" loading="eager" />
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
             <span class="flex h-full flex-col overflow-hidden">
               {image && (
                 <span class="foto-tarjeta relative block">
-                  <Image src={productImage(image.file)} alt="" width={420} widths={[240, 420, 640]} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw" class="h-40 w-full object-contain" loading="lazy" />
+                  <Image src={productImage(image.file)} alt="" width={420} widths={[240, 420, 640]} sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" class="h-40 w-full object-contain" loading="lazy" />
                   {image.illustrative && <span class="absolute left-2 top-2 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                 </span>
               )}

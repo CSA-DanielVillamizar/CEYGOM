@@ -134,7 +134,7 @@ const label = "font-mono text-xs uppercase tracking-[0.18em]";
         {p.plantPhotos.map((photo) => (
           <li>
             <figure>
-              <Image src={photo.image} alt={photo.alt} width={560} widths={[280, 560, 840]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-sm object-cover" loading="lazy" />
+              <Image src={photo.image} alt={photo.alt} width={560} widths={[280, 560, 840]} sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" class="aspect-[4/3] w-full rounded-sm object-cover" loading="lazy" />
               <figcaption class={`${label} mt-2 text-steel-600`}>{photo.caption}</figcaption>
             </figure>
           </li>
