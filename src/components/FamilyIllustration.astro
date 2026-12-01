@@ -7,8 +7,10 @@ export type Family = "bandeja" | "canaleta" | "soporte" | "gabinete" | "multitom
 interface Props {
   family: Family;
   class?: string;
+  /** Inside a link or button that already has its own name: the drawing is not announced a second time. */
+  decorative?: boolean;
 }
-const { family, class: className = "" } = Astro.props;
+const { family, class: className = "", decorative = false } = Astro.props;
 
 const LABEL: Record<Family, string> = {
   bandeja: "Ilustración técnica de una bandeja portacables",
@@ -114,7 +116,7 @@ const tick = (pt: P3, a: P3, b: P3): string => {
 };
 ---
 
-<svg viewBox="0 0 320 240" role="img" aria-label={LABEL[family]} class={className} fill="none" stroke-linecap="square" stroke-linejoin="miter" preserveAspectRatio="xMidYMid meet">
+<svg viewBox="0 0 320 240" role={decorative ? undefined : "img"} aria-label={decorative ? undefined : LABEL[family]} aria-hidden={decorative ? "true" : undefined} class={className} fill="none" stroke-linecap="square" stroke-linejoin="miter" preserveAspectRatio="xMidYMid meet">
   <rect width="320" height="240" fill="#d7d9d6" />
   <g stroke="#16191d" stroke-width="1.4">
     {shapes.map((s) => <path d={path(s.pts, true)} fill={s.fill} />)}
