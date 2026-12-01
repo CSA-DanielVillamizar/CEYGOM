@@ -179,3 +179,26 @@ h1,
   object-fit: contain;
   object-position: center bottom;
 }
+
+/* Home hero: the cut-out rack stands directly on the graphite. A soft Acero (#2B3138) radial glow behind it, its shadow on the floor. */
+.hero-rack-glow {
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, #2b3138 0%, rgb(43 49 56 / 0.6) 48%, rgb(43 49 56 / 0) 100%);
+}
+.hero-rack-figure {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 94%;
+  aspect-ratio: 715 / 1501;
+  transform: translateX(-50%);
+}
+.hero-rack-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -1.5%;
+  width: 150%;
+  height: 6%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
+  z-index: -1;
+}
