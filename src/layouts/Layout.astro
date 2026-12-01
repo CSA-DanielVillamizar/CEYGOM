@@ -21,7 +21,7 @@ interface Props {
 const { title, description, image, jsonLd = [], noindex = false } = Astro.props;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://electrometalicasceygom.com";
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
-const fullTitle = title.includes("Ceygom") ? title : `${title} | Electro Metálicas Ceygom`;
+const fullTitle = title.includes("Ceygom") ? title : `${title} | Ceygom`;
 // Pages without their own picture share the brand image (1200x630) when the link is shared.
 // JPEG, not WebP: WhatsApp, LinkedIn and other link-preview crawlers do not all read WebP.
 const shareImage = image ?? new URL((await getImage({ src: ogDefault, width: 1200, height: 630, format: "jpg", quality: 88 })).src, siteUrl).toString();

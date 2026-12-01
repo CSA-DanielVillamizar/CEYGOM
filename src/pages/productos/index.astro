@@ -12,7 +12,7 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
 
 <Layout
   title="Productos"
-  description="Bandejas portacables, canaletas, racks y comunicaciones, línea eléctrica, soportes y fabricación a medida. Busque por referencia, consulte la ficha técnica y cotice en línea."
+  description="Bandejas portacables, canaletas, racks, línea eléctrica, soportes y fabricación a medida. Busque por referencia, vea la ficha y cotice en línea."
 >
   <div class="mx-auto max-w-6xl px-4 py-10">
     <h1 class="text-3xl font-bold">Productos</h1>
@@ -46,13 +46,13 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
 
     <div id="catalog-browse">
       <nav aria-label="Categorías" class="mt-6 flex flex-wrap gap-2 text-sm">
-        {CATEGORIES.map((c) => <a href={`#${c.id}`} class="rounded-full border border-steel-200 bg-white px-3 py-1 hover:border-brand-600">{c.label}</a>)}
+        {CATEGORIES.map((c) => <a href={`#${c.id}`} class="inline-flex min-h-11 items-center rounded-full border border-steel-200 bg-white px-4 hover:border-brand-600">{c.label}</a>)}
       </nav>
 
       {categories.map((c) => (
         <section id={c.id} class="mt-12 scroll-mt-6">
           <h2 class="text-2xl font-bold">{c.label}</h2>
-          <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {PRODUCTS.filter((p) => p.category === c.id).map((p) => {
               const d = PRODUCT_DETAILS[p.slug];
               const image = d?.images[0];
@@ -60,21 +60,21 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
                 <li class="flex flex-col overflow-hidden rounded-sm border border-steel-200 bg-white">
                   <a href={`/productos/${p.category}/${p.slug}/`} class="foto-tarjeta relative block">
                     {image && (
-                      <Image src={productImage(image.file)} alt={image.illustrative ? `${p.name} (imagen ilustrativa)` : p.name} width={320} class="mx-auto h-44 w-full object-contain" loading="lazy" />
+                      <Image src={productImage(image.file)} alt={image.illustrative ? `${p.name} (imagen ilustrativa)` : p.name} width={320} widths={[160, 320, 480]} sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 50vw" class="mx-auto h-32 w-full object-contain sm:h-44" loading="lazy" />
                     )}
                     {image?.illustrative && <span class="absolute left-2 top-2 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                   </a>
-                  <div class="flex flex-1 flex-col justify-between p-4">
+                  <div class="flex flex-1 flex-col justify-between p-3 sm:p-4">
                     <div>
-                      <h3 class="font-semibold"><a href={`/productos/${p.category}/${p.slug}/`} class="hover:text-brand-700">{p.name}</a></h3>
+                      <h3 class="text-sm font-semibold sm:text-base"><a href={`/productos/${p.category}/${p.slug}/`} class="hover:text-brand-700">{p.name}</a></h3>
                       <p class="mt-1 text-xs text-steel-600">
                         {d && d.references.length > 0 ? `${d.references.length} referencia${d.references.length === 1 ? "" : "s"}` : "Consultar referencias"}
                         {d?.ficha ? " · Ficha técnica PDF" : ""}
                       </p>
                     </div>
-                    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <button type="button" data-cart-add data-slug={p.slug} data-name={p.name} data-cat={p.category} class="rounded-sm border border-steel-200 px-3 py-1.5 text-sm font-semibold hover:border-brand-600">Agregar a mi cotización</button>
-                      <a href={`/cotizador/?producto=${p.slug}`} class="text-sm font-semibold text-brand-700 hover:underline">Cotizar solo este →</a>
+                    <div class="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+                      <button type="button" data-cart-add data-slug={p.slug} data-name={p.name} data-cat={p.category} aria-label={`Agregar a mi cotización: ${p.name}`} class="min-h-11 rounded-sm border border-steel-200 px-3 py-1.5 text-sm font-semibold hover:border-brand-600">Agregar<span class="hidden sm:inline"> a mi cotización</span></button>
+                      <a href={`/cotizador/?producto=${p.slug}`} class="hidden text-sm font-semibold text-brand-700 hover:underline sm:inline">Cotizar solo este →</a>
                     </div>
                   </div>
                 </li>
