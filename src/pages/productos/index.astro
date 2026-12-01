@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import FamilyIllustration from "../../components/FamilyIllustration.astro";
+import { familyOf } from "../../data/ilustraciones";
 import Layout from "../../layouts/Layout.astro";
 import { CATEGORIES, PRODUCTS } from "@shared/catalog";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
@@ -59,11 +61,12 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
               return (
                 <li class="flex flex-col overflow-hidden rounded-sm border border-steel-200 bg-white">
                   <a href={`/productos/${p.category}/${p.slug}/`} class="foto-tarjeta relative block">
-                    {image && (
-                      <Image src={productImage(image.file)} alt={image.illustrative ? `${p.name} (imagen ilustrativa)` : p.name} width={320} widths={[160, 320, 480]} sizes="(min-width: 1152px) 268px, (min-width: 1024px) calc((100vw - 80px) / 4), (min-width: 640px) calc((100vw - 48px) / 2), calc((100vw - 44px) / 2)" class="mx-auto h-32 w-full object-contain sm:h-44" loading="lazy" />
+                    {image && !image.illustrative && (
+                      <Image src={productImage(image.file)} alt={p.name} width={320} widths={[160, 320, 480]} sizes="(min-width: 1152px) 268px, (min-width: 1024px) calc((100vw - 80px) / 4), (min-width: 640px) calc((100vw - 48px) / 2), calc((100vw - 44px) / 2)" class="mx-auto h-32 w-full object-contain sm:h-44" loading="lazy" />
                     )}
-                    {image?.illustrative && <span class="absolute left-2 top-2 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
+                    {image?.illustrative && <FamilyIllustration family={familyOf(p)} class="block h-auto w-full" />}
                   </a>
+                  {image?.illustrative && <span class="mx-2 mb-1 mt-0 inline-block self-start rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                   <div class="flex flex-1 flex-col justify-between p-3 sm:p-4">
                     <div>
                       <h3 class="text-sm font-semibold sm:text-base"><a href={`/productos/${p.category}/${p.slug}/`} class="hover:text-brand-700">{p.name}</a></h3>

@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import { CATEGORIES, PRODUCTS } from "@shared/catalog";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
 import { CATEGORY_IMAGES } from "../data/categoryImages";
+import FamilyIllustration from "../components/FamilyIllustration.astro";
 import { productImage } from "../lib/productImages";
 import { LOGO } from "../data/brand";
 import { CATALOG_TOTALS } from "../lib/catalogTotals";
@@ -12,6 +13,7 @@ import { organizationJsonLd } from "../lib/organization";
 // Every figure shown on this page is computed from the catalog data, never typed by hand. /empresa/ reads the same function.
 const withPage = PRODUCTS.filter((p) => PRODUCT_DETAILS[p.slug]);
 const totals = CATALOG_TOTALS;
+const CATEGORY_FAMILY: Record<string, "bandeja" | "canaleta" | "soporte" | "gabinete" | "multitoma" | "rack"> = { "bandejas-portacables": "bandeja", canaletas: "canaleta", soportes: "soporte", "racks-comunicaciones": "rack", "linea-electrica": "gabinete", "a-medida": "gabinete" };
 const perCategory = Object.fromEntries(
   CATEGORIES.map((c) => {
     const items = withPage.filter((p) => p.category === c.id);
@@ -92,8 +94,10 @@ const hero = ["rack-piso-cerrado", "gabinete-equipos-medida", "canaleta-metalica
             <span class="flex h-full flex-col overflow-hidden">
               {image && (
                 <span class="foto-tarjeta relative block">
-                  <Image src={productImage(image.file)} alt="" width={420} widths={[240, 420, 640]} sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" class="h-40 w-full object-contain" loading="lazy" />
-                  {image.illustrative && <span class="absolute left-2 top-2 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
+                {image.illustrative ? <FamilyIllustration family={CATEGORY_FAMILY[c.id] ?? "gabinete"} class="block h-auto w-full" /> : (
+<Image src={productImage(image.file)} alt="" width={420} widths={[240, 420, 640]} sizes="(min-width: 1152px) 363px, (min-width: 1024px) calc((100vw - 64px) / 3), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)" class="h-40 w-full object-contain" loading="lazy" />
+                )}
+                {image.illustrative && <span class="mx-3 mb-1 mt-2 inline-block rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                 </span>
               )}
               <span class="p-5">
