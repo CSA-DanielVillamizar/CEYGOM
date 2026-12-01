@@ -60,9 +60,10 @@ document.addEventListener("click", (event) => {
   announce(`${label} agregado a su cotización.`);
 
   // Brief confirmation on the button itself.
-  const original = button.textContent;
+  // Keep the original child nodes (not only the text): some buttons have a part that is hidden on phones.
+  const original = Array.from(button.childNodes).map((node) => node.cloneNode(true));
   button.textContent = "Agregado ✓";
-  window.setTimeout(() => (button.textContent = original), 1500);
+  window.setTimeout(() => button.replaceChildren(...original), 1500);
 });
 
 // "Copiar" buttons (data-copy="<text>"): copy a reference code to the clipboard, e.g. to paste it into an order or email.
