@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import ProcesoPasos from "../components/ProcesoPasos.astro";
+import { processSteps } from "../data/proceso";
 import RackCotas from "../components/RackCotas.astro";
 import { LEGAL, nitDisplay } from "../data/legal";
 import { LOGO } from "../data/brand";
@@ -39,18 +41,8 @@ const figures = [
   ...(show.yearsFigure ? [{ label: "Fabricando en Medellín", value: `${yearsSince(p.foundingYear!)} años` }] : []),
 ];
 
-const steps = [
-  { n: "01", title: "Requerimiento", text: "Nos envía su plano, croquis o la referencia del catálogo, con medidas, cantidad y fecha." },
-  { n: "02", title: "Diseño 3D", text: "Ingeniería modela piezas, acabados y ensamble." },
-  { n: "03", title: "Aprobación", text: "Usted revisa el modelo y el plano acotado. Ajustamos lo necesario antes de producir." },
-  {
-    n: "04",
-    title: "Fabricación",
-    // The list of processes is shown only once the client confirms the real ones.
-    text: show.manufacturingProcesses ? p.manufacturingProcesses! : "Producimos en nuestra planta de la Unidad Industrial de Belén, en Medellín.",
-  },
-  { n: "05", title: "Entrega", text: "El producto sale identificado y listo para instalar." },
-];
+// The list of processes is shown only once the client confirms the real ones.
+const steps = processSteps(show.manufacturingProcesses ? p.manufacturingProcesses! : undefined);
 
 const certifications = [...(show.retie ? [p.retie!] : []), ...show.otherCertifications];
 const sectors = SECTOR_OPTIONS.filter((s) => p.confirmedSectors.includes(s));
@@ -109,22 +101,7 @@ const label = "font-mono text-xs uppercase tracking-[0.18em]";
   </section>
 
   <!-- 4. Cómo trabajamos: grafito -->
-  <section class="bg-steel-900 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-14">
-      <h2 class="text-2xl sm:text-3xl">Lo ve en 3D antes de que lo fabriquemos</h2>
-      <p class="mt-2 text-lg text-white/80">Así evitamos reprocesos y adaptaciones en obra.</p>
-      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-        {steps.map((s) => (
-          <li class="border-t border-white/20 pt-4">
-            <span class="font-mono text-sm text-brand-400">{s.n}</span>
-            <h3 class="mt-1 text-lg">{s.title}</h3>
-            <p class="mt-2 text-sm text-white/80">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <a href="/cotizador/?producto=fabricacion-a-medida" class="chaflan mt-8 inline-flex h-[52px] items-center bg-brand-600 px-6 font-semibold hover:bg-brand-700">Enviar mi plano</a>
-    </div>
-  </section>
+  <ProcesoPasos steps={steps} />
 
   <!-- 5. Planta: solo con fotos reales -->
   {show.plant && (

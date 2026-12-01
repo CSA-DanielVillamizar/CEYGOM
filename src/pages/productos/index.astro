@@ -1,11 +1,11 @@
 ---
-import { Image } from "astro:assets";
 import FamilyIllustration from "../../components/FamilyIllustration.astro";
+import ProductPhoto from "../../components/ProductPhoto.astro";
 import { familyOf } from "../../data/ilustraciones";
 import Layout from "../../layouts/Layout.astro";
 import { CATEGORIES, PRODUCTS } from "@shared/catalog";
 import { PRODUCT_DETAILS } from "@shared/catalog-details";
-import { productImage } from "../../lib/productImages";
+import { visualFor } from "../../lib/productImages";
 import { FINISH_LABELS } from "@shared/search";
 
 const categories = CATEGORIES.filter((c) => c.id !== "a-medida");
@@ -57,16 +57,14 @@ const totalRefs = PRODUCTS.reduce((n, p) => n + (PRODUCT_DETAILS[p.slug]?.refere
           <ul class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {PRODUCTS.filter((p) => p.category === c.id).map((p) => {
               const d = PRODUCT_DETAILS[p.slug];
-              const image = d?.images[0];
+              const visual = visualFor(d?.images);
               return (
                 <li class="flex flex-col overflow-hidden rounded-sm border border-steel-200 bg-white">
                   <a href={`/productos/${p.category}/${p.slug}/`} aria-label={p.name} class="foto-tarjeta relative block">
-                    {image && !image.illustrative && (
-                      <Image src={productImage(image.file)} alt={p.name} width={320} widths={[160, 320, 480]} sizes="(min-width: 1152px) 268px, (min-width: 1024px) calc((100vw - 80px) / 4), (min-width: 640px) calc((100vw - 48px) / 2), calc((100vw - 44px) / 2)" class="mx-auto h-32 w-full object-contain sm:h-44" loading="lazy" />
-                    )}
-                    {image?.illustrative && <FamilyIllustration family={familyOf(p)} class="block h-auto w-full" />}
+                    {visual.kind === "foto" && <ProductPhoto file={visual.file} alt={p.name} sizes="(min-width: 1152px) 268px, (min-width: 1024px) calc((100vw - 80px) / 4), (min-width: 640px) calc((100vw - 48px) / 2), calc((100vw - 44px) / 2)" />}
+                    {visual.kind === "dibujo" && <FamilyIllustration family={familyOf(p)} class="block h-auto w-full" />}
                   </a>
-                  {image?.illustrative && <span class="mx-2 mb-1 mt-0 inline-block self-start rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
+                  {visual.kind === "dibujo" && <span class="mx-2 mb-1 mt-0 inline-block self-start rounded-full border border-steel-200 bg-white px-2 py-0.5 font-mono text-[11px] text-steel-600">Imagen ilustrativa</span>}
                   <div class="flex flex-1 flex-col justify-between p-3 sm:p-4">
                     <div>
                       <h3 class="text-sm font-semibold sm:text-base"><a href={`/productos/${p.category}/${p.slug}/`} class="hover:text-brand-700">{p.name}</a></h3>
