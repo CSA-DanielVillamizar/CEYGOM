@@ -97,7 +97,7 @@ const localBusiness = organizationJsonLd({ siteUrl, description, logoUrl });
         const n = perCategory[c.id]!;
         return (
           <li>
-            <a href={`/productos/#${c.id}`} class="chaflan-borde block h-full">
+            <a href={c.id === "a-medida" ? "/productos/#a-medida" : `/productos/${c.id}/`} class="chaflan-borde block h-full">
             <span class="flex h-full flex-col overflow-hidden">
               {image && (
                 <span class="foto-tarjeta relative block">
