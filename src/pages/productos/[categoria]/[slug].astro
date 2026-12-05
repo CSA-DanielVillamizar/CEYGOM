@@ -74,7 +74,7 @@ const jsonLd = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", siteUrl).toString() },
       { "@type": "ListItem", position: 2, name: "Productos", item: new URL("/productos/", siteUrl).toString() },
-      { "@type": "ListItem", position: 3, name: category, item: new URL(`/productos/#${product.category}`, siteUrl).toString() },
+      { "@type": "ListItem", position: 3, name: category, item: new URL(`/productos/${product.category}/`, siteUrl).toString() },
       { "@type": "ListItem", position: 4, name: product.name, item: url },
     ],
   },
@@ -87,7 +87,7 @@ const jsonLd = [
       <ol class="flex flex-wrap gap-1">
         <li><a class="hover:underline" href="/">Inicio</a> /</li>
         <li><a class="hover:underline" href="/productos/">Productos</a> /</li>
-        <li><a class="hover:underline" href={`/productos/#${product.category}`}>{category}</a> /</li>
+        <li><a class="hover:underline" href={`/productos/${product.category}/`}>{category}</a> /</li>
         <li aria-current="page" class="font-semibold text-steel-900">{product.name}</li>
       </ol>
     </nav>

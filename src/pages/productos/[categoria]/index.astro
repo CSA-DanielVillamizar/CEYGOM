@@ -1,0 +1,110 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import { CATEGORIES, PRODUCTS, categoryLabel, type CategoryId } from "@shared/catalog";
+import { PRODUCT_DETAILS } from "@shared/catalog-details";
+import { LINE_PAGES } from "../../../data/categorias";
+import { fitTitle } from "../../../lib/seo";
+
+// One page per product line (/productos/canaletas/, ...): what the line is for, its products, the answers people ask and
+// the structured data search engines read. The text comes from src/data/categorias.ts.
+export function getStaticPaths() {
+  return (Object.keys(LINE_PAGES) as CategoryId[]).map((categoria) => ({ params: { categoria }, props: { id: categoria } }));
+}
+
+const { id } = Astro.props as { id: CategoryId };
+const page = LINE_PAGES[id]!;
+const label = categoryLabel(id);
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://electrometalicasceygom.com";
+const url = new URL(`/productos/${id}/`, siteUrl).toString();
+
+const products = PRODUCTS.filter((p) => p.category === id && PRODUCT_DETAILS[p.slug]);
+const references = products.reduce((n, p) => n + PRODUCT_DETAILS[p.slug]!.references.length, 0);
+const sheets = products.filter((p) => PRODUCT_DETAILS[p.slug]!.ficha).length;
+const colors = products.map((p) => PRODUCT_DETAILS[p.slug]!.colors).find((c) => c.length > 0) ?? [];
+const others = CATEGORIES.filter((c) => c.id !== id && c.id !== "a-medida");
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: page.h1,
+    description: page.metaDescription,
+    url,
+    isPartOf: { "@type": "WebSite", name: "Electro Metálicas Ceygom", url: siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: new URL(`/productos/${p.category}/${p.slug}/`, siteUrl).toString() })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", siteUrl).toString() },
+      { "@type": "ListItem", position: 2, name: "Productos", item: new URL("/productos/", siteUrl).toString() },
+      { "@type": "ListItem", position: 3, name: label, item: url },
+    ],
+  },
+];
+---
+
+<Layout title={fitTitle([page.seoTitle, `${label} | Ceygom`])} description={page.metaDescription} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <nav aria-label="Ruta de navegación" class="text-sm text-steel-600">
+      <ol class="flex flex-wrap gap-1">
+        <li><a class="hover:underline" href="/">Inicio</a> /</li>
+        <li><a class="hover:underline" href="/productos/">Productos</a> /</li>
+        <li aria-current="page" class="font-semibold text-steel-900">{label}</li>
+      </ol>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl text-3xl font-bold sm:text-4xl">{page.h1}</h1>
+    <div class="mt-4 max-w-3xl space-y-3 text-steel-600">
+      {page.intro.map((t) => <p>{t}</p>)}
+    </div>
+    <p class="mt-4 font-mono text-xs uppercase tracking-wider text-steel-600">
+      {products.length} productos · {references.toLocaleString("es-CO")} referencias · {sheets} fichas técnicas
+    </p>
+    {colors.length > 0 && (
+      <p class="mt-2 max-w-3xl text-sm text-steel-600">
+        Colores: {colors.map((c) => c.name).join(", ")}. Los dos últimos dígitos de la referencia indican el color.
+      </p>
+    )}
+
+    <h2 class="mt-10 text-2xl font-bold">Productos de la línea</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {products.map((p) => <ProductCard product={p} />)}
+    </ul>
+
+    <section class="mt-12 rounded-sm bg-steel-900 p-6 text-white sm:p-8" aria-labelledby="a-medida">
+      <h2 id="a-medida" class="text-2xl">¿Necesita otra medida? La fabricamos.</h2>
+      <p class="mt-2 max-w-2xl text-white/80">Envíenos su plano o necesidad: nuestro equipo de ingeniería lo modela en 3D, usted lo aprueba y recién entonces fabricamos.</p>
+      <a href="/cotizador/?producto=fabricacion-a-medida" class="chaflan mt-5 inline-flex h-[52px] items-center bg-brand-600 px-6 font-semibold hover:bg-brand-700">Enviar mi plano</a>
+    </section>
+
+    <section class="mt-12" aria-labelledby="preguntas">
+      <h2 id="preguntas" class="text-2xl font-bold">Preguntas frecuentes</h2>
+      <div class="mt-4 grid max-w-3xl gap-6">
+        {page.faqs.map((f) => (
+          <div>
+            <h3 class="text-lg font-bold">{f.q}</h3>
+            <p class="mt-1 text-steel-600">{f.a}</p>
+          </div>
+        ))}
+        <div>
+          <h3 class="text-lg font-bold">¿Publican precios?</h3>
+          <p class="mt-1 text-steel-600">No publicamos precios en línea: un asesor le responde con una cotización formal.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="mt-12 border-t border-steel-200 pt-6" aria-labelledby="otras-lineas">
+      <h2 id="otras-lineas" class="text-base font-bold">Otras líneas</h2>
+      <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+        {others.map((c) => <li><a href={`/productos/${c.id}/`} class="inline-flex min-h-11 items-center rounded-full border border-steel-200 bg-white px-4 hover:border-brand-600">{c.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</Layout>

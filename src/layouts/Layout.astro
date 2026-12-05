@@ -127,7 +127,7 @@ const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICo
         <nav aria-labelledby="pie-productos">
           <h2 id="pie-productos" class="font-semibold text-white">Productos</h2>
           <ul class="mt-3 space-y-1">
-            {CATEGORIES.filter((c) => c.id !== "a-medida").map((c) => <li><a class="inline-block py-1 underline-offset-2 hover:underline" href={`/productos/#${c.id}`}>{c.label}</a></li>)}
+            {CATEGORIES.filter((c) => c.id !== "a-medida").map((c) => <li><a class="inline-block py-1 underline-offset-2 hover:underline" href={`/productos/${c.id}/`}>{c.label}</a></li>)}
           </ul>
         </nav>
         <nav aria-labelledby="pie-empresa">
