@@ -30,7 +30,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-porta-cables.pdf",
       "code": "FT-MYV-01",
-      "sizeKb": 81
+      "sizeKb": 162
     },
     "references": [
       {
@@ -251,7 +251,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-cruz.pdf",
       "code": "FT-MYV-02",
-      "sizeKb": 63
+      "sizeKb": 135
     },
     "references": [
       {
@@ -371,7 +371,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-curva-horizontal-45.pdf",
       "code": "FT-MYV-03",
-      "sizeKb": 63
+      "sizeKb": 129
     },
     "references": [],
     "material": "Acero frío (cold-rolled) calibres 20 y 18",
@@ -439,7 +439,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-curva-horizontal-90.pdf",
       "code": "FT-MYV-04",
-      "sizeKb": 62
+      "sizeKb": 47
     },
     "references": [
       {
@@ -559,7 +559,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-curva-vertical-exterior.pdf",
       "code": "FT-MYV-05",
-      "sizeKb": 63
+      "sizeKb": 109
     },
     "references": [
       {
@@ -679,7 +679,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-curva-vertical-interior.pdf",
       "code": "FT-MYV-06",
-      "sizeKb": 63
+      "sizeKb": 105
     },
     "references": [
       {
@@ -799,7 +799,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-reduccion-asimetrica.pdf",
       "code": "FT-MYV-07",
-      "sizeKb": 65
+      "sizeKb": 113
     },
     "references": [],
     "material": "Acero frío (cold-rolled) calibres 20 y 18",
@@ -867,7 +867,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-reduccion-simetrica.pdf",
       "code": "FT-MYV-08",
-      "sizeKb": 65
+      "sizeKb": 158
     },
     "references": [],
     "material": "Acero frío (cold-rolled) calibres 20 y 18",
@@ -935,7 +935,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/bandejas-portacables/bandeja-te.pdf",
       "code": "FT-MYV-09",
-      "sizeKb": 64
+      "sizeKb": 126
     },
     "references": [
       {
@@ -1055,7 +1055,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta.pdf",
       "code": null,
-      "sizeKb": 2012
+      "sizeKb": 112
     },
     "references": [
       {
@@ -1384,7 +1384,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-horizontal-exterior.pdf",
       "code": "FT-MYV-12",
-      "sizeKb": 51
+      "sizeKb": 111
     },
     "references": [
       {
@@ -1508,7 +1508,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-horizontal-interior.pdf",
       "code": "FT-MYV-13",
-      "sizeKb": 52
+      "sizeKb": 109
     },
     "references": [
       {
@@ -1632,7 +1632,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-cruz-ductos.pdf",
       "code": "FT-MYV-14",
-      "sizeKb": 50
+      "sizeKb": 122
     },
     "references": [],
     "material": "Láminas de acero frío (cold-rolled) calibres 22 y 20",
@@ -1700,7 +1700,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-vertical.pdf",
       "code": "FT-MYV-15",
-      "sizeKb": 51
+      "sizeKb": 128
     },
     "references": [
       {
@@ -1902,7 +1902,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-horizontal.pdf",
       "code": "FT-MYV-16",
-      "sizeKb": 50
+      "sizeKb": 116
     },
     "references": [
       {
@@ -2041,7 +2041,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-vertical-exterior.pdf",
       "code": "FT-MYV-17",
-      "sizeKb": 51
+      "sizeKb": 94
     },
     "references": [
       {
@@ -2180,7 +2180,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-curva-vertical-interior.pdf",
       "code": "FT-MYV-18",
-      "sizeKb": 51
+      "sizeKb": 101
     },
     "references": [
       {
@@ -2319,7 +2319,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-dobles-realzadas.pdf",
       "code": "FT-MYV-20",
-      "sizeKb": 153
+      "sizeKb": 261
     },
     "references": [
       {
@@ -2483,7 +2483,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-dobles.pdf",
       "code": "FT-MYV-19",
-      "sizeKb": 156
+      "sizeKb": 170
     },
     "references": [
       {
@@ -2647,7 +2647,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-sencillas.pdf",
       "code": "FT-MYV-21",
-      "sizeKb": 251
+      "sizeKb": 141
     },
     "references": [
       {
@@ -2779,7 +2779,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-sencillas-realzadas.pdf",
       "code": "FT-MYV-22",
-      "sizeKb": 331
+      "sizeKb": 279
     },
     "references": [
       {
@@ -2911,7 +2911,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-triples-realzadas.pdf",
       "code": "FT-MYV-24",
-      "sizeKb": 354
+      "sizeKb": 234
     },
     "references": [
       {
@@ -3011,7 +3011,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-tapas-triples.pdf",
       "code": "FT-MYV-23",
-      "sizeKb": 314
+      "sizeKb": 175
     },
     "references": [
       {
@@ -3111,7 +3111,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-te.pdf",
       "code": "FT-MYV-25",
-      "sizeKb": 52
+      "sizeKb": 130
     },
     "references": [
       {
@@ -3235,7 +3235,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/canaletas/canaleta-te-ductos.pdf",
       "code": "FT-MYV-26",
-      "sizeKb": 51
+      "sizeKb": 131
     },
     "references": [
       {
@@ -3374,7 +3374,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/bandeja-19-pulgadas.pdf",
       "code": "FT-MYV-27",
-      "sizeKb": 150
+      "sizeKb": 66
     },
     "references": [
       {
@@ -3479,7 +3479,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/multitoma-19-pulgadas.pdf",
       "code": "FT-MYV-28",
-      "sizeKb": 165
+      "sizeKb": 91
     },
     "references": [
       {
@@ -3557,7 +3557,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/multitoma-5-salidas-dobles.pdf",
       "code": "FT-MYV-49",
-      "sizeKb": 244
+      "sizeKb": 235
     },
     "references": [
       {
@@ -3628,7 +3628,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/multitoma-5-salidas-dobles-reguladas.pdf",
       "code": "FT-MYV-50",
-      "sizeKb": 163
+      "sizeKb": 212
     },
     "references": [
       {
@@ -3653,7 +3653,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     ]
   },
   "multitoma-grado-hospitalario": {
-    "ficha": null,
+    "ficha": {
+      "path": "/fichas/racks-comunicaciones/multitoma-grado-hospitalario.pdf",
+      "code": null,
+      "sizeKb": 65
+    },
     "references": [],
     "finishes": [],
     "colors": [],
@@ -3673,7 +3677,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/organizador-tipo-varilla.pdf",
       "code": "FT-MYV-31",
-      "sizeKb": 117
+      "sizeKb": 74
     },
     "references": [
       {
@@ -3743,7 +3747,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/rack-cerrado-abatible.pdf",
       "code": "FT-MYV-35",
-      "sizeKb": 73
+      "sizeKb": 103
     },
     "references": [
       {
@@ -3834,7 +3838,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/rack-cerrado-un-cuerpo.pdf",
       "code": "FT-MYV-36",
-      "sizeKb": 72
+      "sizeKb": 111
     },
     "references": [
       {
@@ -3925,7 +3929,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/rack-de-piso.pdf",
       "code": "FT-MYV-37",
-      "sizeKb": 55
+      "sizeKb": 119
     },
     "references": [
       {
@@ -4019,7 +4023,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     ]
   },
   "rack-abierto-de-pared": {
-    "ficha": null,
+    "ficha": {
+      "path": "/fichas/racks-comunicaciones/rack-abierto-de-pared.pdf",
+      "code": null,
+      "sizeKb": 38
+    },
     "references": [],
     "finishes": [],
     "colors": [],
@@ -4040,7 +4048,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/racks-comunicaciones/patch-panel.pdf",
       "code": "FT-MYV-42",
-      "sizeKb": 177
+      "sizeKb": 78
     },
     "references": [
       {
@@ -4124,7 +4132,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     ]
   },
   "bandeja-fibra-optica": {
-    "ficha": null,
+    "ficha": {
+      "path": "/fichas/racks-comunicaciones/bandeja-fibra-optica.pdf",
+      "code": null,
+      "sizeKb": 144
+    },
     "references": [],
     "finishes": [],
     "colors": [],
@@ -4149,7 +4161,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/celda-seccionador.pdf",
       "code": "FT-MYV-47",
-      "sizeKb": 389
+      "sizeKb": 154
     },
     "references": [
       {
@@ -4233,7 +4245,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/celda-transformador.pdf",
       "code": "FT-MYV-48",
-      "sizeKb": 226
+      "sizeKb": 163
     },
     "references": [
       {
@@ -4304,7 +4316,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/equipo-medida-proteccion.pdf",
       "code": "FT-MYV-39",
-      "sizeKb": 270
+      "sizeKb": 87
     },
     "references": [
       {
@@ -4374,7 +4386,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/gabinete-contadores.pdf",
       "code": null,
-      "sizeKb": 436
+      "sizeKb": 107
     },
     "references": [
       {
@@ -4461,7 +4473,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/ml-proteccion.pdf",
       "code": null,
-      "sizeKb": 596
+      "sizeKb": 369
     },
     "references": [
       {
@@ -4519,7 +4531,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/linea-electrica/encerramientos.pdf",
       "code": null,
-      "sizeKb": 551
+      "sizeKb": 369
     },
     "references": [],
     "material": "Acero frío (cold-rolled) calibre 18 (1.21mm)",
@@ -4542,7 +4554,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     ]
   },
   "gabinete-de-gas": {
-    "ficha": null,
+    "ficha": {
+      "path": "/fichas/linea-electrica/gabinete-de-gas.pdf",
+      "code": null,
+      "sizeKb": 125
+    },
     "references": [],
     "finishes": [],
     "colors": [],
@@ -4559,7 +4575,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     ]
   },
   "gabinete-de-incendio": {
-    "ficha": null,
+    "ficha": {
+      "path": "/fichas/linea-electrica/gabinete-de-incendio.pdf",
+      "code": null,
+      "sizeKb": 95
+    },
     "references": [],
     "finishes": [],
     "colors": [],
@@ -4579,7 +4599,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/soportes/soporte-aereo.pdf",
       "code": "FT-MYV-42",
-      "sizeKb": 124
+      "sizeKb": 121
     },
     "references": [
       {
@@ -4675,7 +4695,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/soportes/soporte-peldano.pdf",
       "code": "FT-MYV-43",
-      "sizeKb": 145
+      "sizeKb": 95
     },
     "references": [
       {
@@ -4759,7 +4779,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/soportes/soporte-plancha.pdf",
       "code": "FT-MYV-45",
-      "sizeKb": 116
+      "sizeKb": 82
     },
     "references": [
       {
@@ -4855,7 +4875,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/soportes/soporte-repisa.pdf",
       "code": "FT-MYV-44",
-      "sizeKb": 119
+      "sizeKb": 97
     },
     "references": [
       {
@@ -4939,7 +4959,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     "ficha": {
       "path": "/fichas/soportes/soporte-universal.pdf",
       "code": "FT-MYV-46",
-      "sizeKb": 118
+      "sizeKb": 110
     },
     "references": [
       {

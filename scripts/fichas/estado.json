@@ -1,302 +1,352 @@
 {
   "bandeja-porta-cables": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-cruz": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-curva-horizontal-45": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-curva-horizontal-90": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-curva-vertical-exterior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-curva-vertical-interior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-reduccion-asimetrica": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-reduccion-simetrica": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-te": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-horizontal-exterior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-horizontal-interior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-cruz-ductos": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-vertical": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-horizontal": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-vertical-exterior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-curva-vertical-interior": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-dobles-realzadas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-dobles": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-sencillas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-sencillas-realzadas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-triples-realzadas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-tapas-triples": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-te": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "canaleta-te-ductos": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-19-pulgadas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "multitoma-19-pulgadas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "multitoma-5-salidas-dobles": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "multitoma-5-salidas-dobles-reguladas": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "multitoma-grado-hospitalario": {
     "revision": "01",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "organizador-tipo-varilla": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "rack-cerrado-abatible": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "rack-cerrado-un-cuerpo": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "rack-de-piso": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "rack-abierto-de-pared": {
     "revision": "01",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "patch-panel": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "bandeja-fibra-optica": {
     "revision": "01",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "celda-seccionador": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "celda-transformador": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "equipo-medida-proteccion": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "gabinete-contadores": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "ml-proteccion": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "encerramientos": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "gabinete-de-gas": {
     "revision": "01",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "gabinete-de-incendio": {
     "revision": "01",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "soporte-aereo": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "soporte-peldano": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "soporte-plancha": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "soporte-repisa": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   },
   "soporte-universal": {
-    "revision": "01",
+    "revision": "02",
     "fechaRevision": null,
     "revisadoPor": null,
-    "aprobada": false
+    "aprobada": false,
+    "publicada": "2026-12-05"
   }
 }

@@ -91,6 +91,16 @@ Hacerla **el mismo día**, cuando el dominio ya muestre el sitio nuevo, con dato
 
 **Al terminar:** borrar las pruebas (filas de **Leads** y **PQRSF**, carpetas de Drive y correos). Pedir autorización antes de borrar y listar las referencias exactas.
 
+### Fichas técnicas: volver a publicar con el dominio nuevo
+
+Los códigos QR de las 50 fichas (`public/fichas/`) apuntan a la dirección de Azure. Justo después del cambio:
+
+```powershell
+npm run fichas:publicar -- --qr https://electrometalicasceygom.com
+```
+
+Eso reemplaza los PDF y el tamaño en el catálogo; se une como cualquier PR (`docs/fichas.md`).
+
 ## Después (en los días siguientes)
 
 - **Google Search Console:** verificar la propiedad del dominio (si aún no está), enviar `https://electrometalicasceygom.com/sitemap-index.xml` y revisar que las páginas viejas aparezcan como redirigidas y no como 404.

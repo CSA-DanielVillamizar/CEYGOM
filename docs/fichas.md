@@ -53,12 +53,28 @@ Los dibujos de las fichas llevan cotas (A, H, L), así que la tabla trae esos va
 
 Las 8 fichas cuyo catálogo ya tenía columnas de medida conservan las del catálogo. Las fichas de Equipo de medida y protección, Gabinetes de contadores y ML de protección no traen medidas (dependen del cliente y de los circuitos).
 
+## Publicadas en el sitio
+
+Por decisión de 05/12/2026 las 50 fichas están **publicadas para la revisión del cliente**: el cliente las ve en el sitio y dice qué cambiar. Siguen **sin aprobar** (`aprobada: false` en `estado.json`; `publicada` guarda la fecha).
+
+```powershell
+npm run fichas:publicar          # equivale a: node scripts/fichas/publicar.mjs [--qr <dirección>]
+```
+
+- Construye las 50 fichas en modo `publicada`: los mismos datos que el borrador, **sin marca de agua** y con pie «[FT-MYV-xx ·] Rev. 02 · fecha». `publicar.py` pone el título y el idioma y se detiene si queda texto de borrador.
+- Las copia a `public/fichas/<línea>/<producto>.pdf`, la dirección que ya usaban la página de producto y los enlaces viejos (`scripts/legacy-redirects.mjs`), y actualiza el tamaño que muestra la página en `packages/shared/catalog-details.ts`. Los 5 productos que no tenían ficha (gabinete de gas, gabinete de incendio, bandeja de fibra óptica, multitoma grado hospitalario y rack abierto de pared) ya la tienen.
+- **Revisión:** la ficha de 2009–2011 era la versión 01 de su documento (código FT-MYV-xx, que se conserva); la publicada es la **02**. Los 5 productos sin documento anterior empiezan en 01.
+- **Fichas anteriores:** quedan en `docs/fichas-2009-2011/` (ya no están en `public/`). De ahí salen las medidas (`scripts/fichas/medidas/`). `npm run catalog:import` borra `public/fichas`: no volver a correrlo sin antes mover las fichas nuevas.
+- **QR:** apunta al sitio que funciona hoy (la dirección de Azure) y el pie imprime el dominio de la marca. **Al cambiar el dominio hay que volver a publicar** con la dirección nueva: `npm run fichas:publicar -- --qr https://electrometalicasceygom.com` (paso en `docs/cambio-de-dominio.md`).
+- **Cambios que pida el cliente:** se corrigen en los datos (catálogo, `scripts/fichas/medidas/`, imágenes), se vuelve a correr `fichas:publicar` y se une el PR. Cuando el cliente apruebe una ficha, se llena `revisadoPor` y `fechaRevision` en `estado.json` y el pie la muestra como revisada.
+- **Qué no sale en las fichas** mientras el cliente no lo confirme (igual que en los borradores): lo que está marcado por validar, la certificación RETIE, tolerancias, carga máxima y advertencias de seguridad. Las medidas leídas de las fichas viejas salen como están en ellas; donde la ficha vieja no las trae, la celda dice «—» y la lista está en la hoja de revisión.
+
 ## Qué falta para el siguiente paso
 
-1. El cliente revisa y corrige en la hoja; se cargan las correcciones en los datos, se marca cada ficha como `aprobada` con fecha e iniciales y se genera la versión final (`/fichas/<producto>.pdf`, con la revisión dentro del documento).
-2. Enlazar las aprobadas desde la página de producto (botón «Ficha técnica (PDF)»), con la regla "aprobada → nueva; si no → vieja". **No está hecho a propósito.**
+1. El cliente revisa en el sitio (y en la hoja) y corrige; se cargan las correcciones en los datos, se marca cada ficha como `aprobada` con fecha e iniciales y se vuelve a publicar (`/fichas/<producto>.pdf`, con la revisión dentro del documento).
+2. ~~Enlazar las aprobadas~~: hecho el 05/12/2026 para todas, para la revisión del cliente (arriba).
 3. **Planos acotados:** las imágenes de las fichas viejas ya traen las cotas (A, H, L); los planos nuevos del cliente, cuando existan, las reemplazan.
 4. Notas que esperan validación y no se imprimen: tolerancias, "imágenes de referencia" (abogado), certificación RETIE (número, organismo y productos cubiertos), carga máxima, advertencias de seguridad. Antes de cambiar el formato de las fichas de productos certificados, confirmar con el cliente si el organismo certificador lo permite.
 5. Anexo técnico de «Mi cotización» con los mismos componentes; impresión en blanco y negro en papel.
 
-El código QR apunta a la página del producto en `electrometalicasceygom.com`: funcionará cuando ese dominio apunte a este sitio.
+El código QR apunta a la página del producto en el sitio que funciona hoy; hay que volver a publicar al cambiar el dominio.

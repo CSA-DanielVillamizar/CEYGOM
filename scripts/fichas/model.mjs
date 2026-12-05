@@ -73,6 +73,12 @@ export function loadRenders() {
 
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
+/**
+ * Whether the product had a sheet in 2009-2011. It is the archived file that says so, not the catalog's link: once the new sheet is
+ * published every product has a link (docs/fichas-2009-2011/<line>/<slug>.pdf is the old document).
+ */
+export const hadOldSheet = (product) => exists(`docs/fichas-2009-2011/${product.category}/${product.slug}.pdf`);
+
 /** Which line drawing stands in for a product that has neither a photo nor an image in its own sheet (same rule as the web: src/data/ilustraciones.ts). */
 export function familyOf(product) {
   if (product.slug.startsWith("multitoma")) return "multitoma";
@@ -133,7 +139,7 @@ function fieldValues(details) {
 }
 
 /** Whether an approved sheet may print a field: only verified values. Drafts print what we have. */
-export const printable = (field, mode) => field.value !== null && (mode === "borrador" || field.verified);
+export const printable = (field, mode) => field.value !== null && (mode === "borrador" || mode === "publicada" || field.verified);
 
 export function fichaModel(slug, catalog, estado = loadEstado()) {
   const { PRODUCTS, CATEGORIES, PRODUCT_DETAILS } = catalog;
@@ -162,7 +168,8 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
     measures: columns.length ? { source: medidas ? medidas.source : SOURCE_OLD, verified: false, fromSheet: Boolean(medidas), empty: medidas?.empty ?? [] } : null,
     references: refs.map((r, i) => ({ code: r.code, text: r.text, values: rowValues(r, i) })),
     photo: pickPhoto(product, details),
-    hasLegacySheet: Boolean(details.ficha),
+    docCode: details.ficha?.code ?? null,
+    hasLegacySheet: hadOldSheet(product),
     pagePath: `/productos/${product.category}/${slug}/`,
     estado: state,
   };
