@@ -21,7 +21,9 @@ const url = new URL(`/productos/${id}/`, siteUrl).toString();
 const products = PRODUCTS.filter((p) => p.category === id && PRODUCT_DETAILS[p.slug]);
 const references = products.reduce((n, p) => n + PRODUCT_DETAILS[p.slug]!.references.length, 0);
 const sheets = products.filter((p) => PRODUCT_DETAILS[p.slug]!.ficha).length;
-const colors = products.map((p) => PRODUCT_DETAILS[p.slug]!.colors).find((c) => c.length > 0) ?? [];
+// Colours of every product of the line, once each by name (the same code can be a different colour in two products: 06 is Nopal in
+// the canaleta and Grafito in its fittings).
+const colors = Array.from(new Map(products.flatMap((p) => PRODUCT_DETAILS[p.slug]!.colors).map((c) => [c.name.trim().toLowerCase(), c] as const)).values());
 const others = CATEGORIES.filter((c) => c.id !== id && c.id !== "a-medida");
 
 const jsonLd = [
