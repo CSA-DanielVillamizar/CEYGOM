@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { loadCatalog, ROOT } from "./model.mjs";
+import { hadOldSheet, loadCatalog, ROOT } from "./model.mjs";
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -28,8 +28,11 @@ const writeEstado = (estado) => fs.writeFileSync(estadoFile, JSON.stringify(esta
 // no document starts at 01. This is written before building so that the PDF prints it.
 const catalog = await loadCatalog();
 const before = readEstado();
-for (const [slug, d] of Object.entries(catalog.PRODUCT_DETAILS)) {
-  if (before[slug] && d.ficha && before[slug].revision === "01") before[slug].revision = "02";
+// "Had a document" is decided by the archived 2009-2011 file, not by the catalog link: the five products that got their first sheet now have
+// a link too, and publishing again must not turn their revision into 02.
+const product = (slug) => catalog.PRODUCTS.find((p) => p.slug === slug);
+for (const slug of Object.keys(catalog.PRODUCT_DETAILS)) {
+  if (before[slug] && before[slug].revision === "01" && hadOldSheet(product(slug))) before[slug].revision = "02";
 }
 writeEstado(before);
 

@@ -89,6 +89,17 @@ describe("the sheets are published for the client's review", () => {
     }
   });
 
+  it("tells a product that had a 2009-2011 sheet from one whose sheet is new, and keeps their revisions apart", () => {
+    const fresh = ["gabinete-de-gas", "gabinete-de-incendio", "bandeja-fibra-optica", "multitoma-grado-hospitalario", "rack-abierto-de-pared"];
+    const estado = loadEstado();
+    for (const slug of allSlugs(catalog)) {
+      const isNew = fresh.includes(slug);
+      expect(fichaModel(slug, catalog).hasLegacySheet, slug).toBe(!isNew);
+      // revision 02 = the next version of the old document; a first sheet stays at 01 (even after publishing again)
+      expect(estado[slug].revision, slug).toBe(isNew ? "01" : "02");
+    }
+  });
+
   it("the 2009-2011 sheets are kept in docs/fichas-2009-2011, where the measures are read from", () => {
     const old = path.join(ROOT, "docs/fichas-2009-2011");
     const count = fs.readdirSync(old).flatMap((line) => fs.readdirSync(path.join(old, line))).filter((f) => f.endsWith(".pdf")).length;
