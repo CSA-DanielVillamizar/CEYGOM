@@ -99,19 +99,20 @@ export async function qrDataUri(text) {
 
 /**
  * @param model   fichaModel() result
- * @param ctx     { catalog, mode: "borrador" | "final", siteUrl }
+ * @param ctx     { catalog, mode: "borrador" | "publicada" | "final", siteUrl (the brand domain printed in the footer), qrBase (where the QR points; default siteUrl) }
  */
-export async function fichaHtml(model, { catalog, mode, siteUrl }) {
+export async function fichaHtml(model, { catalog, mode, siteUrl, qrBase = siteUrl }) {
   const { LEGAL, nitDisplay } = catalog;
   const logo = pathToFileURL(logoFiles().negativo).href;
   const photo = await photoDataUri(model.photo);
-  const pageUrl = new URL(model.pagePath, siteUrl).toString();
+  const pageUrl = new URL(model.pagePath, qrBase).toString();
   const qr = await qrDataUri(pageUrl);
   const rows = model.fields.filter((f) => printable(f, mode));
   const hasSpecs = model.columns.length > 0;
   const date = model.estado.fechaRevision ?? new Date().toISOString().slice(0, 10);
   const reviewer = model.estado.revisadoPor ? ` · Revisó: ${esc(model.estado.revisadoPor)}` : "";
-  const rev = mode === "borrador" ? `Rev. ${model.estado.revision} · BORRADOR ${date}` : `Rev. ${model.estado.revision} · ${date}${reviewer}`;
+  const docCode = model.docCode ? `${model.docCode} · ` : "";
+  const rev = mode === "borrador" ? `${docCode}Rev. ${model.estado.revision} · BORRADOR ${date}` : `${docCode}Rev. ${model.estado.revision} · ${date}${reviewer}`;
   const address = LEGAL.address.replace(/,\s*Colombia$/, "");
   const host = new URL(siteUrl).host;
   // The photo shrinks as the table grows, so a sheet takes one page whenever it can.

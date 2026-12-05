@@ -1,4 +1,4 @@
-"""Reads the measure tables of the 2009-2011 technical sheets (public/fichas/<line>/<slug>.pdf) and writes
+"""Reads the measure tables of the 2009-2011 technical sheets (docs/fichas-2009-2011/<line>/<slug>.pdf) and writes
 scripts/fichas/medidas/crudo.json: for each sheet the measure columns and, for each row of its table, the code (when the
 sheet prints one), the description and the values exactly as printed.
 
@@ -145,7 +145,7 @@ def read_table(pdf, slug):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     result, notes = {}, []
-    for pdf_path in sorted((ROOT / "public/fichas").glob("*/*.pdf")):
+    for pdf_path in sorted((ROOT / "docs/fichas-2009-2011").glob("*/*.pdf")):
         slug = pdf_path.stem
         if slug in SKIP:
             continue

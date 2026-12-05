@@ -133,7 +133,7 @@ function fieldValues(details) {
 }
 
 /** Whether an approved sheet may print a field: only verified values. Drafts print what we have. */
-export const printable = (field, mode) => field.value !== null && (mode === "borrador" || field.verified);
+export const printable = (field, mode) => field.value !== null && (mode === "borrador" || mode === "publicada" || field.verified);
 
 export function fichaModel(slug, catalog, estado = loadEstado()) {
   const { PRODUCTS, CATEGORIES, PRODUCT_DETAILS } = catalog;
@@ -162,6 +162,7 @@ export function fichaModel(slug, catalog, estado = loadEstado()) {
     measures: columns.length ? { source: medidas ? medidas.source : SOURCE_OLD, verified: false, fromSheet: Boolean(medidas), empty: medidas?.empty ?? [] } : null,
     references: refs.map((r, i) => ({ code: r.code, text: r.text, values: rowValues(r, i) })),
     photo: pickPhoto(product, details),
+    docCode: details.ficha?.code ?? null,
     hasLegacySheet: Boolean(details.ficha),
     pagePath: `/productos/${product.category}/${slug}/`,
     estado: state,

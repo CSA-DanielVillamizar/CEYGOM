@@ -15,7 +15,8 @@
     "swa": "swa start http://localhost:4321 --api-location api --run \"npm run dev\"",
     "budget": "node scripts/check-budget.mjs",
     "catalog:import": "node scripts/catalog/import-catalog.mjs",
-    "fichas:borradores": "node scripts/fichas/build.mjs --out build/fichas"
+    "fichas:borradores": "node scripts/fichas/build.mjs --out build/fichas",
+    "fichas:publicar": "node scripts/fichas/publicar.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.0.0",

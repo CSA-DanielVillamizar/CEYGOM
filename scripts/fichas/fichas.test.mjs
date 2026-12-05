@@ -54,26 +54,30 @@ describe("technical sheets come from the catalog data", () => {
   });
 });
 
-describe("no new sheet reaches the web before the client approves it", () => {
-  it("the review state covers every product and none is approved", () => {
+describe("the sheets are published for the client's review", () => {
+  it("the review state covers every product: published, and none approved yet", () => {
     const estado = loadEstado();
     expect(Object.keys(estado).sort()).toEqual(allSlugs(catalog).sort());
     for (const [slug, e] of Object.entries(estado)) {
       expect(e.aprobada, slug).toBe(false);
       expect(e.revisadoPor, slug).toBeNull();
+      expect(e.publicada, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 
-  it("every sheet the site links is still an existing legacy sheet (/fichas/<line>/<product>.pdf)", () => {
-    for (const [slug, d] of Object.entries(catalog.PRODUCT_DETAILS)) {
-      if (!d.ficha) continue;
+  it("every product has its sheet at /fichas/<line>/<product>.pdf, and the size the page shows is the real one", () => {
+    for (const slug of allSlugs(catalog)) {
+      const d = catalog.PRODUCT_DETAILS[slug];
       const product = catalog.PRODUCTS.find((p) => p.slug === slug);
+      expect(d.ficha, slug).toBeTruthy();
       expect(d.ficha.path, slug).toBe(`/fichas/${product.category}/${slug}.pdf`);
-      expect(fs.existsSync(path.join(ROOT, "public", d.ficha.path)), slug).toBe(true);
+      const file = path.join(ROOT, "public", d.ficha.path);
+      expect(fs.existsSync(file), slug).toBe(true);
+      expect(d.ficha.sizeKb, slug).toBe(Math.round(fs.statSync(file).size / 1024));
     }
   });
 
-  it("drafts are not under public/ and no site code mentions them", () => {
+  it("public/fichas holds only the line folders, and no site code reads the build folder or the generator", () => {
     const fichasDir = path.join(ROOT, "public/fichas");
     for (const entry of fs.readdirSync(fichasDir, { withFileTypes: true })) {
       expect(entry.isDirectory(), `public/fichas/${entry.name} must be a line folder, not a loose sheet`).toBe(true);
@@ -84,9 +88,26 @@ describe("no new sheet reaches the web before the client approves it", () => {
       expect(text, file).not.toMatch(/borradores\/|Paquete-revision-fichas|scripts\/fichas/);
     }
   });
+
+  it("the 2009-2011 sheets are kept in docs/fichas-2009-2011, where the measures are read from", () => {
+    const old = path.join(ROOT, "docs/fichas-2009-2011");
+    const count = fs.readdirSync(old).flatMap((line) => fs.readdirSync(path.join(old, line))).filter((f) => f.endsWith(".pdf")).length;
+    expect(count).toBe(45);
+  });
 });
 
 describe("the sheet template", () => {
+  it("a published sheet has no watermark and no draft label, and prints the data the draft prints", async () => {
+    const ctx = { catalog, mode: "publicada", siteUrl: "https://electrometalicasceygom.com", qrBase: "https://example.test" };
+    const html = await fichaHtml(fichaModel("canaleta", catalog), ctx);
+    const draft = await fichaHtml(fichaModel("canaleta", catalog), { ...ctx, mode: "borrador" });
+    expect(html).not.toContain("BORRADOR");
+    expect(html).not.toContain('class="mark"');
+    expect(html).toMatch(/Rev\. 0\d · \d{4}-\d{2}-\d{2}/);
+    expect(draft).toContain("BORRADOR");
+    expect(html.match(/<tr>/g)?.length).toBe(draft.match(/<tr>/g)?.length);
+  }, 60_000);
+
   it("uses the logo and the company data of the single sources, a watermark in drafts and es-CO", async () => {
     const html = await fichaHtml(fichaModel("canaleta", catalog), { catalog, mode: "borrador", siteUrl: "https://electrometalicasceygom.com" });
     const logo = logoFiles().negativo.replace(/\\/g, "/");
